@@ -15,6 +15,8 @@ Release Notes
 
 * SMS++ configurations: ``intHomogeneousDirection`` is no longer set (``BDSSMILPCfg.txt``, ``BSCfg-IB.txt``, ``BSCfg-IB-par.txt``), since SMS++ 0.8.0 gives the multipliers of the columns of a Farkas certificate without the costs whatever it is, and the release of SMS++ after 0.8.0 no longer has the parameter.
 
+* Fix: SMS++ configurations: the subproblems of the Benders decomposition (``BDSSMILPCfg.txt``) give the multipliers of the columns of a Farkas certificate without the costs (``intHomogeneousDirection 1``), without which a feasibility cut could cut away the optimum.
+
 * Fix: ``build_swiss_energy_balances`` reads the October 2026 edition of the Swiss energy balances (data for 2000-2025), which renamed some table rows, as in PyPSA-Eur (https://github.com/PyPSA/pypsa-eur/pull/2380).
 
 * Fix: ``atlite.plot_availability_matrix`` config option for :mod:`determine_availability_matrix` and :mod:`determine_availability_matrix_MD_UA` scripts, changed their output and behaviour to align consistently (https://github.com/PyPSA/pypsa-eur/pull/2173).
