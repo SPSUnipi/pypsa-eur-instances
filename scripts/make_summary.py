@@ -243,13 +243,11 @@ def calculate_metrics(n: pypsa.Network) -> pd.Series:
         total_opex = opex[period].sum() if period is not None else opex.sum()
         metrics["total costs"] = total_capex + total_opex
 
-        prices = n.buses_t.marginal_price[buses_i]
+        prices = n.buses_t.marginal_price.reindex(columns=buses_i)
         if period is not None:
             prices = prices.loc[period]
-        metrics["electricity_price_zero_hours"] = (
-            prices.where(prices < 0.1).count().sum() / prices.size
-        )
         flat_prices = prices.stack()
+        metrics["electricity_price_zero_hours"] = (flat_prices < 0.1).mean()
         metrics["electricity_price_mean"] = flat_prices.mean()
         metrics["electricity_price_std"] = flat_prices.std()
 
@@ -305,6 +303,9 @@ def calculate_weighted_prices(n: pypsa.Network) -> pd.Series:
 
     def weighted_for(period: int | None) -> pd.Series:
         weighted_prices = {}
+        marginal_price = n.buses_t.marginal_price
+        if marginal_price.empty:
+            return pd.Series(dtype=float)
         for carrier in n.buses.carrier.unique():
             load = n.statistics.withdrawal(
                 groupby="bus",
@@ -314,7 +315,9 @@ def calculate_weighted_prices(n: pypsa.Network) -> pd.Series:
             ).T
             if load.empty:
                 continue
-            price = n.buses_t.marginal_price.loc[:, n.buses.carrier == carrier]
+            price = marginal_price.loc[
+                :, n.buses.carrier.reindex(marginal_price.columns) == carrier
+            ]
             weights = n.snapshot_weightings.generators
             if period is not None:
                 load = load.loc[period]

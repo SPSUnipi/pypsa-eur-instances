@@ -2076,7 +2076,9 @@ if __name__ == "__main__":
 
     # Check results
     if not rolling_horizon:
-        if condition in (
+        solve_status = SolverStatus.process(status)
+        termination = TerminationCondition.process(condition)
+        if termination in (
             TerminationCondition.infeasible,
             TerminationCondition.infeasible_or_unbounded,
         ):
@@ -2089,13 +2091,18 @@ if __name__ == "__main__":
                 )
             raise RuntimeError("Solving status 'infeasible'.")
 
-        if status != SolverStatus.ok:
+        if solve_status != SolverStatus.ok:
             logger.warning(
                 f"Solving status '{status}' with termination condition '{condition}'"
             )
             raise RuntimeError(
                 f"Optimization failed ({status}: {condition}). Discarding solution."
             )
+        logger.info(
+            "Solving status '%s' with termination condition '%s'",
+            solve_status.value,
+            getattr(condition, "value", condition),
+        )
         check_objective_value(n, snakemake.params.solving, planning_horizons)
 
     n.meta["snakemake_config"] = dict(

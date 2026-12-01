@@ -15,7 +15,6 @@ This script is called by Snakemake rules:
 
 import logging
 from pathlib import Path
-from typing import Dict, Tuple
 
 import numpy as np
 import pandas as pd
@@ -31,23 +30,6 @@ if str(ROOT) not in sys.path:
 from scripts._helpers import configure_logging
 
 logger = logging.getLogger(__name__)
-
-def _find_scenario_level(mi: pd.MultiIndex, scenario_names: list[str]) -> int | None:
-    """
-    Return the level index in a MultiIndex that corresponds to scenarios.
-
-    Works even if the level name is None, by matching the set of values against scenario_names.
-    """
-    if not isinstance(mi, pd.MultiIndex):
-        return None
-
-    scen_set = set(map(str, scenario_names))
-    for lvl in range(mi.nlevels):
-        vals = pd.Index(mi.get_level_values(lvl).unique()).map(str)
-        if len(vals) > 0 and set(vals).issubset(scen_set):
-            return lvl
-    return None
-
 
 def read_probabilities(path: str) -> dict[str, float]:
     """Read stochastic scenario probabilities from a YAML file."""
@@ -107,40 +89,7 @@ def _is_scenario_columns(cols: pd.Index) -> bool:
     return isinstance(cols, pd.MultiIndex) and ("scenario" in cols.names) and ("name" in cols.names)
 
 
-def _slice_static(df: pd.DataFrame, scenario: str, scenario_names: list[str]) -> pd.DataFrame:
-    if getattr(df, "empty", False):
-        return df
-    if not isinstance(df.index, pd.MultiIndex):
-        return df
-
-    lvl = None
-    if "scenario" in df.index.names:
-        lvl = df.index.names.index("scenario")
-    else:
-        lvl = _find_scenario_level(df.index, scenario_names)
-
-    if lvl is None:
-        return df
-
-    available = pd.Index(df.index.get_level_values(lvl).unique()).map(str)
-
-    if str(scenario) in set(available):
-        out = df.xs(scenario, level=lvl, drop_level=True)
-        return out
-
-    # fallback: scenario-invariant
-    if len(available) == 1:
-        s0 = df.index.get_level_values(lvl).unique()[0]
-        logger.warning("Static table has only scenario=%r; using it for scenario=%r.", s0, scenario)
-        return df.xs(s0, level=lvl, drop_level=True)
-
-    raise KeyError(f"Scenario {scenario!r} not found. Available: {available.tolist()}")
-
-
-
-
-
-def _expected_static(df: pd.DataFrame, probs: Dict[str, float]) -> pd.DataFrame:
+def _expected_static(df: pd.DataFrame, probs: dict[str, float]) -> pd.DataFrame:
     """Probability-weighted expected value for static tables (rare, but safe)."""
     if not _is_scenario_index(df.index):
         return df
@@ -165,63 +114,6 @@ def _expected_static(df: pd.DataFrame, probs: Dict[str, float]) -> pd.DataFrame:
     out = out.reindex(columns=[c for c in df.columns if c in out.columns])
     out.index.name = "name"
     return out
-
-
-def _slice_timeseries(ts: pd.DataFrame | pd.Series, scenario: str, scenario_names: list[str]):
-    if getattr(ts, "empty", False):
-        return ts
-
-    # We expect DataFrame with snapshots index and columns as names (or MultiIndex).
-    if isinstance(ts, pd.Series):
-        # Rare but handle: MultiIndex on index
-        if not isinstance(ts.index, pd.MultiIndex):
-            return ts
-
-        lvl = None
-        if "scenario" in ts.index.names:
-            lvl = ts.index.names.index("scenario")
-        else:
-            lvl = _find_scenario_level(ts.index, scenario_names)
-
-        if lvl is None:
-            return ts
-
-        available = pd.Index(ts.index.get_level_values(lvl).unique()).map(str)
-        if str(scenario) in set(available):
-            return ts.xs(scenario, level=lvl, drop_level=True)
-
-        if len(available) == 1:
-            s0 = ts.index.get_level_values(lvl).unique()[0]
-            logger.warning("Series has only scenario=%r; using it for scenario=%r.", s0, scenario)
-            return ts.xs(s0, level=lvl, drop_level=True)
-
-        raise KeyError(f"Scenario {scenario!r} not found in Series. Available: {available.tolist()}")
-
-    # DataFrame case
-    if not isinstance(ts.columns, pd.MultiIndex):
-        return ts
-
-    lvl = None
-    if "scenario" in ts.columns.names:
-        lvl = ts.columns.names.index("scenario")
-    else:
-        lvl = _find_scenario_level(ts.columns, scenario_names)
-
-    if lvl is None:
-        return ts
-
-    available = pd.Index(ts.columns.get_level_values(lvl).unique()).map(str)
-    if str(scenario) in set(available):
-        out = ts.xs(scenario, axis=1, level=lvl, drop_level=True)
-        return out
-
-    if len(available) == 1:
-        s0 = ts.columns.get_level_values(lvl).unique()[0]
-        logger.warning("Time series has only scenario=%r; using it for scenario=%r.", s0, scenario)
-        return ts.xs(s0, axis=1, level=lvl, drop_level=True)
-
-    raise KeyError(f"Scenario {scenario!r} not found in columns. Available: {available.tolist()}")
-
 
 
 def _expected_timeseries(ts: pd.DataFrame, probs: dict[str, float]) -> pd.DataFrame:
@@ -319,103 +211,40 @@ def _expected_timeseries(ts: pd.DataFrame, probs: dict[str, float]) -> pd.DataFr
 
 
 
-def _iter_static_tables(n: pypsa.Network) -> Tuple[str, pd.DataFrame]:
-    """Yield (attr_name, df) for all DataFrame attributes that look like component tables."""
-    for attr in dir(n):
-        if attr.startswith("_"):
-            continue
-        try:
-            obj = getattr(n, attr)
-        except Exception:
-            continue
-        if isinstance(obj, pd.DataFrame):
-            yield attr, obj
+def build_view(
+    n: pypsa.Network, mode: str, probs: dict[str, float], scenario: str | None
+) -> pypsa.Network:
+    """Extract one scenario or average the component tables in a deterministic network."""
+    if mode == "scenario":
+        if not scenario:
+            raise ValueError("Scenario mode requires a scenario name.")
+        return n.get_scenario(scenario)
 
-
-def _iter_timeseries_tables(n: pypsa.Network):
-    """
-    Yield (tname, field, obj) for ALL time-dependent tables present in <something>_t containers.
-
-    Notes
-    -----
-    - This iterates directly over Network attributes ending with '_t' (e.g. buses_t, loads_t, ...)
-      to avoid relying on n.components iteration behavior (which can yield objects, not strings).
-    - It captures both input time series and outputs (e.g. marginal_price, p, ...).
-    """
-    for tname in dir(n):
-        if not tname.endswith("_t"):
-            continue
-        if not hasattr(n, tname):
-            continue
-
-        container = getattr(n, tname)
-        if container is None:
-            continue
-
-        # PyPSA *_t containers are usually dict-like (AttrDict / dict)
-        if hasattr(container, "items"):
-            for field, obj in container.items():
-                if isinstance(obj, (pd.DataFrame, pd.Series)):
-                    yield tname, field, obj
-        else:
-            # Fallback: attribute-based container
-            for field in dir(container):
-                if field.startswith("_"):
-                    continue
-                obj = getattr(container, field)
-                if isinstance(obj, (pd.DataFrame, pd.Series)):
-                    yield tname, field, obj
-
-
-
-
-def build_view(n: pypsa.Network, mode: str, probs: Dict[str, float], scenario: str | None) -> pypsa.Network:
-    """Return a deterministic-view network."""
-    m = n.copy()
-
-    if mode not in {"average", "scenario"}:
+    if mode != "average":
         raise ValueError(f"Unknown mode={mode}")
 
-    if mode == "scenario" and not scenario:
-        raise ValueError("Scenario mode requires a scenario name.")
-
-    # Static tables
-    for attr, df in _iter_static_tables(m):
-        if mode == "scenario":
-            new_df = _slice_static(df, scenario, m.scenarios.tolist())
-        else:
-            new_df = _expected_static(df, probs)
-        try:
-            setattr(m, attr, new_df)
-        except Exception:
-            # Some attributes might be read-only; ignore safely.
-            pass
-
-    # Time series tables
-    for tname, field, df in _iter_timeseries_tables(m):
-        if mode == "scenario":
-            new_ts = _slice_timeseries(df, scenario, m.scenarios.tolist())
-        else:
-            new_ts = _expected_timeseries(df, probs)
-        try:
-            setattr(getattr(m, tname), field, new_ts)
-        except Exception:
-            pass
-
-    return m
+    view = n.get_scenario(n.scenarios[0])
+    view.name = n.name
+    for name, component in n.components.items():
+        target = view.components[name]
+        if _is_scenario_index(component.static.index) and not component.static.empty:
+            target.static = _expected_static(component.static, probs)
+        for attribute, series in component.dynamic.items():
+            if _is_scenario_columns(series.columns) and not series.empty:
+                target.dynamic[attribute] = _expected_timeseries(series, probs)
+    return view
 
 
 if __name__ == "__main__":
     if "snakemake" not in globals():
         from scripts._helpers import mock_snakemake
 
-        snakemake = mock_snakemake("export_stochastic_average",
-                                    configfiles=["config/test_stoch/config.yaml"],
-                                    clusters='adm',
-                                    opts='',
-                                    sector_opts='',
-                                    planning_horizons='2050',
-                                    stoch_scenario='high')
+        snakemake = mock_snakemake(
+            "export_stochastic_average",
+            configfiles="config/test/config.stochastic.yaml",
+            horizon="2050",
+            solver="highs",
+        )
 
     configure_logging(snakemake)
     n = pypsa.Network(snakemake.input.network)

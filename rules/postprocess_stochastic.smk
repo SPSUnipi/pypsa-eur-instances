@@ -161,8 +161,9 @@ rule plot_balance_map_interactive_stochastic_scenario:
 rule make_summary_stochastic_scenario:
     """Compute summary statistics for one stochastic scenario."""
     input:
-        networks=RESULTS
-        + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
+        networks=[
+            RESULTS + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc"
+        ],
     output:
         nodal_costs=RESULTS
         + "csvs/stochastic_scenarios/{stoch_scenario}/individual/nodal_costs_{horizon}_{solver}.csv",
