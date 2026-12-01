@@ -2,19 +2,19 @@
 th_24c24:
   clustering:
     temporal:
-      resolution_sector: 24c24
+      chunking: 24c24
 
 th_48c24:
   clustering:
     temporal:
-      resolution_sector: 48c24
+      chunking: 48c24
 
 th_168c24:
   clustering:
     temporal:
-      resolution_sector: 168c24
+      chunking: 168c24
 
 th_365c24:
   clustering:
     temporal:
-      resolution_sector: 1H
+      averaging: false

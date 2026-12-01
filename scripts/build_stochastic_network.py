@@ -31,7 +31,6 @@ if str(ROOT) not in sys.path:
 from scripts._helpers import (  # noqa: E402
     configure_logging,
     set_scenario_config,
-    update_config_from_wildcards,
 )
 from scripts.solve_network import prepare_network  # noqa: E402
 
@@ -1654,26 +1653,23 @@ if __name__ == "__main__":
         from scripts._helpers import mock_snakemake
 
         snakemake = mock_snakemake(
-            "build_stochastic_sector_network",
-            opts="",
-            clusters="adm",
-            configfiles="config/test_stochastic_scenarios/config.yaml",
-            sector_opts="",
-            planning_horizons="2050",
+            "build_stochastic_network",
+            configfiles="config/test/config.stochastic.yaml",
+            horizon="2050",
         )
 
     configure_logging(snakemake)
     set_scenario_config(snakemake)
-    update_config_from_wildcards(snakemake.config, snakemake.wildcards)
 
     n = pypsa.Network(snakemake.input.network)
-    planning_horizons = snakemake.wildcards.get("planning_horizons", None)
+    planning_horizons = snakemake.wildcards.horizon
 
     solve_opts = snakemake.params.solving["options"]
     np.random.seed(solve_opts.get("seed", 123))
 
     prepare_network(
         n,
+        config=snakemake.config,
         solve_opts=snakemake.params.solving["options"],
         foresight=snakemake.params.foresight,
         planning_horizons=planning_horizons,

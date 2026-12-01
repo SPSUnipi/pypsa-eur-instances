@@ -170,7 +170,7 @@ stochastic_scenarios:
 
 clustering:
   temporal:
-    resolution_sector: 48c24
+    chunking: 48c24
 
 solving:
   solver_options:

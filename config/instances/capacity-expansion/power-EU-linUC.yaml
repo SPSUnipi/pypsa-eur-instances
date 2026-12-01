@@ -27,7 +27,7 @@ scenario:
 
 clustering:
   temporal:
-    resolution_elec: 48c24
+    chunking: 48c24
 
 electricity:
   extendable_carriers:

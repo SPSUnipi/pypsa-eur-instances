@@ -36,7 +36,7 @@ stochastic_scenarios:
 
 clustering:
   temporal:
-    resolution_elec: 7c24
+    chunking: 7c24
 
 conventional:
   unit_commitment: true

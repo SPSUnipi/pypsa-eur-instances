@@ -3,13 +3,17 @@
 # SPDX-License-Identifier: MIT
 
 import pandas as pd
+import pypsa
 import pytest
 
 from scripts._helpers import (
     build_time_chunked_snapshot_weightings,
+    get_temporal_resolution,
     parse_time_chunking_resolution,
     update_config_from_wildcards,
 )
+from scripts.lib.validation.config.clustering import ClusteringConfig
+from scripts.prepare_sector_network import set_temporal_aggregation
 
 
 class Wildcards(dict):
@@ -55,4 +59,26 @@ def test_time_chunking_wildcard_updates_temporal_resolution():
     assert parse_time_chunking_resolution("12c24") == (12, 24)
     assert config["clustering"]["temporal"]["resolution_elec"] == "12c24"
     assert config["clustering"]["temporal"]["resolution_sector"] == "12c24"
+
+
+def test_chunking_is_applied_via_clustering_temporal(tmp_path):
+    temporal = ClusteringConfig(temporal={"chunking": "2c24"}).temporal.model_dump()
+    assert get_temporal_resolution(temporal) == ("chunking", "2c24")
+
+    n = pypsa.Network()
+    n.set_snapshots(pd.date_range("2013-01-01", periods=96, freq="h"))
+    weights = build_time_chunked_snapshot_weightings(
+        n.snapshots, n.snapshot_weightings, "2c24"
+    )
+    path = tmp_path / "weights.csv"
+    weights.to_csv(path)
+    sampled = set_temporal_aggregation(n, temporal, path)
+
+    pd.testing.assert_index_equal(sampled.snapshots, weights.index)
+    pd.testing.assert_series_equal(
+        sampled.snapshot_weightings.sum(), n.snapshot_weightings.sum()
+    )
+
+    with pytest.raises(ValueError, match="only one"):
+        ClusteringConfig(temporal={"chunking": "2c24", "averaging": "3h"})
 

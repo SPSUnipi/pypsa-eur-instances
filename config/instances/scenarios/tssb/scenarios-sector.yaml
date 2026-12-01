@@ -1,7 +1,7 @@
 th_24c24_demand_20:
   clustering:
     temporal:
-      resolution_sector: 24c24
+      chunking: 24c24
   stochastic_scenarios:
     file: config/instances/scenarios/tssb/stochastic-demand_20.yaml
   solving:
@@ -20,7 +20,7 @@ th_24c24_demand_20:
 th_120c24_demand_20:
   clustering:
     temporal:
-      resolution_sector: 120c24
+      chunking: 120c24
   stochastic_scenarios:
     file: config/instances/scenarios/tssb/stochastic-demand_20.yaml
   solving:

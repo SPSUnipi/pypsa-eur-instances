@@ -2,12 +2,12 @@
 th_24c24:
   clustering:
     temporal:
-      resolution_elec: 24c24
+      chunking: 24c24
 
 th_168c24:
   clustering:
     temporal:
-      resolution_elec: 168c24
+      chunking: 168c24
 
 #th_365c24:
 #  clustering:

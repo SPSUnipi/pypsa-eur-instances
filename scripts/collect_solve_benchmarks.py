@@ -77,6 +77,13 @@ def parse_benchmark_name(stem: str, solver: str | None = None) -> dict:
         "sector_opts": pd.NA,
         "planning_horizons": pd.NA,
     }
+    if match := re.fullmatch(r"solved_([0-9]{4})(?:_(.+))?", stem):
+        metadata.update(
+            case_result=f"solved_{match[1]}",
+            planning_horizons=match[1],
+            solver=solver or match[2],
+        )
+        return metadata
     if not case_name.startswith("base_s_"):
         return metadata
 
@@ -238,7 +245,10 @@ def collect_benchmarks(roots: list[Path], case_folders: bool = False) -> pd.Data
             path = benchmark_path.with_name(benchmark_path.name.removesuffix(".failed"))
             result_dir = result_directory(path)
             network_path = result_dir / "networks" / f"{path.name}.nc"
-            config_path = result_dir / "configs" / f"config.{path.name}.yaml"
+            config_name = (
+                path.name if path.name.startswith("solved_") else f"config.{path.name}"
+            )
+            config_path = result_dir / "configs" / f"{config_name}.yaml"
             network_metadata = {} if failed else read_network_metadata(network_path)
             if failed:
                 # Failed runs may not have exported their own config. Reuse the

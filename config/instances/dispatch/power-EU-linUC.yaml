@@ -34,7 +34,7 @@ electricity:
 
 clustering:
   temporal:
-    resolution_elec: 48c24
+    chunking: 48c24
 
 conventional:
   unit_commitment: true
