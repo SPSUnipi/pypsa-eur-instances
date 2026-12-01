@@ -189,6 +189,7 @@ def result_directory(path: Path) -> Path:
 
 def read_solver_metadata(config: dict) -> dict:
     """Read solver identity and limits from a saved run configuration."""
+    config = config.get("snakemake_config", config)
     metadata = {}
     solving = config.get("solving", {})
     solver = solving.get("solver", {})

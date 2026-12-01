@@ -12,6 +12,7 @@ def solve_input_network(w):
 
 
 rule solve_network:
+    """Optimises investment and dispatch for one planning horizon to minimise total system cost."""
     input:
         network=solve_input_network,
     output:
@@ -75,6 +76,7 @@ use rule solve_network as solve_network_for_solver with:
 
 
 rule solve_operations_network:
+    """Re-optimises dispatch only, holding the capacities from the solved network fixed."""
     input:
         network=RESULTS + "networks/solved_{horizon}.nc",
     output:

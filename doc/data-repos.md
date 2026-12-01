@@ -89,20 +89,6 @@ New data should generally not be added to the data, but externally retrieved in 
 - **License:** unknown
 - **Description:** Contains transmission projects in Europe from ENTSO-E Ten Year Network Development Plan (TYNDP).
 
-`data/ammonia_plants.csv`
-
-- **Source:** manually collected, mostly from ICIS
-- **Link:** https://www.icis.com/explore/resources/news/2023/01/18/10846094/insight-poor-demand-high-costs-stifle-europe-industry-despite-falling-gas-prices/
-- **License:** CC-BY 4.0 (for compiled dataset)
-- **Description:** Locations and production capacities of ammonia plants in Europe.
-
-`data/cement_plants-noneu.csv`
-
-- **Source:** manually collected, mostly from USGS
-- **Link:** https://www.usgs.gov/centers/national-minerals-information-center/international-minerals-statistics-and-information
-- **License:** CC0 ([reference](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits))
-- **Description:** Contains energy balances for Europe.
-
 `data/ch_cantons.csv`
 
 - **Source:** Wikipedia
@@ -145,7 +131,7 @@ New data should generally not be added to the data, but externally retrieved in 
 - **Source:** Energy Information Agency (EIA)
 - **Link:** https://www.eia.gov/international/data/world/electricity/electricity-generation
 - **License:** CC0 ([reference](https://www.eia.gov/about/copyrights_reuse.php))
-- **Description:** Contains country-level hydro-electric generato for Europe by year.
+- **Description:** Contains country-level hydro-electric generation for Europe by year.
 
 `data/heat_load_profile_BDEW.csv`
 
@@ -173,6 +159,13 @@ New data should generally not be added to the data, but externally retrieved in 
 - **License:** [custom](https://www.iaea.org/about/terms-of-use)
 - **Description:** Country-level nuclear power plant availability factors.
 
+`data/industry_heat_temperature_shares.csv`
+
+- **Source:** Fleiter et al. (2025), supplementary data, sheet `Industry_ESC_FEC`; own estimates for subsectors not covered, with sources per row
+- **Link:** https://doi.org/10.1002/ente.202300981
+- **License:** CC-BY 4.0
+- **Description:** Shares of industry process heat demand per subsector in the temperature bands below 100 °C, 100-200 °C, 200-500 °C and above 500 °C.
+
 `data/refineries-noneu.csv`
 
 - **Source:** manually collected, mostly from Energy Information Agency (EIA)
@@ -188,9 +181,20 @@ New data should generally not be added to the data, but externally retrieved in 
 - **License:** CC-BY 4.0
 - **Description:** Contains unit commitment parameters for thermal power plants.
 
-`data/biomass_transport_costs_supply_chain{1,2}.csv`
+`data/biomass_transport_costs_supplychain{1,2}.csv`
 
 - **Source:** European Commission Joint Research Centre (JRC)
 - **Link:** https://publications.jrc.ec.europa.eu/repository/handle/JRC98626
 - **License:** CC-BY 4.0 ([reference](https://commission.europa.eu/legal-notice_en#copyright-notice))
 - **Description:** Contains transport costs for different types of biomass.
+
+## User-editable files
+
+These files in `data/` are templates or registries rather than data sources.
+
+- `data/agg_p_nom_minmax.csv`: minimum and maximum capacities per country and carrier for `solving: agg_p_nom_limits`.
+- `data/custom_costs.csv`: overrides for the technology cost assumptions, applied by `process_cost_data` (`costs: custom_cost_fn`).
+- `data/custom_powerplants.csv`: additional power plants merged into the powerplant list by [build_powerplants][] (`electricity: custom_powerplants`).
+- `data/custom_extra_functionality.py`: template for custom constraints added during solving (`solving: options: custom_extra_functionality`).
+- `data/parameter_corrections.yaml`: manual corrections of line and link parameters of the `entsoegridkit` base network.
+- `data/versions.csv`: registry of dataset versions and sources, see [data versioning](data_sources.md#managing_data_versions).

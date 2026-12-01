@@ -38,7 +38,7 @@ loop over the horizons:
 - `perfect` composes every horizon in sequence, each one reading the previous
   horizon's *composed* network, and then solves them all together.
 
-See [foresight](foresight.md) for the details.
+See [foresight](design/foresight.md) for the details.
 
 ## How to use this guide
 
@@ -277,7 +277,7 @@ Set the years you do not want to `null`.
 A mapping and a scalar mean two different things. A mapping constrains each listed
 year on its own. A scalar is a single budget across all periods; under perfect
 foresight it becomes one cumulative constraint attached to the final horizon
-instead of a per-period cap. See [foresight](foresight.md) for the exact semantics
+instead of a per-period cap. See [foresight](design/foresight.md) for the exact semantics
 in each mode.
 
 !!! warning "List every horizon you optimise"
@@ -422,8 +422,7 @@ unconstrained to zero-emission.
 To restore the *old behaviour*, set: `co2_budget: {upper: null, lower: null}`. To migrate your previous `<x> t` values, divide your old values by `1e9`.
 
 **Relative budgets are always measured against 1990.**
-`energy.base_emissions_year` no longer influences the CO₂ baseline; it still controls
-`build_co2_totals`. For electricity-only runs the baseline still covers every sector
+`energy.base_emissions_year` is removed. For electricity-only runs the baseline still covers every sector
 that is flagged in `sector:`, which makes a relative budget almost non-binding.
 *Old behaviour:* nothing to do for sector runs with a 1990 baseline. Otherwise
 rescale `upper` by hand or use `relative: false`. For electricity-only runs, switch

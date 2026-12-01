@@ -11,6 +11,8 @@ tutorial: false
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#logging_cf
 logging:
   level: INFO
+  console_level: WARNING
+  file_level:
   format: "%(levelname)s:%(name)s:%(message)s"
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#remote_cf
@@ -89,9 +91,8 @@ countries:
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#snapshots_cf
 snapshots:
-  start: "2013-01-01"
-  end: "2014-01-01"
-  inclusive: left
+  start: "2013-01-01 00:00"
+  end: "2013-12-31 23:00"
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#enable_cf
 enable:
@@ -100,6 +101,7 @@ enable:
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#co2_budget_cf
 co2_budget:
   emissions_scope: CO2
+  international_bunkers: false
   relative: true
   upper:
     2020: 0.72
@@ -155,6 +157,7 @@ electricity:
     Link: []
   powerplants_filter: "(DateOut > 2025 or DateOut != DateOut) and (DateIn < 2026 or DateIn != DateIn)"
   custom_powerplants: false
+  custom_powerplants_fn: data/custom_powerplants.csv
   everywhere_powerplants: []
   conventional_carriers:
   - nuclear
@@ -427,6 +430,42 @@ renewable:
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#conventional_cf
 conventional:
+  estimate_efficiencies:
+    enable: false
+    reference_year: 2025
+    degradation_start: 10
+    degradation_rate: 0.001
+    parameters:
+      lignite:
+        efficiency: 0.25
+        slope: 0.003
+        year: 1960
+        max: 0.42
+      coal:
+        efficiency: 0.28
+        slope: 0.003
+        year: 1960
+        max: 0.44
+      CCGT:
+        efficiency: 0.4
+        slope: 0.004
+        year: 1980
+        max: 0.6
+      OCGT:
+        efficiency: 0.28
+        slope: 0.003
+        year: 1970
+        max: 0.41
+      oil:
+        efficiency: 0.28
+        slope: 0.002
+        year: 1960
+        max: 0.38
+      nuclear:
+        efficiency: 0.33
+        slope: 0.0
+        year: 1960
+        max: 0.33
   unit_commitment: false
   dynamic_fuel_price: false
   fuel_price_rolling_window: 6
@@ -503,35 +542,15 @@ load:
   scaling_factor: 1.0
   fixed_year: false
   supplement_synthetic: true
+  prefer_synthetic: false
   substation_only: true
   distribution_key:
     gdp: 0.6
     population: 0.4
 
-# docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#pypsa_eur_cf
-pypsa_eur:
-  Bus:
-  - AC
-  Link:
-  - DC
-  Generator:
-  - onwind
-  - "offwind-ac"
-  - "offwind-dc"
-  - "offwind-float"
-  - "solar-hsat"
-  - solar
-  - ror
-  - nuclear
-  StorageUnit:
-  - PHS
-  - hydro
-  Store: []
-
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#energy_cf
 energy:
   energy_totals_year: 2023
-  base_emissions_year: 1990
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#biomass_cf
 biomass:
@@ -615,6 +634,16 @@ existing_capacities:
   - 2010
   - 2015
   - 2019
+  industry_plants: false
+  blast_furnace_announced_retirement: true
+  grouping_years_industry:
+  - 1995
+  - 2000
+  - 2005
+  - 2010
+  - 2015
+  - 2020
+  - 2025
   threshold_capacity: 10
   default_heating_lifetime: 20
   solar_rooftop_ratio: 0.5
@@ -719,6 +748,7 @@ sector:
       rolling_window_ambient_temperature: 72
       relative_annual_temperature_reduction: 0.01
     ptes:
+      enable: true
       dynamic_capacity: false
       supplemental_heating:
         enable: false
@@ -830,7 +860,7 @@ sector:
   agriculture_machinery_oil_share: 0.5
   agriculture_machinery_fuel_efficiency: 0.7
   agriculture_machinery_electric_efficiency: 0.3
-  shipping_hydrogen_liquefaction: false
+  shipping_endogenous: []
   shipping_hydrogen_share:
     2020: 0
     2025: 0
@@ -855,8 +885,19 @@ sector:
     2040: 0.45
     2045: 0.2
     2050: 0
-  shipping_methanol_efficiency: 0.46
+  shipping_lng_share:
+    2020: 0
+    2025: 0
+    2030: 0
+    2035: 0
+    2040: 0
+    2045: 0
+    2050: 0
+  shipping_methanol_efficiency: 0.4
   shipping_oil_efficiency: 0.4
+  shipping_lng_efficiency: 0.4
+  shipping_lng_methane_slip: 0.031
+  shipping_methane_gwp100: 25.0
   aviation_demand_factor: 1.0
   HVC_demand_factor: 1.0
   time_dep_hp_cop: true
@@ -877,7 +918,7 @@ sector:
     annualise_cost: true
     tax_weighting: false
     construction_index: true
-  tes: true
+  ttes: true
   boilers: true
   resistive_heaters: true
   oil_boilers: false
@@ -890,12 +931,60 @@ sector:
     fuel:
     - solid biomass
     - gas
+    fuel_cc:
+    - solid biomass
+    - gas
     micro_chp: false
   solar_thermal: true
   solar_cf_correction: 0.788457
   methanation: true
   coal_cc: false
+  ccgt_cc: false
   dac: true
+  rock_weathering:
+    enable: false
+    corine:
+    - 12
+    - 13
+    - 14
+    natura: false
+    excluder_resolution: 250
+    max_land_usage: 0.2
+    min_mean_temp: 10
+    co2_removal_per_sqkm: 309
+  biochar:
+    enable: false
+    corine:
+    - 12
+    - 13
+    - 14
+    natura: false
+    excluder_resolution: 250
+    max_land_usage: 0.2
+    application_per_sqkm: 1500
+    application_years: 25
+    use_waste_heat: 0.25
+  afforestation:
+    enable: false
+    corine:
+    - 29
+    natura: false
+    excluder_resolution: 250
+    max_land_usage: 1.0
+    credited_share: 0.8
+  perennials:
+    enable: false
+    hectares_per_mwh: 0.06
+    co2_removal_per_hectare: 2
+    yield_per_hectare: 7.5
+    harvest_months:
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
   co2_vent: false
   heat_vent:
     urban central: true
@@ -905,6 +994,7 @@ sector:
   allam_cycle_gas: false
   hydrogen_fuel_cell: true
   hydrogen_turbine: true
+  electrolysis: true
   SMR: true
   SMR_cc: true
   regional_oil_demand: true
@@ -928,7 +1018,6 @@ sector:
     2045: 250
     2050: 250
   co2_sequestration_cost: 30
-  co2_sequestration_lifetime: 50
   co2_spatial: true
   co2_network: true
   co2_network_cost_factor: 1
@@ -956,6 +1045,7 @@ sector:
       allam: false
     biomass_to_methanol: true
     biomass_to_methanol_cc: false
+    meoh_to_oa: false
   ammonia: true
   min_part_load_electrolysis: 0
   min_part_load_fischer_tropsch: 0.5
@@ -999,6 +1089,16 @@ sector:
     CO2 pipeline:
       efficiency_per_1000km: 1
   H2_network: true
+  transport_corridors:
+    H2:
+      min_degree: 1
+      max_offshore_distance: .inf
+    CO2:
+      min_degree: 1
+      max_offshore_distance: .inf
+    biomass:
+      min_degree: 1
+      max_offshore_distance: .inf
   gas_network: true
   H2_retrofit: false
   H2_retrofit_capacity_per_CH4: 0.6
@@ -1007,11 +1107,30 @@ sector:
   gas_distribution_grid_cost_factor: 1.0
   biomass_spatial: true
   biomass_transport: false
+  unsustainable_biomass_upstream_emissions: false
   biogas_upgrading: true
   biogas_upgrading_cc: false
   conventional_generation:
     OCGT: gas
     CCGT: gas
+  industry_heat:
+    enable: false
+    min_part_load: 0.8
+    exclude_sectors:
+    - Pulp production
+    technologies:
+      "heat100-200":
+      - solid biomass
+      - gas
+      - heat pump
+      - electric boiler
+      "heat200-500":
+      - solid biomass
+      - gas
+      - hydrogen
+      heat500+:
+      - gas
+      - hydrogen
   biomass_to_liquid: true
   biomass_to_liquid_cc: false
   electrobiofuels: true
@@ -1019,6 +1138,7 @@ sector:
   biosng_cc: false
   bioH2: false
   municipal_solid_waste: false
+  waste_spatial: false
   limit_max_growth:
     enable: false
     factor: 1.3
@@ -1054,6 +1174,8 @@ sector:
       methanol: 121
       gas: 122
       oil: 125
+  endogenous_sectors: []
+  hbi_relocation: false
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#industry_cf
 industry:
@@ -1118,6 +1240,9 @@ industry:
   HVC_environment_sequestration_fraction: 0.0
   waste_to_energy: false
   waste_to_energy_cc: false
+  solid_biomass_for_industry_cc: true
+  gas_for_industry_cc: true
+  process_emissions_cc: true
   sector_ratios_fraction_future:
     2020: 0.0
     2025: 0.05
@@ -1136,10 +1261,12 @@ industry:
   methanol_production_today: 1.5
   MWh_elec_per_tMeOH: 0.167
   MWh_CH4_per_tMeOH: 10.25
+  MWh_naphtha_per_tHVC: 12.622
   MWh_MeOH_per_tMeOH: 5.528
   hotmaps_locate_missing: false
   reference_year: 2023
   oil_refining_emissions: 0.013
+  temporal_electricity_industry_load: true
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#costs_cf
 costs:
@@ -1177,6 +1304,7 @@ clustering:
     remove_islands: false
     aggregate_to_tyndp: false
   simplify_network:
+    to_380: true
     to_substations: false
     remove_stubs: true
     remove_stubs_across_borders: false
@@ -1235,7 +1363,10 @@ solving:
     track_iterations: false
     min_iterations: 2
     max_iterations: 3
-    transmission_losses: 2
+    transmission_losses:
+      mode: secants
+      atol: 15
+      rtol: 0.5
     linearized_unit_commitment: true
     horizon: 365
     overlap: 0
@@ -1382,6 +1513,13 @@ solving:
       baralg: 4
       barhggpu: 1
       barhgreltol: 1.0e-05
+    "mosek-default":
+      MSK_IPAR_NUM_THREADS: 8
+      MSK_IPAR_OPTIMIZER: MSK_OPTIMIZER_INTPNT
+      MSK_IPAR_INTPNT_BASIS: MSK_BI_NEVER
+      MSK_DPAR_INTPNT_TOL_REL_GAP: 1.0e-05
+      MSK_DPAR_INTPNT_TOL_PFEAS: 1.0e-06
+      MSK_DPAR_INTPNT_TOL_DFEAS: 1.0e-06
     "cbc-default": {}
     "glpk-default": {}
     "smspp-ucblock":
@@ -1608,7 +1746,6 @@ solving:
     expected_value:
     atol: 10000
     rtol: 0.001
-  oetc:
   mem_mb: 128000
   memory_logging_frequency: 5
   runtime: 48h
@@ -1638,7 +1775,13 @@ data:
   gem_gcct:
     source: archive
     version: latest
+  gem_gct:
+    source: archive
+    version: latest
   instrat_co2_prices:
+    source: primary
+    version: latest
+  co2_removal_data:
     source: primary
     version: latest
   co2stop:
@@ -1714,6 +1857,12 @@ data:
     source: archive
     version: latest
   ghg_emissions:
+    source: archive
+    version: latest
+  ghg_emissions_energy_community:
+    source: archive
+    version: latest
+  desnz_ghg_emissions:
     source: archive
     version: latest
   gebco:
@@ -1795,6 +1944,9 @@ data:
     source: archive
     version: latest
   bidding_zones_entsoepy:
+    source: archive
+    version: latest
+  ffe_industry_load_profiles:
     source: archive
     version: latest
 

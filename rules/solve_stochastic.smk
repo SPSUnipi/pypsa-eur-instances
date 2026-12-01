@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: MIT
 
 rule build_stochastic_network:
+    """Apply stochastic scenarios to a composed network."""
     input:
         network=resources("networks/composed_{horizon}.nc"),
     output:
@@ -41,6 +42,7 @@ if (
 ):
 
     rule export_stochastic_average:
+        """Export a probability-weighted view of a stochastic solution."""
         input:
             network=RESULTS
             + "networks/solved_{horizon}_{solver}.nc",
@@ -70,6 +72,7 @@ if (
 if config["stochastic_scenarios"]["export"]["scenarios"] or RUN_STOCHASTIC_POSTPROCESS:
 
     rule export_stochastic_scenario:
+        """Export a deterministic view of one solved stochastic scenario."""
         input:
             network=RESULTS
             + "networks/solved_{horizon}_{solver}.nc",

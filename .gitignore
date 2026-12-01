@@ -31,7 +31,6 @@ investment_candidates*
 /logs
 /notebooks
 /data/*
-/cutouts
 /tmp
 doc/_build
 _build

@@ -4,6 +4,7 @@
 
 
 rule plot_power_network_stochastic_scenario:
+    """Plot the power network for a stochastic scenario."""
     input:
         network=RESULTS
         + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
@@ -34,6 +35,7 @@ rule plot_power_network_stochastic_scenario:
 
 
 rule plot_hydrogen_network_stochastic_scenario:
+    """Plot the hydrogen network for a stochastic scenario."""
     input:
         network=RESULTS
         + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
@@ -64,6 +66,7 @@ rule plot_hydrogen_network_stochastic_scenario:
 
 
 rule plot_gas_network_stochastic_scenario:
+    """Plot the gas network for a stochastic scenario."""
     input:
         network=RESULTS
         + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
@@ -93,6 +96,7 @@ rule plot_gas_network_stochastic_scenario:
 
 
 rule plot_balance_map_stochastic_scenario:
+    """Plot a static carrier balance map for a stochastic scenario."""
     input:
         network=RESULTS
         + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
@@ -123,6 +127,7 @@ rule plot_balance_map_stochastic_scenario:
 
 
 rule plot_balance_map_interactive_stochastic_scenario:
+    """Plot an interactive carrier balance map for a stochastic scenario."""
     input:
         network=RESULTS
         + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
@@ -154,6 +159,7 @@ rule plot_balance_map_interactive_stochastic_scenario:
 
 
 rule make_summary_stochastic_scenario:
+    """Compute summary statistics for one stochastic scenario."""
     input:
         networks=RESULTS
         + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
@@ -211,6 +217,7 @@ rule make_summary_stochastic_scenario:
 
 
 rule plot_balance_timeseries_stochastic_scenario:
+    """Plot balance time series for a stochastic scenario."""
     input:
         network=RESULTS
         + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
@@ -244,6 +251,7 @@ rule plot_balance_timeseries_stochastic_scenario:
 
 
 rule plot_heatmap_timeseries_stochastic_scenario:
+    """Plot time-series heatmaps for a stochastic scenario."""
     input:
         network=RESULTS
         + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
@@ -277,6 +285,7 @@ rule plot_heatmap_timeseries_stochastic_scenario:
 
 
 rule plot_interactive_bus_balance_stochastic_scenario:
+    """Plot interactive bus balances for a stochastic scenario."""
     input:
         network=RESULTS
         + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
