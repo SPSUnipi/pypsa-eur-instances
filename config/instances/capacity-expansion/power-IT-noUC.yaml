@@ -6,7 +6,7 @@ run:
   scenarios:
     enable: true
     file: config/instances/scenarios/scenarios-power.yaml
-    cluster_counts: [5, 20, 50]
+    cluster_counts: [5]
   disable_progressbar: true
   shared_resources:
     policy: false

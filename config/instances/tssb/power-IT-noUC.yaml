@@ -2,11 +2,11 @@
 
 run:
   prefix: "capacity-expansion-tssb-power-IT-noUC"
-  name: all
+  name: th_24c24_demand_10__c5
   scenarios:
     enable: true
-    file: config/instances/scenarios/tssb/scenarios-power-limited.yaml
-    cluster_counts: [5, 20]
+    file: config/instances/scenarios/tssb/scenarios-power-limited-24.yaml
+    cluster_counts: [5]
   disable_progressbar: true
   shared_resources:
     policy: false
@@ -46,5 +46,5 @@ solving:
   solver:
     # name: [gurobi, smspp, smspp, smspp]
     # options: [gurobi-default, smspp-tssb, smspp-tssb-bds, smspp-tssb-ib-par]
-    name: [gurobi, smspp, smspp]
-    options: [gurobi-default, smspp-tssb-ib-par, smspp-tssb-bds]
+    name: [gurobi, smspp]
+    options: [gurobi-default, smspp-tssb-ib-par]
