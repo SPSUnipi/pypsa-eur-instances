@@ -3,7 +3,7 @@
 # yaml-language-server: $schema=./schema.default.json
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#version_cf
-version: v2026.09.0
+version: v2026.11.1
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#tutorial_cf
 tutorial: false
@@ -342,8 +342,10 @@ renewable:
         slope: 35.0
         azimuth: 180.0
       tracking:
+      dc_ac_ratio: 1.25
     resource_classes: 1
     capacity_per_sqkm: 5.1
+    ac_cost_share: 0.18
     correction_factor: 1.0
     corine:
     - 1
@@ -382,8 +384,10 @@ renewable:
         slope: 35.0
         azimuth: 180.0
       tracking: horizontal
+      dc_ac_ratio: 1.25
     resource_classes: 1
     capacity_per_sqkm: 4.43
+    ac_cost_share: 0.15
     correction_factor: 1.0
     corine:
     - 1
@@ -1059,6 +1063,8 @@ sector:
   use_electrolysis_waste_heat: 0.25
   electricity_transmission_grid: true
   electricity_distribution_grid: true
+  solar_rooftop_dc_ac_ratio: 1.075
+  solar_rooftop_ac_cost_share: 0.23
   electricity_grid_connection: true
   transmission_efficiency:
     enable:
@@ -1816,6 +1822,12 @@ data:
     version: latest
   scigrid_gas:
     source: primary
+    version: latest
+  hera:
+    source: archive
+    version: latest
+  hera_test_cutout:
+    source: archive
     version: latest
   seawater_temperature:
     source: archive
