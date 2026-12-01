@@ -14,6 +14,7 @@ and small conveniences for downloading data and retrying flaky calls.
 
 import atexit
 import contextlib
+import copy
 import logging
 import os
 import re
@@ -202,14 +203,33 @@ def get_temporal_resolution(temporal: dict) -> tuple[str, int | str] | None:
     return method, int(value)
 
 
+def load_run_scenarios(scenario_config: dict, path: Path) -> dict:
+    """Load scenario overrides and expand the optional cluster-count sweep."""
+    scenarios = yaml.safe_load(path.read_text()) or {}
+    for overrides in scenarios.values():
+        migrate_deprecated_keys(overrides)
+
+    counts = scenario_config.get("cluster_counts", [])
+    if not counts:
+        return scenarios
+
+    expanded = {}
+    for name, overrides in scenarios.items():
+        for count in counts:
+            variant = copy.deepcopy(overrides)
+            update_config(
+                variant, {"clustering": {"cluster_network": {"n_clusters": count}}}
+            )
+            expanded[f"{name}__c{count}"] = variant
+    return expanded
+
+
 def get_scenarios(run: dict) -> dict:
     scenario_config = run.get("scenarios", {})
     if run["name"] and scenario_config.get("enable"):
         fn = Path(scenario_config["file"])
         if fn.exists():
-            scenarios = yaml.safe_load(fn.read_text())
-            for overrides in scenarios.values():
-                migrate_deprecated_keys(overrides)
+            scenarios = load_run_scenarios(scenario_config, fn)
             if run["name"] == "all":
                 run["name"] = list(scenarios.keys())
             return scenarios
@@ -486,17 +506,11 @@ def mute_print() -> Iterator[None]:
 def set_scenario_config(snakemake):
     scenario = snakemake.config["run"].get("scenarios", {})
     if scenario.get("enable") and "run" in snakemake.wildcards.keys():  # noqa: SIM118
-        try:
-            with open(scenario["file"]) as f:
-                scenario_config = yaml.safe_load(f)
-        except FileNotFoundError:
-            # fallback for mock_snakemake
-            script_dir = Path(__file__).parent.resolve()
-            root_dir = script_dir.parent
-            with open(root_dir / scenario["file"]) as f:
-                scenario_config = yaml.safe_load(f)
+        path = Path(scenario["file"])
+        if not path.exists():
+            path = Path(__file__).resolve().parents[1] / path
+        scenario_config = load_run_scenarios(scenario, path)
         overrides = scenario_config[snakemake.wildcards.run]
-        migrate_deprecated_keys(overrides)
         update_config(snakemake.config, overrides)
 
 

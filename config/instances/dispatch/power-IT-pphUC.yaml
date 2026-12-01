@@ -6,6 +6,7 @@ run:
   scenarios:
     enable: true
     file: config/instances/scenarios/scenarios-power.yaml
+    cluster_counts: [2, 20, 50]
   disable_progressbar: true
   shared_resources:
     policy: false
@@ -14,13 +15,8 @@ run:
 
 foresight: overnight
 
-scenario:
-  clusters:
-  - 2
-  - 20
-  - 50
-  opts:
-  - ''
+sector:
+  enabled: false
 
 countries:
 - IT

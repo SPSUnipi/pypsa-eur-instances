@@ -27,6 +27,7 @@ run:
   scenarios:
     enable: false
     file: config/scenarios.yaml
+    cluster_counts: []
   disable_progressbar: false
   shared_resources:
     policy: false

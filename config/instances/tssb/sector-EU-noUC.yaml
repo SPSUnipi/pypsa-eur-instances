@@ -6,6 +6,7 @@ run:
   scenarios:
     enable: true
     file: config/instances/scenarios/tssb/scenarios-sector.yaml
+    cluster_counts: [50, 100, 200, 1000]
   disable_progressbar: true
   shared_resources:
     policy: false
@@ -14,17 +15,8 @@ run:
 
 foresight: overnight
 
-scenario:
-  clusters:
-  - 50
-  - 100
-  - 200
-  - 1000
-
-  opts:
-  - ''
-
 sector:
+  enabled: true
   land_transport_fuel_cell_share:
     2020: 0
     2025: 0
@@ -56,7 +48,6 @@ sector:
   agriculture_machinery_oil_share: 0.5
   agriculture_machinery_fuel_efficiency: 0.7
   agriculture_machinery_electric_efficiency: 0.3
-  shipping_hydrogen_liquefaction: true
   shipping_hydrogen_share:
     2020: 0
     2025: 0

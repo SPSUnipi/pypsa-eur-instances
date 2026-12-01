@@ -122,7 +122,7 @@ def stochastic_postprocess_paths(w):
             run=run_name,
             horizon=config_provider("planning_horizons")({"run": run_name}),
             solver=solver_names({"run": run_name}),
-            stoch_scenario=STOCHASTIC_SCENARIOS,
+            stoch_scenario=stochastic_scenario_names({"run": run_name}),
         )
     ]
 

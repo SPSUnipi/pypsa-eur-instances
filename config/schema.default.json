@@ -5007,6 +5007,14 @@
                 "config/scenarios.yaml"
               ],
               "type": "string"
+            },
+            "cluster_counts": {
+              "description": "Run each selected scenario for every listed cluster count. The run names receive a `__cN` suffix.",
+              "items": {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
             }
           }
         },
@@ -9979,6 +9987,14 @@
             "config/scenarios.yaml"
           ],
           "type": "string"
+        },
+        "cluster_counts": {
+          "description": "Run each selected scenario for every listed cluster count. The run names receive a `__cN` suffix.",
+          "items": {
+            "exclusiveMinimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
         }
       }
     },
@@ -10886,6 +10902,14 @@
                 "config/scenarios.yaml"
               ],
               "type": "string"
+            },
+            "cluster_counts": {
+              "description": "Run each selected scenario for every listed cluster count. The run names receive a `__cN` suffix.",
+              "items": {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
             }
           }
         },

@@ -61,7 +61,7 @@ if (
         resources:
             mem_mb=8000,
         params:
-            scenarios_file=config["stochastic_scenarios"]["file"],
+            scenarios_file=config_provider("stochastic_scenarios", "file"),
             mode="average",
         message:
             "Exporting deterministic average view from stochastic solution"
@@ -93,7 +93,7 @@ if config["stochastic_scenarios"]["export"]["scenarios"] or RUN_STOCHASTIC_POSTP
         resources:
             mem_mb=8000,
         params:
-            scenarios_file=config["stochastic_scenarios"]["file"],
+            scenarios_file=config_provider("stochastic_scenarios", "file"),
             mode="scenario",
             scenario=lambda w: w.stoch_scenario,
         message:

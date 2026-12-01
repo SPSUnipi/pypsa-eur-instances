@@ -79,9 +79,9 @@ def benchmarks(fn):
 RESULTS = "results/" + RDIR
 workflow.default_target = config["run"]["default_target_rule"]
 
-def get_stochastic_scenarios():
+def get_stochastic_scenarios(filename):
     """Read stochastic scenario names from the external scenario file."""
-    scenario_file = Path(config["stochastic_scenarios"]["file"])
+    scenario_file = Path(filename)
 
     if not scenario_file.exists():
         raise FileNotFoundError(f"Stochastic scenario file not found: {scenario_file}")
@@ -99,22 +99,6 @@ def get_stochastic_scenarios():
     return [str(scenario) for scenario in scenarios]
 
 
-STOCHASTIC_SCENARIOS = (
-    get_stochastic_scenarios()
-    if config["stochastic_scenarios"]["enable"]
-    and (
-        config["stochastic_scenarios"]["export"]["scenarios"]
-        or config["stochastic_scenarios"]["postprocess"]["scenarios"]
-    )
-    else []
-)
-
-STOCHASTIC_SCENARIO_PATTERN = (
-    "|".join(re.escape(scenario) for scenario in STOCHASTIC_SCENARIOS)
-    if STOCHASTIC_SCENARIOS
-    else r"[^/]+"
-)
-
 RUN_STOCHASTIC_POSTPROCESS = (
     config["stochastic_scenarios"]["enable"]
     and config["stochastic_scenarios"]["postprocess"]["scenarios"]
@@ -130,6 +114,27 @@ wildcard_constraints:
 
 
 include: "rules/common.smk"
+
+
+def stochastic_scenario_names(w):
+    return get_stochastic_scenarios(config_provider("stochastic_scenarios", "file")(w))
+
+
+STOCHASTIC_SCENARIO_PATTERN = (
+    "|".join(
+        re.escape(name)
+        for name in sorted(
+            {
+                name
+                for run_name in ensure_list(run["name"])
+                for name in stochastic_scenario_names({"run": run_name})
+            }
+        )
+    )
+    if config["stochastic_scenarios"]["enable"]
+    and (config["stochastic_scenarios"]["export"]["scenarios"] or RUN_STOCHASTIC_POSTPROCESS)
+    else r"[^/]+"
+)
 
 # Data constants
 OSM_DATASET = dataset_version("osm")

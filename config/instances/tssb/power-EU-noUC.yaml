@@ -6,6 +6,7 @@ run:
   scenarios:
     enable: true
     file: config/instances/scenarios/tssb/scenarios-power.yaml
+    cluster_counts: [5, 20]
   disable_progressbar: true
   shared_resources:
     policy: false
@@ -14,13 +15,8 @@ run:
 
 foresight: overnight
 
-scenario:
-  clusters:
-  - 5
-  - 20
-
-  opts:
-  - ''
+sector:
+  enabled: false
 
 countries:
 - AL

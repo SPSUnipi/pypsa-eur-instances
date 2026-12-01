@@ -7,8 +7,32 @@ import pypsa
 import pytest
 from pydantic import ValidationError
 
-from scripts._helpers import get_temporal_resolution, rename_network_component
+from scripts._helpers import get_scenarios, get_temporal_resolution, rename_network_component
 from scripts.lib.validation.config.clustering import _TemporalConfig
+
+
+def test_scenario_cluster_sweep_preserves_overrides(tmp_path):
+    scenario_file = tmp_path / "scenarios.yaml"
+    scenario_file.write_text(
+        "short:\n  clustering:\n    temporal:\n      chunking: 24c24\nlong: {}\n"
+    )
+    run = {
+        "name": "all",
+        "scenarios": {
+            "enable": True,
+            "file": str(scenario_file),
+            "cluster_counts": [5, 20],
+        },
+    }
+
+    scenarios = get_scenarios(run)
+
+    assert run["name"] == ["short__c5", "short__c20", "long__c5", "long__c20"]
+    assert scenarios["short__c20"]["clustering"] == {
+        "cluster_network": {"n_clusters": 20},
+        "temporal": {"chunking": "24c24"},
+    }
+    assert scenarios["long__c5"]["clustering"]["cluster_network"]["n_clusters"] == 5
 
 
 def _build_network_with_generators() -> pypsa.Network:

@@ -14,16 +14,15 @@ run:
 
 foresight: overnight
 
-scenario:
-  clusters:
-  - 5
-  opts:
-  - ''
+sector:
+  enabled: false
 
 countries:
 - IT
 
 clustering:
+  cluster_network:
+    n_clusters: 5
   temporal:
     chunking: 48c24
 

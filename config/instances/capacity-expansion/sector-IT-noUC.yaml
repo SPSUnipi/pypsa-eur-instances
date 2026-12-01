@@ -15,7 +15,9 @@ run:
 foresight: overnight
 
 # Use a CO2 price instead of a hard emissions budget in this comparison.
-co2_budget: null
+co2_budget:
+  upper: null
+  lower: null
 
 costs:
   emission_prices:
@@ -23,18 +25,14 @@ costs:
     dynamic: false
     co2: 100.0  # EUR/tCO2; initial benchmark value
 
-scenario:
-  clusters:
-  - 20
-
-  opts:
-  - ''
-
 countries:
 - IT
 
 electricity:
+  conventional_carriers:
+  - nuclear
   renewable_carriers:
+  - hydro
   - solar
   - onwind
   - offwind-ac
@@ -50,19 +48,17 @@ electricity:
     - OCGT
     - CCGT
 
-# Also exclude existing solar-hsat when importing the electricity network.
-pypsa_eur:
-  Generator:
-  - onwind
-  - offwind-ac
-  - offwind-dc
-  - offwind-float
-  - solar
-  - ror
-  - nuclear
+renewable:
+  hydro:
+    carriers:
+    - ror
 
 sector:
-  tes: false
+  enabled: true
+  ttes: false
+  district_heating:
+    ptes:
+      enable: false
   # Avoid splitting bidirectional links into unsynchronised directional pairs.
   transmission_efficiency:
     enable: []
@@ -97,7 +93,6 @@ sector:
   agriculture_machinery_oil_share: 0.5
   agriculture_machinery_fuel_efficiency: 0.7
   agriculture_machinery_electric_efficiency: 0.3
-  shipping_hydrogen_liquefaction: true
   shipping_hydrogen_share:
     2020: 0
     2025: 0
@@ -162,6 +157,8 @@ stochastic_scenarios:
   enable: false
 
 clustering:
+  cluster_network:
+    n_clusters: 20
   temporal:
     chunking: 48c24
 

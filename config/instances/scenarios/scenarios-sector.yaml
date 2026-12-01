@@ -17,4 +17,4 @@ th_168c24:
 th_365c24:
   clustering:
     temporal:
-      averaging: false
+      chunking: false

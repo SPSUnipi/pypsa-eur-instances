@@ -14,12 +14,8 @@ run:
 
 foresight: overnight
 
-scenario:
-  clusters:
-  - 5
-
-  opts:
-  - ''
+sector:
+  enabled: false
 
 countries:
 - IT
@@ -35,6 +31,8 @@ stochastic_scenarios:
     scenarios: false
 
 clustering:
+  cluster_network:
+    n_clusters: 5
   temporal:
     chunking: 48c24
 
