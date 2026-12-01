@@ -358,6 +358,14 @@ class SolvingConfig(BaseModel):
                 "dual_feasibility_tolerance": 1e-5,
                 "random_seed": 123,
             },
+            "highs-hipo": {
+                "solver": "hipo",
+                "parallel": "on",
+                "primal_feasibility_tolerance": 1e-5,
+                "dual_feasibility_tolerance": 1e-5,
+                "random_seed": 123,
+                "run_crossover": "off",
+            },
             "gurobi-default": {
                 "threads": 32,
                 "method": 2,
@@ -456,7 +464,7 @@ class SolvingConfig(BaseModel):
             "glpk-default": {},
             "smspp-ucblock": {
                 "capacity_expansion_ucblock": True,
-                "configfile": "config/smspp/UCBlockGrb/uc_solverconfig.txt",
+                "configfile": "config/smspp/UCBlockGrb/uc_solverconfig-LP.txt",
             },
             "smspp-investmentblock": {
                 "capacity_expansion_ucblock": False,
@@ -465,7 +473,7 @@ class SolvingConfig(BaseModel):
             "smspp-unitcommitment-dispatch-ucblock": {
                 "capacity_expansion_ucblock": True,
                 "enable_thermal_units": True,
-                "configfile": "config/smspp/UCBlockGrb/uc_solverconfig.txt",
+                "configfile": "config/smspp/UCBlockGrb/uc_solverconfig-MILP.txt",
             },
             "smspp-unitcommitment-dispatch-investmentblock": {
                 "capacity_expansion_ucblock": False,
@@ -510,6 +518,7 @@ class SolvingConfig(BaseModel):
                 "configfile": "config/smspp/TSSBlock/TSSBSCfg-BDS.txt",
                 "pysmspp_options": {
                     "k": None,
+                    "v2": None,
                 },
                 "stochastic_parameters": {
                     "stochastic_type": "tssb",
@@ -521,6 +530,7 @@ class SolvingConfig(BaseModel):
                 "configfile": "config/smspp/TSSBlock/TSSBSCfg-BDS-CVX-pre.txt",
                 "pysmspp_options": {
                     "k": None,
+                    "v2": None,
                 },
                 "stochastic_parameters": {
                     "stochastic_type": "tssb",
@@ -610,6 +620,18 @@ class SolvingConfig(BaseModel):
             "smspp-tssb-ib": {
                 "capacity_expansion_ucblock": False,
                 "configfile": "config/smspp/TSSBlock/TSSBSCfg-IB.txt",
+                "pysmspp_options": {
+                    "B": "InnerBCfg.txt",
+                },
+                "stochastic_parameters": {
+                    "stochastic_type": "tssb",
+                    "investment_outside": True,
+                    "parameters": ["demand", "renewable_maxpower"],
+                },
+            },
+            "smspp-tssb-ib-int": {
+                "capacity_expansion_ucblock": False,
+                "configfile": "config/smspp/TSSBlock/TSSBSCfg-IB-int.txt",
                 "pysmspp_options": {
                     "B": "InnerBCfg.txt",
                 },

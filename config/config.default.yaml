@@ -3,7 +3,7 @@
 # yaml-language-server: $schema=./schema.default.json
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration.html#version
-version: v2026.02.0
+version: v2026.08.0
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration.html#tutorial
 tutorial: false
@@ -30,6 +30,7 @@ run:
     policy: false
     exclude: []
   use_shadow_directory: false
+  default_target_rule: all
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration.html#foresight
 foresight: overnight
@@ -863,7 +864,6 @@ sector:
   regional_co2_sequestration_potential:
     enable: true
     attribute:
-    - conservative estimate Mt
     - conservative estimate GAS Mt
     - conservative estimate OIL Mt
     - conservative estimate aquifer Mt
@@ -884,7 +884,14 @@ sector:
   co2_spatial: true
   co2_network: true
   co2_network_cost_factor: 1
+  co2_network_liquefaction: false
   cc_fraction: 0.9
+  cc_capital_cost_factor:
+    gas: 2.0
+    biomass: 1.1
+    coal: 1.1
+    waste: 1.2
+    cement: 1.0
   hydrogen_underground_storage: true
   hydrogen_underground_storage_locations:
   - onshore
@@ -1121,6 +1128,7 @@ clustering:
     remove_stubs_across_borders: false
   cluster_network:
     algorithm: kmeans
+    allow_ac_dc_mixing_in_bus_clusters: false
     hac_features:
     - wnd100m
     - influx_direct
@@ -1222,8 +1230,14 @@ solving:
       primal_feasibility_tolerance: 1.0e-05
       dual_feasibility_tolerance: 1.0e-05
       random_seed: 123
+    "highs-hipo":
+      solver: hipo
+      parallel: 'on'
+      primal_feasibility_tolerance: 1.0e-05
+      dual_feasibility_tolerance: 1.0e-05
+      random_seed: 123
+      run_crossover: 'off'
     "gurobi-default":
-      MIPGap: 0.001
       threads: 32
       method: 2
       crossover: 0
@@ -1233,7 +1247,7 @@ solving:
       PreDual: 0
       GURO_PAR_BARDENSETHRESH: 200
       IISMethod: 1
-      TimeLimit: 43200
+      TimeLimit: 86400
     "gurobi-16":
       MIPGap: 0.001
       threads: 16
@@ -1311,14 +1325,14 @@ solving:
     "glpk-default": {}
     "smspp-ucblock":
       capacity_expansion_ucblock: true
-      configfile: config/smspp/UCBlockGrb/uc_solverconfig-LP.txt
+      configfile: "config/smspp/UCBlockGrb/uc_solverconfig-LP.txt"
     "smspp-investmentblock":
       capacity_expansion_ucblock: false
       configfile: config/smspp/InvestmentBlockGrb/BSPar.txt
     "smspp-unitcommitment-dispatch-ucblock":
       capacity_expansion_ucblock: true
       enable_thermal_units: true
-      configfile: config/smspp/UCBlockGrb/uc_solverconfig-MILP.txt
+      configfile: "config/smspp/UCBlockGrb/uc_solverconfig-MILP.txt"
     "smspp-unitcommitment-dispatch-investmentblock":
       capacity_expansion_ucblock: false
       enable_thermal_units: true
@@ -1357,7 +1371,7 @@ solving:
       configfile: "config/smspp/TSSBlock/TSSBSCfg-BDS.txt"
       pysmspp_options:
         k:
-        v2:  # -v2: the log of the BendersDecompositionSolver, a line per round
+        v2:
       stochastic_parameters:
         stochastic_type: tssb
         parameters:
@@ -1368,7 +1382,7 @@ solving:
       configfile: "config/smspp/TSSBlock/TSSBSCfg-BDS-CVX-pre.txt"
       pysmspp_options:
         k:
-        v2:  # -v2: the log of the BendersDecompositionSolver, a line per round
+        v2:
       stochastic_parameters:
         stochastic_type: tssb
         parameters:
@@ -1474,7 +1488,7 @@ solving:
       capacity_expansion_ucblock: false
       configfile: "config/smspp/TSSBlock/TSSBSCfg-IB-par.txt"
       pysmspp_options:
-        B: InnerBCfg-par.txt
+        B: "InnerBCfg-par.txt"
       stochastic_parameters:
         stochastic_type: tssb
         investment_outside: true
@@ -1485,7 +1499,7 @@ solving:
       capacity_expansion_ucblock: false
       configfile: "config/smspp/TSSBlock/TSSBSCfg-IB-par-16.txt"
       pysmspp_options:
-        B: InnerBCfg-par.txt
+        B: "InnerBCfg-par.txt"
       stochastic_parameters:
         stochastic_type: tssb
         investment_outside: true
@@ -1496,7 +1510,7 @@ solving:
       capacity_expansion_ucblock: false
       configfile: "config/smspp/TSSBlock/TSSBSCfg-IB-par-64.txt"
       pysmspp_options:
-        B: InnerBCfg-par.txt
+        B: "InnerBCfg-par.txt"
       stochastic_parameters:
         stochastic_type: tssb
         investment_outside: true
@@ -1540,6 +1554,8 @@ solving:
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration.html#data
 data:
+  version_files:
+  - data/versions.csv
   hotmaps_industrial_sites:
     source: archive
     version: latest
@@ -1602,6 +1618,9 @@ data:
     version: latest
   swiss_energy_balances:
     source: primary
+    version: latest
+  tabula_calculator:
+    source: archive
     version: latest
   synthetic_electricity_demand:
     source: primary
