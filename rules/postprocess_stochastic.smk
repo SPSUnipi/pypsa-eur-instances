@@ -4,20 +4,21 @@
 
 
 rule plot_power_network_stochastic_scenario:
+    """Plot the power network for a stochastic scenario."""
     input:
         network=RESULTS
-        + "networks/base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}__sc-{stoch_scenario}.nc",
-        regions=resources("regions_onshore_base_s_{clusters}.geojson"),
+        + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
+        regions=resources("onshore_regions.geojson"),
     output:
         map=RESULTS
-        + "maps/static/stochastic_scenarios/{stoch_scenario}/base_s_{clusters}_{opts}_{sector_opts}-costs-all_{planning_horizons}.pdf",
+        + "maps/static/stochastic_scenarios/{stoch_scenario}/solved_{solver}-costs-all_{horizon}.pdf",
     log:
         RESULTS
-        + "logs/plot_power_network/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.log",
+        + "logs/plot_power_network/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}.log",
     benchmark:
         (
             RESULTS
-            + "benchmarks/plot_power_network/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}"
+            + "benchmarks/plot_power_network/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}"
         )
     wildcard_constraints:
         stoch_scenario=STOCHASTIC_SCENARIO_PATTERN,
@@ -34,20 +35,21 @@ rule plot_power_network_stochastic_scenario:
 
 
 rule plot_hydrogen_network_stochastic_scenario:
+    """Plot the hydrogen network for a stochastic scenario."""
     input:
         network=RESULTS
-        + "networks/base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}__sc-{stoch_scenario}.nc",
-        regions=resources("regions_onshore_base_s_{clusters}.geojson"),
+        + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
+        regions=resources("onshore_regions.geojson"),
     output:
         map=RESULTS
-        + "maps/static/stochastic_scenarios/{stoch_scenario}/base_s_{clusters}_{opts}_{sector_opts}-h2_network_{planning_horizons}.pdf",
+        + "maps/static/stochastic_scenarios/{stoch_scenario}/solved_{solver}-h2_network_{horizon}.pdf",
     log:
         RESULTS
-        + "logs/plot_hydrogen_network/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.log",
+        + "logs/plot_hydrogen_network/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}.log",
     benchmark:
         (
             RESULTS
-            + "benchmarks/plot_hydrogen_network/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}"
+            + "benchmarks/plot_hydrogen_network/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}"
         )
     wildcard_constraints:
         stoch_scenario=STOCHASTIC_SCENARIO_PATTERN,
@@ -64,20 +66,21 @@ rule plot_hydrogen_network_stochastic_scenario:
 
 
 rule plot_gas_network_stochastic_scenario:
+    """Plot the gas network for a stochastic scenario."""
     input:
         network=RESULTS
-        + "networks/base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}__sc-{stoch_scenario}.nc",
-        regions=resources("regions_onshore_base_s_{clusters}.geojson"),
+        + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
+        regions=resources("onshore_regions.geojson"),
     output:
         map=RESULTS
-        + "maps/static/stochastic_scenarios/{stoch_scenario}/base_s_{clusters}_{opts}_{sector_opts}-ch4_network_{planning_horizons}.pdf",
+        + "maps/static/stochastic_scenarios/{stoch_scenario}/solved_{solver}-ch4_network_{horizon}.pdf",
     log:
         RESULTS
-        + "logs/plot_gas_network/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.log",
+        + "logs/plot_gas_network/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}.log",
     benchmark:
         (
             RESULTS
-            + "benchmarks/plot_gas_network/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}"
+            + "benchmarks/plot_gas_network/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}"
         )
     wildcard_constraints:
         stoch_scenario=STOCHASTIC_SCENARIO_PATTERN,
@@ -93,20 +96,21 @@ rule plot_gas_network_stochastic_scenario:
 
 
 rule plot_balance_map_stochastic_scenario:
+    """Plot a static carrier balance map for a stochastic scenario."""
     input:
         network=RESULTS
-        + "networks/base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}__sc-{stoch_scenario}.nc",
-        regions=resources("regions_onshore_base_s_{clusters}.geojson"),
+        + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
+        regions=resources("onshore_regions.geojson"),
     output:
         RESULTS
-        + "maps/static/stochastic_scenarios/{stoch_scenario}/base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}-balance_map_{carrier}.pdf",
+        + "maps/static/stochastic_scenarios/{stoch_scenario}/solved_{horizon}_{solver}-balance_map_{carrier}.pdf",
     log:
         RESULTS
-        + "logs/plot_balance_map/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}_{carrier}.log",
+        + "logs/plot_balance_map/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}_{carrier}.log",
     benchmark:
         (
             RESULTS
-            + "benchmarks/plot_balance_map/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}_{carrier}"
+            + "benchmarks/plot_balance_map/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}_{carrier}"
         )
     wildcard_constraints:
         stoch_scenario=STOCHASTIC_SCENARIO_PATTERN,
@@ -123,20 +127,21 @@ rule plot_balance_map_stochastic_scenario:
 
 
 rule plot_balance_map_interactive_stochastic_scenario:
+    """Plot an interactive carrier balance map for a stochastic scenario."""
     input:
         network=RESULTS
-        + "networks/base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}__sc-{stoch_scenario}.nc",
-        regions=resources("regions_onshore_base_s_{clusters}.geojson"),
+        + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
+        regions=resources("onshore_regions.geojson"),
     output:
         RESULTS
-        + "maps/interactive/stochastic_scenarios/{stoch_scenario}/base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}-balance_map_{carrier}.html",
+        + "maps/interactive/stochastic_scenarios/{stoch_scenario}/solved_{horizon}_{solver}-balance_map_{carrier}.html",
     log:
         RESULTS
-        + "logs/plot_balance_map_interactive/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}_{carrier}.log",
+        + "logs/plot_balance_map_interactive/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}_{carrier}.log",
     benchmark:
         (
             RESULTS
-            + "benchmarks/plot_interactive_map/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}_{carrier}"
+            + "benchmarks/plot_interactive_map/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}_{carrier}"
         )
     wildcard_constraints:
         stoch_scenario=STOCHASTIC_SCENARIO_PATTERN,
@@ -154,51 +159,58 @@ rule plot_balance_map_interactive_stochastic_scenario:
 
 
 rule make_summary_stochastic_scenario:
+    """Compute summary statistics for one stochastic scenario."""
     input:
-        network=RESULTS
-        + "networks/base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}__sc-{stoch_scenario}.nc",
+        networks=[
+            RESULTS + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc"
+        ],
     output:
         nodal_costs=RESULTS
-        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/nodal_costs_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.csv",
+        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/nodal_costs_{horizon}_{solver}.csv",
         nodal_capacities=RESULTS
-        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/nodal_capacities_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.csv",
+        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/nodal_capacities_{horizon}_{solver}.csv",
         nodal_capacity_factors=RESULTS
-        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/nodal_capacity_factors_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.csv",
+        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/nodal_capacity_factors_{horizon}_{solver}.csv",
         capacity_factors=RESULTS
-        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/capacity_factors_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.csv",
+        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/capacity_factors_{horizon}_{solver}.csv",
         costs=RESULTS
-        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/costs_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.csv",
+        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/costs_{horizon}_{solver}.csv",
         capacities=RESULTS
-        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/capacities_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.csv",
+        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/capacities_{horizon}_{solver}.csv",
         curtailment=RESULTS
-        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/curtailment_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.csv",
+        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/curtailment_{horizon}_{solver}.csv",
         energy=RESULTS
-        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/energy_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.csv",
+        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/energy_{horizon}_{solver}.csv",
         energy_balance=RESULTS
-        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/energy_balance_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.csv",
+        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/energy_balance_{horizon}_{solver}.csv",
         nodal_energy_balance=RESULTS
-        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/nodal_energy_balance_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.csv",
+        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/nodal_energy_balance_{horizon}_{solver}.csv",
         prices=RESULTS
-        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/prices_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.csv",
+        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/prices_{horizon}_{solver}.csv",
         weighted_prices=RESULTS
-        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/weighted_prices_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.csv",
+        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/weighted_prices_{horizon}_{solver}.csv",
         market_values=RESULTS
-        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/market_values_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.csv",
+        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/market_values_{horizon}_{solver}.csv",
         metrics=RESULTS
-        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/metrics_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.csv",
+        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/metrics_{horizon}_{solver}.csv",
+        cumulative_costs=RESULTS
+        + "csvs/stochastic_scenarios/{stoch_scenario}/individual/cumulative_costs_{horizon}_{solver}.csv",
     log:
         RESULTS
-        + "logs/make_summary/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.log",
+        + "logs/make_summary/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}.log",
     benchmark:
         (
             RESULTS
-            + "benchmarks/make_summary/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}"
+            + "benchmarks/make_summary/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}"
         )
     wildcard_constraints:
         stoch_scenario=STOCHASTIC_SCENARIO_PATTERN,
     threads: 1
     resources:
         mem_mb=8000,
+    params:
+        foresight=config_provider("foresight"),
+        planning_horizons=lambda w: [int(w.horizon)],
     message:
         "Creating summary statistics for stochastic scenario {wildcards.stoch_scenario}"
     script:
@@ -206,22 +218,23 @@ rule make_summary_stochastic_scenario:
 
 
 rule plot_balance_timeseries_stochastic_scenario:
+    """Plot balance time series for a stochastic scenario."""
     input:
         network=RESULTS
-        + "networks/base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}__sc-{stoch_scenario}.nc",
+        + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
         rc="matplotlibrc",
     output:
         directory(
             RESULTS
-            + "graphics/stochastic_scenarios/{stoch_scenario}/balance_timeseries/s_{clusters}_{opts}_{sector_opts}_{planning_horizons}"
+            + "graphics/stochastic_scenarios/{stoch_scenario}/balance_timeseries/{horizon}_{solver}"
         ),
     log:
         RESULTS
-        + "logs/plot_balance_timeseries/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.log",
+        + "logs/plot_balance_timeseries/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}.log",
     benchmark:
         (
             RESULTS
-            + "benchmarks/plot_balance_timeseries/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}"
+            + "benchmarks/plot_balance_timeseries/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}"
         )
     wildcard_constraints:
         stoch_scenario=STOCHASTIC_SCENARIO_PATTERN,
@@ -239,22 +252,23 @@ rule plot_balance_timeseries_stochastic_scenario:
 
 
 rule plot_heatmap_timeseries_stochastic_scenario:
+    """Plot time-series heatmaps for a stochastic scenario."""
     input:
         network=RESULTS
-        + "networks/base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}__sc-{stoch_scenario}.nc",
+        + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
         rc="matplotlibrc",
     output:
         directory(
             RESULTS
-            + "graphics/stochastic_scenarios/{stoch_scenario}/heatmap_timeseries/s_{clusters}_{opts}_{sector_opts}_{planning_horizons}"
+            + "graphics/stochastic_scenarios/{stoch_scenario}/heatmap_timeseries/{horizon}_{solver}"
         ),
     log:
         RESULTS
-        + "logs/plot_heatmap_timeseries/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.log",
+        + "logs/plot_heatmap_timeseries/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}.log",
     benchmark:
         (
             RESULTS
-            + "benchmarks/plot_heatmap_timeseries/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}"
+            + "benchmarks/plot_heatmap_timeseries/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}"
         )
     wildcard_constraints:
         stoch_scenario=STOCHASTIC_SCENARIO_PATTERN,
@@ -272,22 +286,23 @@ rule plot_heatmap_timeseries_stochastic_scenario:
 
 
 rule plot_interactive_bus_balance_stochastic_scenario:
+    """Plot interactive bus balances for a stochastic scenario."""
     input:
         network=RESULTS
-        + "networks/base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}__sc-{stoch_scenario}.nc",
+        + "networks/solved_{horizon}_{solver}__sc-{stoch_scenario}.nc",
         rc="matplotlibrc",
     output:
         directory=directory(
             RESULTS
-            + "graphics/stochastic_scenarios/{stoch_scenario}/interactive_bus_balance/s_{clusters}_{opts}_{sector_opts}_{planning_horizons}"
+            + "graphics/stochastic_scenarios/{stoch_scenario}/interactive_bus_balance/{horizon}_{solver}"
         ),
     log:
         RESULTS
-        + "logs/plot_interactive_bus_balance/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}.log",
+        + "logs/plot_interactive_bus_balance/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}.log",
     benchmark:
         (
             RESULTS
-            + "benchmarks/plot_interactive_bus_balance/stochastic_scenarios/{stoch_scenario}_base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}"
+            + "benchmarks/plot_interactive_bus_balance/stochastic_scenarios/{stoch_scenario}_solved_{horizon}_{solver}"
         )
     wildcard_constraints:
         stoch_scenario=STOCHASTIC_SCENARIO_PATTERN,

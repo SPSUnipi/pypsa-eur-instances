@@ -77,6 +77,13 @@ def parse_benchmark_name(stem: str, solver: str | None = None) -> dict:
         "sector_opts": pd.NA,
         "planning_horizons": pd.NA,
     }
+    if match := re.fullmatch(r"solved_([0-9]{4})(?:_(.+))?", stem):
+        metadata.update(
+            case_result=f"solved_{match[1]}",
+            planning_horizons=match[1],
+            solver=solver or match[2],
+        )
+        return metadata
     if not case_name.startswith("base_s_"):
         return metadata
 
@@ -145,17 +152,20 @@ def read_benchmark(path: Path) -> dict:
 
 def read_solve_outcome(path: Path, configured_time_limit: object = pd.NA) -> dict:
     """Read the final solve outcome and configured time limit from its Python log."""
-    log_path = (
-        result_directory(path) / "logs" / path.parent.name / f"{path.name}_python.log"
+    logs = result_directory(path) / "logs"
+    rule_logs = logs / path.parent.name
+    log_paths = (
+        rule_logs / f"python_{path.name.removeprefix('solved_')}.log",
+        rule_logs / f"{path.name}_python.log",
+        logs / f"{path.name}_python.log",
     )
-    if not log_path.exists():
-        log_path = result_directory(path) / "logs" / f"{path.name}_python.log"
+    log_path = next((candidate for candidate in log_paths if candidate.exists()), None)
     metadata = {
         "solve_status": pd.NA,
         "termination_condition": pd.NA,
         "time_limit_s": configured_time_limit,
     }
-    if not log_path.exists():
+    if log_path is None:
         logger.warning("No Python solve log found for %s", path)
         return metadata
 
@@ -182,6 +192,7 @@ def result_directory(path: Path) -> Path:
 
 def read_solver_metadata(config: dict) -> dict:
     """Read solver identity and limits from a saved run configuration."""
+    config = config.get("snakemake_config", config)
     metadata = {}
     solving = config.get("solving", {})
     solver = solving.get("solver", {})
@@ -238,7 +249,10 @@ def collect_benchmarks(roots: list[Path], case_folders: bool = False) -> pd.Data
             path = benchmark_path.with_name(benchmark_path.name.removesuffix(".failed"))
             result_dir = result_directory(path)
             network_path = result_dir / "networks" / f"{path.name}.nc"
-            config_path = result_dir / "configs" / f"config.{path.name}.yaml"
+            config_name = (
+                path.name if path.name.startswith("solved_") else f"config.{path.name}"
+            )
+            config_path = result_dir / "configs" / f"{config_name}.yaml"
             network_metadata = {} if failed else read_network_metadata(network_path)
             if failed:
                 # Failed runs may not have exported their own config. Reuse the
