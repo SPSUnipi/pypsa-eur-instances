@@ -9,6 +9,8 @@ Release Notes
 .. Upcoming Release
 .. =================
 
+* SMS++ configurations: ``config/smspp/README.md`` gives the command and the expected total cost of the smallest instances for the forms run so far; the Gurobi of ``InvestmentBlockGrb/uc_solverconfig.txt`` stops at 43200 seconds, the ``TimeLimit`` of ``gurobi-default`` (it stopped at 3600), and ``InvestmentBlockGrb/BSPar copy.txt``, which nothing used, is removed.
+
 * SMS++ configurations: the Benders decomposition (``BDSCfg.txt``) and the bundle of the InvestmentBlock (``IBBundleCfg.txt``) stop at the relative gap of 1e-5, the ``BarConvTol`` of the ``gurobi-default`` solver options of PyPSA, so that every method of the comparison stops at the same accuracy (they stopped at 1e-6). The Benders decomposition evaluates the subproblems of a round with 32 threads, as many as the monolithic run, and with the presolve on (``BDSSCfg-pre.txt``), since no subproblem is infeasible.
 
 * SMS++ configurations: the subproblems of the Benders decomposition (``BDSSMILPCfg.txt``) free the memory of Gurobi after each solve (``intFreeWorkspace 1``), which SMS++ no longer does by default; this needs the release of SMS++ after 0.8.0.
