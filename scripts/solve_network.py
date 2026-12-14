@@ -1551,6 +1551,21 @@ def add_co2_atmosphere_constraint(n, snapshots):
 
             n.model.add_constraints(lhs <= rhs, name=f"GlobalConstraint-{name}")
 
+def _run_custom_extra_functionality(n, snapshots) -> None:
+    """Pass the workflow context injected by Snakemake to the custom callback."""
+    context = globals().get("snakemake")
+    if context is None:
+        raise RuntimeError("custom_extra_functionality requires a Snakemake context")
+
+    source_path = n.params.custom_extra_functionality
+    assert os.path.exists(source_path), f"{source_path} does not exist"
+    sys.path.append(os.path.dirname(source_path))
+    module_name = os.path.splitext(os.path.basename(source_path))[0]
+    module = importlib.import_module(module_name)
+    custom_extra_functionality = getattr(module, module_name)
+    custom_extra_functionality(n, snapshots, context)
+
+
 def extra_functionality_stochastic(
     n: pypsa.Network,
     snapshots: pd.DatetimeIndex,
@@ -1596,13 +1611,8 @@ def extra_functionality_stochastic(
             "custom_extra_functionality is not automatically guaranteed to be "
             "stochastic-safe. Calling it anyway."
         )
-        source_path = n.params.custom_extra_functionality
-        assert os.path.exists(source_path), f"{source_path} does not exist"
-        sys.path.append(os.path.dirname(source_path))
-        module_name = os.path.splitext(os.path.basename(source_path))[0]
-        module = importlib.import_module(module_name)
-        custom_extra_functionality = getattr(module, module_name)
-        custom_extra_functionality(n, snapshots, snakemake)  # pylint: disable=E0601
+        _run_custom_extra_functionality(n, snapshots)
+
 
 def extra_functionality_stochastic_minimal(
     n: pypsa.Network,
@@ -1749,13 +1759,7 @@ def extra_functionality(
         add_import_limit_constraint(n, snapshots)
 
     if n.params.custom_extra_functionality:
-        source_path = n.params.custom_extra_functionality
-        assert os.path.exists(source_path), f"{source_path} does not exist"
-        sys.path.append(os.path.dirname(source_path))
-        module_name = os.path.splitext(os.path.basename(source_path))[0]
-        module = importlib.import_module(module_name)
-        custom_extra_functionality = getattr(module, module_name)
-        custom_extra_functionality(n, snapshots, snakemake)  # pylint: disable=E0601
+        _run_custom_extra_functionality(n, snapshots)
 
 
 def check_objective_value(n: pypsa.Network, solving: dict) -> None:
@@ -1932,7 +1936,8 @@ def create_optimization_model(
 
 
 if __name__ == "__main__":
-    if "snakemake" not in globals():
+    snakemake = globals().get("snakemake")
+    if snakemake is None:
         from scripts._helpers import mock_snakemake
 
         snakemake = mock_snakemake(
