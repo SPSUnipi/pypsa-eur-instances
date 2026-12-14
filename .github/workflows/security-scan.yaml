@@ -35,7 +35,6 @@ jobs:
     permissions:
       security-events: write
       contents: write   # required by anchore/sbom-action dependency-snapshot upload
-      actions: read     # required by dawidd6/action-download-artifact on fork PRs
     defaults:
       run:
         shell: bash -l {0}
@@ -81,7 +80,7 @@ jobs:
         sarif_file: ${{ steps.scan.outputs.sarif }}
         category: pixi-vuln-scan
 
-    # Baseline for the PR CVE diff. PR runs rescan it with their own vuln DB.
+    # Keep the master SBOM available for inspection.
     - name: Upload SBOM as artifact
       if: github.ref == 'refs/heads/master'
       uses: actions/upload-artifact@v7
@@ -90,16 +89,28 @@ jobs:
         path: sbom.spdx.json
         retention-days: 30
 
-    # All PRs gate on new CVEs vs the master baseline
-    - name: Download master baseline
+    # Compare against the exact PR base, even before master has uploaded an SBOM.
+    - name: Check out PR base
       if: github.event_name == 'pull_request'
-      uses: dawidd6/action-download-artifact@v28
+      uses: actions/checkout@v7
       with:
-        workflow: security-scan.yaml
-        name: master-sbom
-        branch: master
-        if_no_artifact_found: fail
+        ref: ${{ github.event.pull_request.base.sha }}
         path: master-baseline
+        persist-credentials: false
+
+    - name: Install PR base environment
+      if: github.event_name == 'pull_request'
+      working-directory: master-baseline
+      run: pixi install --locked
+
+    - name: Generate PR base SBOM
+      if: github.event_name == 'pull_request'
+      uses: anchore/sbom-action@v0.24.4
+      with:
+        path: master-baseline/.pixi/envs/default
+        output-file: master-baseline/sbom.spdx.json
+        dependency-snapshot: false
+        upload-artifact: false
 
     - name: Scan master baseline
       id: baseline
