@@ -100,7 +100,6 @@ snakemake-minimal = ">=9"
 snakemake-storage-plugin-http = ">=0.3"
 tenacity = ">=9.1.2"
 tqdm = ">=4.67.1"
-tsam = ">=4"
 xarray = ">=2026.1,<2026.4"  # pypsa2smspp compatibility
 xlrd = ">=2.0.2"
 yaml = ">=0.2.5"
@@ -126,6 +125,7 @@ pre-commit = ">=4.3.0"
 pylint = ">=4.0.2"
 ruff = ">=0.14.3"
 jupyter = ">=1.1.1"
+notebook = ">=7.6.3"  # CVE-2026-102831
 
 [feature.doc.tasks.build-docs]
 cmd = "mkdocs build -d {{ dir }}/html"
@@ -209,6 +209,7 @@ test = ["test", "dev"]
 dev = ["dev"]
 
 [pypi-dependencies]
+tsam = ">=4"  # the Conda build constrains Notebook to a vulnerable version
 pypsa = { git = "https://github.com/AlessandroPampado99/PyPSA.git", branch = "smspp_optimize", extras = ["smspp"] }
 pypsa2smspp = ">=0.1.0"
 pysmspp = ">=0.3.0"
