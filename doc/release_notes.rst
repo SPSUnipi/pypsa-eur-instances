@@ -13,6 +13,8 @@ Release Notes
 
 * SMS++ configurations: the subproblems of the Benders decomposition (``BDSSMILPCfg.txt``) free the memory of Gurobi after each solve (``intFreeWorkspace 1``), which SMS++ no longer does by default; this needs the release of SMS++ after 0.8.0.
 
+* SMS++ configurations: ``intHomogeneousDirection`` is no longer set (``BDSSMILPCfg.txt``, ``BSCfg-IB.txt``, ``BSCfg-IB-par.txt``), since SMS++ 0.8.0 gives the multipliers of the columns of a Farkas certificate without the costs whatever it is, and the release of SMS++ after 0.8.0 no longer has the parameter.
+
 * Fix: SMS++ configurations: the subproblems of the Benders decomposition (``BDSSMILPCfg.txt``) give the multipliers of the columns of a Farkas certificate without the costs (``intHomogeneousDirection 1``), without which a feasibility cut could cut away the optimum.
 
 * Fix: ``build_swiss_energy_balances`` reads the October 2026 edition of the Swiss energy balances (data for 2000-2025), which renamed some table rows, as in PyPSA-Eur (https://github.com/PyPSA/pypsa-eur/pull/2380).
