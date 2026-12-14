@@ -1437,6 +1437,7 @@ solving:
       random_seed: 123
       run_crossover: 'off'
     "gurobi-default":
+      MIPGap: 0.001
       threads: 32
       method: 2
       crossover: 0
@@ -1446,7 +1447,7 @@ solving:
       PreDual: 0
       GURO_PAR_BARDENSETHRESH: 200
       IISMethod: 1
-      TimeLimit: 86400
+      TimeLimit: 43200
     "gurobi-16":
       MIPGap: 0.001
       threads: 16
@@ -1543,6 +1544,8 @@ solving:
       capacity_expansion_ucblock: false
       enable_thermal_units: true
       configfile: config/smspp/InvestmentBlockGrb/BSPar.txt
+      pysmspp_options:
+        B: "InnerBCfg-MIP.txt"
     "smspp-unitcommitment-capacity-expansion":
       capacity_expansion_ucblock: false
       enable_thermal_units: true

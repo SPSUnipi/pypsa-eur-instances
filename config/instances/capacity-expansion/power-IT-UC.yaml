@@ -2,10 +2,11 @@
 
 run:
   prefix: "capacity-expansion-power-IT-UC"
-  name: th_24c24
+  name: [th_24c24__c5, th_24c24__c20]
   scenarios:
     enable: true
     file: config/instances/scenarios/scenarios-power.yaml
+    cluster_counts: [5, 20]
   disable_progressbar: true
   shared_resources:
     policy: false
@@ -21,8 +22,6 @@ countries:
 - IT
 
 clustering:
-  cluster_network:
-    n_clusters: 5
   temporal:
     chunking: 48c24
 

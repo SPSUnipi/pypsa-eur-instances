@@ -10,10 +10,6 @@ platforms = ["win-64", "linux-64", "osx-64", "osx-arm64"]
 version = "2025.07.0"
 requires-pixi = ">=0.71.0"
 
-[workspace.exclude-newer]
-cutoff = "7d"
-exemptions = { linopy = "*", pypsa = "*", atlite = "*", powerplantmatching = "*" }
-
 [tasks]
 
 reset = """bash -c '
@@ -88,7 +84,7 @@ pydeck = ">0.6"  # pypsa fails to import with pydeck <0.6, lower bound was only 
 pyscipopt = ">=5.6.0"
 scip = "<10.1"  # pyscipopt 6.2.1 builds on conda-forge link against libscip.so.10.0
 pytables = ">=3.10.2"
-python = ">=3.12"
+python = "3.13.*"
 pytz = ">=2025.2"
 pyxlsb = ">=1.0.10"
 rasterio = ">=1.4.3"
@@ -114,6 +110,10 @@ natsort = ">=8.4.0"
 snakemake-logger-plugin-pypsa = ">=0.1.0"
 pydeflate = ">=2.3.4"
 snakemake-logger-plugin-snkmt = "==0.1.6" # For better pypsa-app integration
+
+[target.osx.dependencies]
+# PySCIPOpt 6.2.1 links against libscip.10.0.dylib on macOS.
+scip = "10.0.*"
 
 [target.unix.dependencies]
 snakemake-executor-plugin-slurm = ">=1.9.2"
@@ -210,5 +210,5 @@ dev = ["dev"]
 
 [pypi-dependencies]
 pypsa = { git = "https://github.com/AlessandroPampado99/PyPSA.git", branch = "smspp_optimize", extras = ["smspp"] }
-pypsa2smspp = { git = "https://github.com/SPSUnipi/pypsa2smspp.git", branch = "main" }
-pysmspp = { git = "https://github.com/SPSUnipi/pySMSpp.git", branch = "main" }
+pypsa2smspp = ">=0.1.0"
+pysmspp = ">=0.3.0"
