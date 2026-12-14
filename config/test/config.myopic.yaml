@@ -113,7 +113,7 @@ industry:
 solving:
   solver:
     name: highs
-    options: highs-default
+    options: highs-simplex
   mem_mb: 4000
   check_objective:
     enable: true

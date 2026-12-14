@@ -1735,7 +1735,13 @@ def extra_functionality(
     ):
         add_solar_potential_constraints(n, config)
 
-    if n.config.get("sector", {}).get("tes", False):
+    # Solver comparisons retain the independently sized chargers used by SMS++.
+    comparison_run = snakemake is not None and "solver" in snakemake.wildcards.keys()
+    if not comparison_run:
+        add_TES_energy_to_power_ratio_constraints(n)
+        add_TES_charger_ratio_constraints(n)
+        add_battery_constraints(n)
+    elif n.config.get("sector", {}).get("tes", False):
         if n.buses.index.str.contains(
             r"urban central heat|urban decentral heat|rural heat",
             case=False,
@@ -1744,8 +1750,6 @@ def extra_functionality(
             add_TES_energy_to_power_ratio_constraints(n)
             add_TES_charger_ratio_constraints(n)
 
-    # Disabled for the SMS++ comparison: size charger/discharger independently.
-    # add_battery_constraints(n)
     add_lossy_bidirectional_link_constraints(n)
     add_pipe_retrofit_constraint(n)
     if n._multi_invest:
