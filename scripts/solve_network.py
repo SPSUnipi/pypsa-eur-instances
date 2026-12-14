@@ -1100,6 +1100,9 @@ def add_TES_energy_to_power_ratio_constraints(n: pypsa.Network) -> None:
     Stochastic-safe: capacity variables are scenario-independent, so the
     component metadata are read from one reference scenario.
     """
+    if n.links.empty or n.stores.empty:
+        return
+
     ref_sc = _scenario_names(n)[0] if _has_scenarios(n) else None
 
     links = _slice_scenario_df(n.links, ref_sc)
@@ -1154,6 +1157,9 @@ def add_TES_charger_ratio_constraints(n: pypsa.Network) -> None:
 
     Stochastic-safe: capacity variables are scenario-independent.
     """
+    if n.links.empty:
+        return
+
     ref_sc = _scenario_names(n)[0] if _has_scenarios(n) else None
 
     links = _slice_scenario_df(n.links, ref_sc)

@@ -5,6 +5,12 @@
 
 <!-- Upcoming Release -->
 <!-- ================= -->
+* Fix: The specific energy demand of printing and media reproduction no longer adds the useful energy on top of the final energy of the same processes. This lowers its electricity and low-temperature heat demand per tonne ([#2476](https://github.com/PyPSA/pypsa-eur/pull/2476)).
+
+* Fix: With `electricity: base_network: tyndp`, the load and generators of Luxembourg now attach to the node of the bidding zone DE-LU (LUG1). Before, they could attach to a virtual node with only a small link to Belgium, which led to load shedding.
+* Fix: Networks without stores or links no longer fail in `solve_network` with pandas 3.
+* Fix: The memory logging interval (`solving: mem_logging_frequency`) is now read correctly from the config ([#2483](https://github.com/PyPSA/pypsa-eur/pull/2483)).
+
 * Fix: Building the OSM network from raw data (`data: osm: source: build`) no longer fails with pandas 3 in `clean_osm_data`.
 
 * Fix: With `conventional: dynamic_fuel_price: true`, snapshots that do not start on the first of a month now get the fuel price of their month. Before, gas, coal and oil plants had no marginal cost until the next month started ([#2466](https://github.com/PyPSA/pypsa-eur/pull/2466)).
