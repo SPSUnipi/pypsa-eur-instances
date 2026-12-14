@@ -113,6 +113,10 @@ pydeflate = ">=2.3.4"
 grpcio = "<1.78"
 snakemake-logger-plugin-snkmt = "==0.1.6" # For better pypsa-app integration
 
+[target.osx.dependencies]
+# PySCIPOpt 6.2.1 links against libscip.10.0.dylib on macOS.
+scip = "10.0.*"
+
 [target.unix.dependencies]
 snakemake-executor-plugin-slurm = ">=1.9.2"
 
