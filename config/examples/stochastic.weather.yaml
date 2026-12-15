@@ -1,0 +1,21 @@
+# Set stochastic_scenarios.enable to true and use this as stochastic_scenarios.file.
+# See config/test/config.stochastic.weather.yaml for a complete run with ERA5.
+# Weather names refer to annual cutouts without the .nc extension.
+# Snakemake builds resources/<prefix>/<run>/weather/<cutout>/networks/composed_<horizon>.nc
+# and disables shared resources for the workflow to isolate the weather inputs.
+# By default, import renewable Generator.p_max_pu and StorageUnit.inflow.
+# To override, specify profiles here or inside a scenario, for example
+# profiles:
+#   - {component: Generator, attribute: p_max_pu, carrier: [solar, onwind]}
+# Only one extra composed network is needed for the two 2014 scenarios.
+scenarios:
+  reference: {prob: 0.4, weather: europe-2013-era5}
+  weather_2014: {prob: 0.3, weather: europe-2014-era5}
+  high_demand:
+    prob: 0.3
+    weather: europe-2014-era5
+    structured_scenario:
+      name: modify_components
+      params:
+        rules:
+          - {component: Load, attribute: p_set, operation: scale, value: 1.1}

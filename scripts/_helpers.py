@@ -504,6 +504,10 @@ def mute_print() -> Iterator[None]:
 
 
 def set_scenario_config(snakemake):
+    weather = snakemake.config.pop("_weather_runs", {})
+    if weather and snakemake.wildcards.get("run") in weather:
+        update_config(snakemake.config, weather[snakemake.wildcards.run])
+        return
     scenario = snakemake.config["run"].get("scenarios", {})
     if scenario.get("enable") and "run" in snakemake.wildcards.keys():  # noqa: SIM118
         path = Path(scenario["file"])

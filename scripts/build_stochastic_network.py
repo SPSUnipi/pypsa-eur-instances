@@ -33,6 +33,7 @@ from scripts._helpers import (  # noqa: E402
     set_scenario_config,
 )
 from scripts.solve_network import prepare_network  # noqa: E402
+from scripts._weather import weather_network  # noqa: E402
 
 
 logger = logging.getLogger(__name__)
@@ -885,6 +886,40 @@ def _normalize_stochastic_scenarios_definition(
 
     return probabilities, structured_specs
 
+def resolve_weather(n, config, settings, base):
+    """Translate weather shortcuts into the same inputs as explicit cutouts."""
+    if not settings.get("enable", settings.get("enabled", False)):
+        return settings
+    stoch = _merge_stochastic_param(settings)
+    definitions = {}
+    for key, spec in stoch.get("scenarios", {}).items():
+        if isinstance(spec, dict) and "weather" in spec:
+            spec = spec.copy()
+            name = spec.pop("weather")
+            spec.setdefault("structured_scenario", None)
+            if name != config["atlite"]["default_cutout"]:
+                profiles = spec.pop("profiles", stoch.get("profiles"))
+                if profiles is None:
+                    profiles = []
+                    carriers = set(config["electricity"]["renewable_carriers"])
+                    carriers.add("ror")
+                    renewable = n.generators.index[n.generators.carrier.isin(carriers)]
+                    for component, attr, names in [
+                        ("Generator", "p_max_pu", n.generators_t.p_max_pu.columns.intersection(renewable)),
+                        ("StorageUnit", "inflow", n.storage_units_t.inflow.columns),
+                    ]:
+                        if len(names):
+                            profiles.append({"component": component, "attribute": attr, "names": list(names)})
+                spec["cutout"] = {
+                    "network": weather_network(base, name),
+                    "profiles": profiles,
+                }
+        definitions[key] = spec
+    if definitions:
+        stoch["scenarios"] = definitions
+    return stoch
+
+
 def _apply_cutout(n, scenario, spec, clip=None):
     """Import selected weather profiles from a deterministic composed network."""
     source = pypsa.Network(spec["network"])
@@ -1730,7 +1765,10 @@ if __name__ == "__main__":
     apply_stochastic_config(
         n,
         config=snakemake.config,
-        stochastic_param=snakemake.params.get("stochastic_scenarios", {}),
+        stochastic_param=resolve_weather(
+            n, snakemake.config, snakemake.params.get("stochastic_scenarios", {}),
+            snakemake.input.network,
+        ),
         wildcards=dict(snakemake.wildcards),
     )
 

@@ -2,6 +2,9 @@
 #
 # SPDX-License-Identifier: MIT
 
+from scripts._weather import weather_network
+
+
 def stochastic_inputs(wildcards):
     """Track scenario definitions and their deterministic weather networks."""
     settings = config_provider("stochastic_scenarios")(wildcards)
@@ -14,7 +17,11 @@ def stochastic_inputs(wildcards):
         with open(filename) as stream:
             external = yaml.safe_load(stream) or {}
     scenarios = settings.get("scenarios", external.get("scenarios", {}))
+    base = resources("networks/composed_{horizon}.nc").format(**dict(wildcards))
+    default = config_provider("atlite", "default_cutout")(wildcards)
     for spec in scenarios.values():
+        if isinstance(spec, dict) and "weather" in spec and spec["weather"] != default:
+            paths.append(weather_network(base, spec["weather"]))
         if isinstance(spec, dict) and "cutout" in spec:
             paths.append(spec["cutout"]["network"])
     return list(dict.fromkeys(paths))

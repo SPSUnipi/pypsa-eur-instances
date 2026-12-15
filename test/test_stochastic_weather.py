@@ -10,7 +10,8 @@ import pandas as pd
 import pypsa
 import yaml
 
-from scripts.build_stochastic_network import apply_stochastic_config
+from scripts._weather import weather_network, weather_runs
+from scripts.build_stochastic_network import apply_stochastic_config, resolve_weather
 
 
 def network(year):
@@ -66,3 +67,53 @@ class TestWeather(TestCase):
         self.source.set_snapshots(self.source.snapshots[:1])
         with self.assertRaisesRegex(ValueError, "Missing calendar hours"):
             self.build()
+
+    def test_weather_shortcut(self):
+        config = yaml.safe_load(Path("config/test/config.stochastic.weather.yaml").read_text())
+        config["electricity"] = {"renewable_carriers": ["solar"]}
+        runs = weather_runs(config, {})
+        name = "europe-2014-era5"
+        parent = config["run"]["name"]
+        self.assertEqual(list(runs), [f"{parent}/weather/{name}"])
+        child = runs[f"{parent}/weather/{name}"]
+        self.assertFalse(child["stochastic_scenarios"]["enable"])
+        self.assertEqual(child["snapshots"]["end"], "2014-03-07 23:00:00")
+        self.assertEqual(child["atlite"]["default_cutout"], name)
+        base = self.path.parent / parent / "networks/composed_2050.nc"
+        target = Path(weather_network(base, name))
+        target.parent.mkdir(parents=True)
+        self.source.set_snapshots(self.n.snapshots.map(lambda t: t.replace(year=2014)))
+        self.source.generators_t.p_max_pu["pv"] = [0.4, 0.6]
+        self.source.storage_units_t.inflow["dam"] = [3, 4]
+        self.source.export_to_netcdf(target)
+        settings = resolve_weather(self.n, config, config["stochastic_scenarios"], base)
+        apply_stochastic_config(self.n, config, settings)
+        pv = self.n.generators_t.p_max_pu
+        self.assertEqual(pv["reference", "pv"].tolist(), [0.1, 0.2])
+        for scenario in ["weather_2014", "high_demand"]:
+            self.assertEqual(pv[scenario, "pv"].tolist(), [0.4, 0.6])
+            self.assertEqual(self.n.storage_units_t.inflow[scenario, "dam"].tolist(), [3, 4])
+        self.assertEqual(self.n.loads_t.p_set["high_demand", "city"].tolist(), [11, 22])
+        self.assertEqual(self.n.loads_t.p_set["weather_2014", "city"].tolist(), [10, 20])
+
+    def test_nested_weather_inherits_parent(self):
+        config = {
+            "run": {"name": ["a", "b"]},
+            "snapshots": {"start": "2013-01-01", "end": "2013-12-31 23:00"},
+            "atlite": {"default_cutout": "europe-2013"},
+            "stochastic_scenarios": {"enable": False},
+        }
+        parents = {
+            "a": {
+                "clustering": {"cluster_network": {"n_clusters": 5}},
+                "stochastic_scenarios": {
+                    "enable": True,
+                    "scenarios": {"x": {"weather": "europe-2012"}},
+                },
+            },
+            "b": {},
+        }
+        runs = weather_runs(config, parents)
+        self.assertEqual(list(runs), ["a/weather/europe-2012"])
+        self.assertEqual(runs["a/weather/europe-2012"]["clustering"], parents["a"]["clustering"])
+        self.assertTrue(parents["a"]["stochastic_scenarios"]["enable"])
