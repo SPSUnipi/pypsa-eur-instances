@@ -146,12 +146,8 @@ include: "rules/build_electricity.smk"
 include: "rules/build_sector.smk"
 include: "rules/compose.smk"
 include: "rules/solve.smk"
-include: "rules/solve_stochastic.smk"
 include: "rules/postprocess.smk"
-
-if RUN_STOCHASTIC_POSTPROCESS:
-
-    include: "rules/postprocess_stochastic.smk"
+include: "rules/postprocess_stochastic.smk"
 
 include: "rules/development.smk"
 
