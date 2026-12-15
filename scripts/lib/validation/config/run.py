@@ -5,10 +5,10 @@
 """
 Run configuration block.
 
-See # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration.html#run
+See # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#run_cf
 """
 
-from pydantic import Field
+from pydantic import Field, PositiveInt
 
 from scripts.lib.validation.config._base import ConfigModel
 
@@ -24,6 +24,10 @@ class _ScenariosConfig(ConfigModel):
         "config/scenarios.yaml",
         description="Path to the scenario yaml file. The scenario file contains config overrides for each scenario. In order to be taken account, ``run: scenarios`` has to be set to ``true`` and ``run: name`` has to be a subset of top level keys given in the scenario file. In order to automatically create a `scenario.yaml` file based on a combination of settings, alter and use the ``config/create_scenarios.py`` script in the ``config`` directory.",
         examples=["config/scenarios.yaml"],
+    )
+    cluster_counts: list[PositiveInt] = Field(
+        default_factory=list,
+        description="Run each selected scenario for every listed cluster count. The run names receive a `__cN` suffix.",
     )
 
 
@@ -72,4 +76,12 @@ class RunConfig(ConfigModel):
         False,
         description="Set to ``true`` (default) if snakemake shadow directories (``shallow``) should be used. Set to ``false`` if problems occur.",
         examples=[True],
+    )
+
+    default_target_rule: str | None = Field(
+        "all",
+        description="Default target rule for snakemake. "
+        "This is the default rule that will be executed if no other rule is specified. "
+        "If set to ``None``, snakemake will use its default behavior and execute the first rule in the Snakefile. "
+        "NOTE: This value will be overwritten by any reference to `default_target` made in a specific rule.",
     )

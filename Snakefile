@@ -2,14 +2,13 @@
 #
 # SPDX-License-Identifier: MIT
 
-import copy
 from pathlib import Path
 import yaml
 from os.path import normpath, exists, join
 from shutil import copyfile, move, rmtree
 from dotenv import load_dotenv
-from snakemake.utils import min_version, update_config
 import re
+from snakemake.utils import min_version, update_config
 
 load_dotenv()
 
@@ -22,48 +21,67 @@ from scripts._helpers import (
     path_provider,
     script_path_provider,
 )
-from scripts.lib.validation.config import validate_config
+from scripts.lib.validation.config import (
+    migrate_deprecated_keys,
+    normalize_config,
+    validate_config,
+    validate_scenarios,
+)
 
 
 configfile: "config/config.default.yaml"
 configfile: "config/plotting.default.yaml"
 
 
-if Path("config/config.yaml").exists():
+if Path("config/config.yaml").exists() and yaml.safe_load(
+    Path("config/config.yaml").read_text()
+):
 
     configfile: "config/config.yaml"
 
 
-validate_config(config)
+migrate_deprecated_keys(config)
+validated = validate_config(config)
+normalize_config(config, validated)
 
 run = config["run"]
 scenarios = get_scenarios(run)
 
-for scenario_name, scenario_overrides in scenarios.items():
-    merged = copy.deepcopy(config)
-    update_config(merged, scenario_overrides)
-    try:
-        validate_config(merged)
-    except Exception as e:
-        raise ValueError(
-            f"Scenario '{scenario_name}' failed config validation: {e}"
-        ) from e
+validate_scenarios(config, scenarios)
 
 RDIR = get_rdir(run)
+PROJ_DIR = Path(workflow.snakefile).parent
+
 shadow_config = get_shadow(run)
 
 shared_resources = run["shared_resources"]["policy"]
 exclude_from_shared = run["shared_resources"]["exclude"]
 logs = path_provider("logs/", RDIR, shared_resources, exclude_from_shared)
-benchmarks = path_provider("benchmarks/", RDIR, shared_resources, exclude_from_shared)
+_benchmark_provider = path_provider(
+    "benchmarks/", RDIR, shared_resources, exclude_from_shared
+)
 resources = path_provider("resources/", RDIR, shared_resources, exclude_from_shared)
-scripts = script_path_provider(Path(workflow.snakefile).parent)
+scripts = script_path_provider(PROJ_DIR)
+
+
+def benchmarks(fn):
+    """Return a benchmark file path, even if legacy directories already exist."""
+
+    path = Path(_benchmark_provider(fn))
+    if path.is_dir():
+        # Preserve existing benchmark directories by placing the file inside.
+        path = path / "benchmark.tsv"
+    elif not path.suffix:
+        path = path.with_suffix(".tsv")
+    return str(path)
+
 
 RESULTS = "results/" + RDIR
+workflow.default_target = config["run"]["default_target_rule"]
 
-def get_stochastic_scenarios():
+def get_stochastic_scenarios(filename):
     """Read stochastic scenario names from the external scenario file."""
-    scenario_file = Path(config["stochastic_scenarios"]["file"])
+    scenario_file = Path(filename)
 
     if not scenario_file.exists():
         raise FileNotFoundError(f"Stochastic scenario file not found: {scenario_file}")
@@ -81,22 +99,6 @@ def get_stochastic_scenarios():
     return [str(scenario) for scenario in scenarios]
 
 
-STOCHASTIC_SCENARIOS = (
-    get_stochastic_scenarios()
-    if config["stochastic_scenarios"]["enable"]
-    and (
-        config["stochastic_scenarios"]["export"]["scenarios"]
-        or config["stochastic_scenarios"]["postprocess"]["scenarios"]
-    )
-    else []
-)
-
-STOCHASTIC_SCENARIO_PATTERN = (
-    "|".join(re.escape(scenario) for scenario in STOCHASTIC_SCENARIOS)
-    if STOCHASTIC_SCENARIOS
-    else r"[^/]+"
-)
-
 RUN_STOCHASTIC_POSTPROCESS = (
     config["stochastic_scenarios"]["enable"]
     and config["stochastic_scenarios"]["postprocess"]["scenarios"]
@@ -107,31 +109,32 @@ localrules:
 
 
 wildcard_constraints:
-    clusters="[0-9]+(m|c)?|all|adm",
-    opts=r"[-+a-zA-Z0-9\.]*",
-    solver=r"[-+a-zA-Z0-9_\.]+",
-    sector_opts=r"[-+a-zA-Z0-9\.\s]*",
-    planning_horizons=r"[0-9]{4}",
+    horizon=r"[0-9]{4}",
+    solver=r"[-+a-zA-Z0-9_.]+",
 
 
 include: "rules/common.smk"
 
-def stochastic_balance_map_paths(kind, w):
-    """Return stochastic scenario-specific balance map paths."""
-    if not RUN_STOCHASTIC_POSTPROCESS:
-        return []
 
-    paths = []
-    for scenario in STOCHASTIC_SCENARIOS:
-        for path in balance_map_paths(kind, w):
-            paths.append(
-                path.replace(
-                    f"maps/{kind}/",
-                    f"maps/{kind}/stochastic_scenarios/{scenario}/",
-                )
-            )
+def stochastic_scenario_names(w):
+    return get_stochastic_scenarios(config_provider("stochastic_scenarios", "file")(w))
 
-    return paths
+
+STOCHASTIC_SCENARIO_PATTERN = (
+    "|".join(
+        re.escape(name)
+        for name in sorted(
+            {
+                name
+                for run_name in ensure_list(run["name"])
+                for name in stochastic_scenario_names({"run": run_name})
+            }
+        )
+    )
+    if config["stochastic_scenarios"]["enable"]
+    and (config["stochastic_scenarios"]["export"]["scenarios"] or RUN_STOCHASTIC_POSTPROCESS)
+    else r"[^/]+"
+)
 
 # Data constants
 OSM_DATASET = dataset_version("osm")
@@ -141,7 +144,9 @@ include: "rules/collect.smk"
 include: "rules/retrieve.smk"
 include: "rules/build_electricity.smk"
 include: "rules/build_sector.smk"
-include: "rules/solve_electricity.smk"
+include: "rules/compose.smk"
+include: "rules/solve.smk"
+include: "rules/solve_stochastic.smk"
 include: "rules/postprocess.smk"
 
 if RUN_STOCHASTIC_POSTPROCESS:
@@ -151,244 +156,65 @@ if RUN_STOCHASTIC_POSTPROCESS:
 include: "rules/development.smk"
 
 
-if config["foresight"] == "overnight":
+# Define output categories based on foresight mode
+# This follows the same pattern as postprocess.smk for consistency
 
-    if config["stochastic_scenarios"]["enable"]:
+# Core outputs that always run
+CORE_OUTPUTS = [
+    RESULTS + "graphs/costs.pdf",
+    RESULTS + "graphs/energy.pdf",
+    RESULTS + "graphs/balances_energy.pdf",
+]
 
-        include: "rules/solve_stochastic.smk"
+# Network and timeseries plots (excluded for perfect foresight)
+if config["foresight"] != "perfect":
+    NETWORK_PLOT_OUTPUTS = [
+        resources("maps/base_network.pdf"),
+        resources("maps/clustered_network.pdf"),
+        RESULTS + "maps/static/power_network_{horizon}.pdf",
+    ]
+    if config["sector"]["enabled"]:
+        NETWORK_PLOT_OUTPUTS.append(RESULTS + "graphs/cop_profiles_{horizon}.html")
+    TIMESERIES_OUTPUTS = [
+        RESULTS + "graphs/balance_timeseries_{horizon}",
+        RESULTS + "graphs/heatmap_timeseries_{horizon}",
+    ]
+else:
+    NETWORK_PLOT_OUTPUTS = []
+    TIMESERIES_OUTPUTS = []
 
-    else:
-
-        include: "rules/solve_overnight.smk"
-
-
+# Myopic-specific outputs
 if config["foresight"] == "myopic":
-
-    include: "rules/solve_myopic.smk"
-
-
-if config["foresight"] == "perfect":
-
-    include: "rules/solve_perfect.smk"
+    MYOPIC_OUTPUTS = [RESULTS + "csvs/cumulative_costs.csv"]
+else:
+    MYOPIC_OUTPUTS = []
 
 
 rule all:
-    default_target: True
     input:
-        expand(RESULTS + "graphs/costs.pdf", run=config["run"]["name"]),
-        expand(resources("maps/power-network.pdf"), run=config["run"]["name"]),
-        expand(
-            resources("maps/power-network-s-{clusters}.pdf"),
-            run=config["run"]["name"],
-            **config["scenario"],
+        expand(CORE_OUTPUTS, run=config["run"]["name"]),
+        (
+            expand(
+                NETWORK_PLOT_OUTPUTS,
+                run=config["run"]["name"],
+                horizon=config["planning_horizons"],
+            )
+            if NETWORK_PLOT_OUTPUTS
+            else []
         ),
-        expand(
-            RESULTS
-            + "maps/static/base_s_{clusters}_{opts}_{sector_opts}-costs-all_{planning_horizons}_{solver}.pdf",
-            run=config["run"]["name"],
-            solver=solver_names(),
-            **config["scenario"],
+        (
+            expand(
+                TIMESERIES_OUTPUTS,
+                run=config["run"]["name"],
+                horizon=config["planning_horizons"],
+            )
+            if TIMESERIES_OUTPUTS
+            else []
         ),
-        lambda w: electricity_solver_comparison_paths(w)
-        + sector_solver_comparison_paths(w),
-        # COP profiles plots
-        expand(
-            RESULTS + "graphs/cop_profiles_s_{clusters}_{planning_horizons}.html",
-            run=config["run"]["name"],
-            **config["scenario"],
-        ),
-        lambda w: expand(
-            (
-                RESULTS
-                + "maps/static/base_s_{clusters}_{opts}_{sector_opts}-h2_network_{planning_horizons}_{solver}.pdf"
-                if config_provider("sector", "H2_network")(w)
-                else []
-            ),
-            run=config["run"]["name"],
-            solver=solver_names(w),
-            **config["scenario"],
-        ),
-        lambda w: expand(
-            (
-                RESULTS
-                + "maps/static/base_s_{clusters}_{opts}_{sector_opts}-ch4_network_{planning_horizons}_{solver}.pdf"
-                if config_provider("sector", "gas_network")(w)
-                else []
-            ),
-            run=config["run"]["name"],
-            solver=solver_names(w),
-            **config["scenario"],
-        ),
-        lambda w: expand(
-            (
-                RESULTS + "csvs/cumulative_costs.csv"
-                if config_provider("foresight")(w) == "myopic"
-                else []
-            ),
-            run=config["run"]["name"],
-        ),
-        expand(
-            RESULTS
-            + "graphics/balance_timeseries/s_{clusters}_{opts}_{sector_opts}_{planning_horizons}_{solver}",
-            run=config["run"]["name"],
-            solver=solver_names(),
-            **config["scenario"],
-        ),
-        expand(
-            RESULTS
-            + "graphics/heatmap_timeseries/s_{clusters}_{opts}_{sector_opts}_{planning_horizons}_{solver}",
-            run=config["run"]["name"],
-            solver=solver_names(),
-            **config["scenario"],
-        ),
-        # Explicitly list heat source types for temperature maps
-        lambda w: expand(
-            (
-                RESULTS
-                + "maps/static/base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}_{solver}-heat_source_temperature_map_river_water.html"
-                if config_provider("plotting", "enable_heat_source_maps")(w)
-                and "river_water"
-                in config_provider("sector", "heat_pump_sources", "urban central")(w)
-                else []
-            ),
-            **config["scenario"],
-            solver=solver_names(w),
-            run=config["run"]["name"],
-        ),
-        lambda w: expand(
-            (
-                RESULTS
-                + "maps/static/base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}_{solver}-heat_source_temperature_map_sea_water.html"
-                if config_provider("plotting", "enable_heat_source_maps")(w)
-                and "sea_water"
-                in config_provider("sector", "heat_pump_sources", "urban central")(w)
-                else []
-            ),
-            **config["scenario"],
-            solver=solver_names(w),
-            run=config["run"]["name"],
-        ),
-        lambda w: expand(
-            (
-                RESULTS
-                + "maps/static/base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}_{solver}-heat_source_temperature_map_ambient_air.html"
-                if config_provider("plotting", "enable_heat_source_maps")(w)
-                and "air"
-                in config_provider("sector", "heat_pump_sources", "urban central")(w)
-                else []
-            ),
-            **config["scenario"],
-            solver=solver_names(w),
-            run=config["run"]["name"],
-        ),
-        # Only river_water has energy maps
-        lambda w: expand(
-            (
-                RESULTS
-                + "maps/static/base_s_{clusters}_{opts}_{sector_opts}_{planning_horizons}_{solver}-heat_source_energy_map_river_water.html"
-                if config_provider("plotting", "enable_heat_source_maps")(w)
-                and "river_water"
-                in config_provider("sector", "heat_pump_sources", "urban central")(w)
-                else []
-            ),
-            **config["scenario"],
-            solver=solver_names(w),
-            run=config["run"]["name"],
-        ),
-        expand(
-            RESULTS
-            + "graphics/balance_timeseries/s_{clusters}_{opts}_{sector_opts}_{planning_horizons}_{solver}",
-            run=config["run"]["name"],
-            solver=solver_names(),
-            **config["scenario"],
-        ),
-        expand(
-            RESULTS
-            + "graphics/heatmap_timeseries/s_{clusters}_{opts}_{sector_opts}_{planning_horizons}_{solver}",
-            run=config["run"]["name"],
-            solver=solver_names(),
-            **config["scenario"],
-        ),
-        expand(
-            RESULTS
-            + "graphics/interactive_bus_balance/s_{clusters}_{opts}_{sector_opts}_{planning_horizons}_{solver}",
-            run=config["run"]["name"],
-            solver=solver_names(),
-            **config["scenario"],
-        ),
-        lambda w: balance_map_paths("static", w),
-        lambda w: balance_map_paths("interactive", w),
-        # Stochastic scenario-specific post-processing
-        lambda w: expand(
-            (
-                RESULTS
-                + "maps/static/stochastic_scenarios/{stoch_scenario}/base_s_{clusters}_{opts}_{sector_opts}-costs-all_{planning_horizons}.pdf"
-                if RUN_STOCHASTIC_POSTPROCESS
-                else []
-            ),
-            stoch_scenario=STOCHASTIC_SCENARIOS,
-            run=config["run"]["name"],
-            **config["scenario"],
-        ),
-        lambda w: expand(
-            (
-                RESULTS
-                + "maps/static/stochastic_scenarios/{stoch_scenario}/base_s_{clusters}_{opts}_{sector_opts}-h2_network_{planning_horizons}.pdf"
-                if RUN_STOCHASTIC_POSTPROCESS
-                and config_provider("sector", "H2_network")(w)
-                else []
-            ),
-            stoch_scenario=STOCHASTIC_SCENARIOS,
-            run=config["run"]["name"],
-            **config["scenario"],
-        ),
-        lambda w: expand(
-            (
-                RESULTS
-                + "maps/static/stochastic_scenarios/{stoch_scenario}/base_s_{clusters}_{opts}_{sector_opts}-ch4_network_{planning_horizons}.pdf"
-                if RUN_STOCHASTIC_POSTPROCESS
-                and config_provider("sector", "gas_network")(w)
-                else []
-            ),
-            stoch_scenario=STOCHASTIC_SCENARIOS,
-            run=config["run"]["name"],
-            **config["scenario"],
-        ),
-        lambda w: expand(
-            (
-                RESULTS
-                + "graphics/stochastic_scenarios/{stoch_scenario}/balance_timeseries/s_{clusters}_{opts}_{sector_opts}_{planning_horizons}"
-                if RUN_STOCHASTIC_POSTPROCESS
-                else []
-            ),
-            stoch_scenario=STOCHASTIC_SCENARIOS,
-            run=config["run"]["name"],
-            **config["scenario"],
-        ),
-        lambda w: expand(
-            (
-                RESULTS
-                + "graphics/stochastic_scenarios/{stoch_scenario}/heatmap_timeseries/s_{clusters}_{opts}_{sector_opts}_{planning_horizons}"
-                if RUN_STOCHASTIC_POSTPROCESS
-                else []
-            ),
-            stoch_scenario=STOCHASTIC_SCENARIOS,
-            run=config["run"]["name"],
-            **config["scenario"],
-        ),
-        lambda w: expand(
-            (
-                RESULTS
-                + "graphics/stochastic_scenarios/{stoch_scenario}/interactive_bus_balance/s_{clusters}_{opts}_{sector_opts}_{planning_horizons}"
-                if RUN_STOCHASTIC_POSTPROCESS
-                else []
-            ),
-            stoch_scenario=STOCHASTIC_SCENARIOS,
-            run=config["run"]["name"],
-            **config["scenario"],
-        ),
-        lambda w: stochastic_balance_map_paths("static", w),
-        lambda w: stochastic_balance_map_paths("interactive", w),
+        (expand(MYOPIC_OUTPUTS, run=config["run"]["name"]) if MYOPIC_OUTPUTS else []),
+        sector_network_plot_paths,
+        balance_map_paths,
+        stochastic_postprocess_paths,
 
 
 rule create_scenarios:
@@ -398,6 +224,7 @@ rule create_scenarios:
         "config/create_scenarios.py"
 
 
+# fmt: off[next]
 rule purge:
     run:
         import builtins
@@ -446,13 +273,15 @@ rule rulegraph:
         pdf=resources("dag_rulegraph.pdf"),
         png=resources("dag_rulegraph.png"),
         svg=resources("dag_rulegraph.svg"),
+    params:
+        default_target=workflow.default_target,  # track default target to ensure rule is re-triggered
     message:
         "Creating RULEGRAPH dag in multiple formats using the final configuration."
     shell:
         r"""
         # Generate DOT file using nested snakemake with the dumped final config
         echo "[Rule rulegraph] Using final config file: {input.config_file}"
-        snakemake --rulegraph --configfile {input.config_file} --quiet | sed -n "/digraph/,\$p" > {output.dot}
+        snakemake --rulegraph --configfile {input.config_file} --quiet | sed -n "/digraph/,\$p" >{output.dot}
 
         # Generate visualizations from the DOT file
         if [ -s {output.dot} ]; then
@@ -483,13 +312,15 @@ rule filegraph:
         pdf=resources("dag_filegraph.pdf"),
         png=resources("dag_filegraph.png"),
         svg=resources("dag_filegraph.svg"),
+    params:
+        default_target=workflow.default_target,  # track default target to ensure rule is re-triggered
     message:
         "Creating FILEGRAPH dag in multiple formats using the final configuration."
     shell:
         r"""
         # Generate DOT file using nested snakemake with the dumped final config
         echo "[Rule filegraph] Using final config file: {input.config_file}"
-        snakemake --filegraph all --configfile {input.config_file} --quiet | sed -n "/digraph/,\$p" > {output.dot}
+        snakemake --filegraph all --configfile {input.config_file} --quiet | sed -n "/digraph/,\$p" >{output.dot}
 
         # Generate visualizations from the DOT file
         if [ -s {output.dot} ]; then
@@ -541,3 +372,9 @@ rule sync_dry:
         rsync -uvarh --no-g {params.cluster}/results . -n || echo "No results directory, skipping rsync"
         rsync -uvarh --no-g {params.cluster}/logs . -n || echo "No logs directory, skipping rsync"
         """
+
+
+# use the one-line rule docstrings as job messages
+for r in workflow.rules:
+    if r.message is None and r.docstring:
+        r.message = r.docstring

@@ -2,7 +2,14 @@
 #
 # SPDX-License-Identifier: MIT
 """
-Builds the electricity demand for base regions based on population and GDP.
+Distributes national electricity demand time series to the regions of the simplified network.
+
+Each country's hourly load is split among its regions with distribution keys:
+the JRC Energy Atlas demand raster for EU countries, local authority consumption
+statistics for Great Britain, and a weighted mix of NUTS3 GDP and population
+elsewhere. NUTS3 and local authority attributes are reassigned to regions in
+proportion to overlapping area. Optionally only regions of low-voltage
+substations receive load. The result is a time-by-bus array of demand in MW.
 """
 
 import logging
@@ -69,7 +76,7 @@ def energy_atlas_distribution_keys(
 
     Parameters
     ----------
-    fn : str
+    raster_fn : str
         File path to the raster data (GeoTIFF format).
     regions : gpd.GeoDataFrame
         GeoDataFrame containing the regions with a 'country' column.
@@ -84,16 +91,15 @@ def energy_atlas_distribution_keys(
     raster = rio.open(raster_fn)
     band = raster.read(1)
 
-    distribution_keys = []
+    distribution_keys = pd.Series(np.nan, index=regions.index)
     for country, group in regions.groupby("country"):
         if country not in cc.EU27as("ISO2").ISO2.to_list():
             continue
         weights = zonal_stats(
             group, band, affine=raster.transform, nodata=-1, stats="sum"
         )
-        group["weights"] = [w["sum"] for w in weights]
-        distribution_keys.append(group["weights"] / group["weights"].sum())
-    distribution_keys = pd.concat(distribution_keys).reindex(regions.index)
+        weights = pd.Series([w["sum"] for w in weights], index=group.index)
+        distribution_keys[group.index] = weights / weights.sum()
     return distribution_keys
 
 
@@ -141,7 +147,7 @@ def nuts3_distribution_keys(
         File path to the NUTS3 GeoJSON file containing geometries and attributes.
     distribution_key : dict[str, float]
         Weights for GDP and population in the distribution key calculation.
-        Example: {"gdp": 0.6, "pop": 0.4}
+        Example: {"gdp": 0.6, "population": 0.4}
     regions : gpd.GeoDataFrame
         GeoDataFrame containing the regions with a 'country' column.
 
@@ -151,8 +157,8 @@ def nuts3_distribution_keys(
         Series of distribution keys indexed by region names.
     """
 
-    gdp_weight = distribution_key.get("gdp", 0.6)
-    pop_weight = distribution_key.get("pop", 0.4)
+    gdp_weight = distribution_key["gdp"]
+    pop_weight = distribution_key["population"]
 
     nuts3 = gpd.read_file(nuts3_fn).to_crs(epsg=3035)
     nuts3.rename(columns={"name": "nuts3_name"}, inplace=True)
@@ -199,7 +205,7 @@ def upsample_load(
 
     # sanitize: need to renormalize since `gb_keys` only cover Great Britain
     # and Northern Ireland is taken from `nuts3_keys`
-    if "GB" in regions.country:
+    if (regions.country == "GB").any():
         uk_regions_i = regions.query("country == 'GB'").index
         uk_weights = factors.loc[uk_regions_i].sum()
         factors.loc[uk_regions_i] /= uk_weights
@@ -250,5 +256,5 @@ if __name__ == "__main__":
     )
 
     load.name = "electricity demand (MW)"
-    comp = dict(zlib=True, complevel=9, least_significant_digit=5)
+    comp = {"zlib": True, "complevel": 9, "least_significant_digit": 5}
     load.to_netcdf(snakemake.output[0], encoding={load.name: comp})

@@ -186,9 +186,8 @@ if __name__ == "__main__":
 
         snakemake = mock_snakemake(
             "make_solver_comparison",
-            clusters="2",
-            opts="",
-            configfiles="config/smspp.yaml",
+            horizon="2050",
+            configfiles="config/test/config.electricity.yaml",
         )
 
     configure_logging(snakemake)

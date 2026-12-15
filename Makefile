@@ -17,19 +17,19 @@ help:
 
 .PHONY: run-instances-elec
 run-instances-elec:
-	pixi run snakemake --cores $(CORES) compare_solver_elec_outputs --configfile config/instances/instances-IT-elec.yaml
+	pixi run snakemake --cores $(CORES) compare_solver_outputs --configfile config/instances/capacity-expansion/power-IT-noUC.yaml
 
 .PHONY: run-instances-sector
 run-instances-sector:
-	pixi run snakemake --cores $(CORES) compare_solver_sector_outputs --configfile config/instances/instances-IT-sector.yaml
+	pixi run snakemake --cores $(CORES) compare_solver_outputs --configfile config/instances/capacity-expansion/sector-IT-noUC.yaml
 
 .PHONY: run-instances-tssb-elec
 run-instances-tssb-elec:
-	pixi run snakemake --cores $(CORES) compare_solver_elec_tssb_outputs --configfile config/instances/tssb/power-IT-noUC.yaml
+	pixi run snakemake --cores $(CORES) compare_solver_outputs --configfile config/instances/tssb/power-IT-noUC.yaml
 
 .PHONY: run-instances-tssb-sector
 run-instances-tssb-sector:
-	pixi run snakemake --cores $(CORES) compare_solver_sector_outputs --configfile config/instances/tssb/sector-EU-noUC.yaml
+	pixi run snakemake --cores $(CORES) compare_solver_outputs --configfile config/instances/tssb/sector-EU-noUC.yaml
 
 .PHONY: run-instances-tssb
 run-instances-tssb:
@@ -49,8 +49,8 @@ compare-solver-outputs: compare-solver-deterministic-UC
 
 compare-solver-deterministic-UC:
 	@echo "[1/2] Starting capacity-expansion power-IT-linUC comparison..."
-	snakemake -j64 compare_solver_elec_outputs --configfile config/instances/capacity-expansion/power-IT-linUC.yaml
+	snakemake -j64 compare_solver_outputs --configfile config/instances/capacity-expansion/power-IT-linUC.yaml
 	@echo "[1/2] Done: capacity-expansion power-IT-linUC."
 	@echo "[2/2] Starting capacity-expansion power-IT-UC comparison..."
-	snakemake -j12 compare_solver_elec_outputs --configfile config/instances/capacity-expansion/power-IT-UC.yaml
+	snakemake -j12 compare_solver_outputs --configfile config/instances/capacity-expansion/power-IT-UC.yaml
 	@echo "[2/2] Done: capacity-expansion power-IT-UC. All solver comparisons completed."

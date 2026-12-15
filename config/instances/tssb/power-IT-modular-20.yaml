@@ -14,12 +14,8 @@ run:
 
 foresight: overnight
 
-scenario:
-  clusters:
-  - 20
-
-  opts:
-  - ''
+sector:
+  enabled: false
 
 countries:
 - IT
@@ -35,8 +31,10 @@ stochastic_scenarios:
     scenarios: false
 
 clustering:
+  cluster_network:
+    n_clusters: 20
   temporal:
-    resolution_elec: 48c24
+    chunking: 48c24
 
 # solar and onshore wind are built in modules of 100 MW, which makes the
 # design integer: the number of modules of each of them at each bus
