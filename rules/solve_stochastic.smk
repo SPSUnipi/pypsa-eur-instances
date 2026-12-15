@@ -2,10 +2,29 @@
 #
 # SPDX-License-Identifier: MIT
 
+def stochastic_inputs(wildcards):
+    """Track scenario definitions and their deterministic weather networks."""
+    settings = config_provider("stochastic_scenarios")(wildcards)
+    if not settings.get("enable", settings.get("enabled", False)):
+        return []
+    paths = []
+    external = {}
+    if filename := settings.get("file"):
+        paths.append(filename)
+        with open(filename) as stream:
+            external = yaml.safe_load(stream) or {}
+    scenarios = settings.get("scenarios", external.get("scenarios", {}))
+    for spec in scenarios.values():
+        if isinstance(spec, dict) and "cutout" in spec:
+            paths.append(spec["cutout"]["network"])
+    return list(dict.fromkeys(paths))
+
+
 rule build_stochastic_network:
     """Apply stochastic scenarios to a composed network."""
     input:
         network=resources("networks/composed_{horizon}.nc"),
+        scenario_files=stochastic_inputs,
     output:
         network=resources("networks/stochastic_{horizon}.nc"),
         config=RESULTS

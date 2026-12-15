@@ -805,7 +805,7 @@ def _validate_stochastic_structured_scenarios(scenarios: Mapping[str, Any]) -> N
             # Legacy format: scenario name itself is used as structured scenario name
             structured_spec = sc_name
         elif isinstance(sc_spec, dict):
-            structured_spec = sc_spec.get("structured_scenario", sc_name)
+            structured_spec = sc_spec.get("structured_scenario", None if "cutout" in sc_spec else sc_name)
         else:
             raise TypeError(
                 f"Invalid stochastic scenario specification for '{sc_name}': "
@@ -880,10 +880,54 @@ def _normalize_stochastic_scenarios_definition(
 
         probabilities[sc_name] = float(sc_spec["prob"])
 
-        structured_spec = sc_spec.get("structured_scenario", sc_name)
+        structured_spec = sc_spec.get("structured_scenario", None if "cutout" in sc_spec else sc_name)
         structured_specs[sc_name] = _normalize_structured_scenario_spec(structured_spec)
 
     return probabilities, structured_specs
+
+def _apply_cutout(n, scenario, spec, clip=None):
+    """Import selected weather profiles from a deterministic composed network."""
+    source = pypsa.Network(spec["network"])
+    if source.has_scenarios:
+        raise ValueError("A cutout network must be deterministic")
+    if not source.snapshots.equals(n.snapshots):
+        # Match calendar hours across weather years, including leap-year gaps.
+        if not all(isinstance(idx, pd.DatetimeIndex) for idx in (source.snapshots, n.snapshots)):
+            raise ValueError("Incompatible cutout snapshots")
+        hours = source.snapshots.strftime("%m-%d %H:%M:%S")
+        target_hours = n.snapshots.strftime("%m-%d %H:%M:%S")
+        if not hours.is_unique or not target_hours.is_unique:
+            raise ValueError("Ambiguous cutout snapshots")
+        positions = hours.get_indexer(target_hours)
+        if (positions < 0).any():
+            raise ValueError("Missing calendar hours in cutout snapshots")
+    else:
+        positions = slice(None)
+
+    profiles = spec.get("profiles")
+    if not isinstance(profiles, list) or not profiles:
+        raise ValueError("cutout.profiles must be a non-empty list")
+    for profile in profiles:
+        component = profile["component"]
+        attr = profile["attribute"]
+        table, _, dest = _get_component_attr_tables(n, component, attr)
+        _, _, src = _get_component_attr_tables(source, component, attr)
+        selector = {k: v for k, v in profile.items() if k not in {"component", "attribute"}}
+        names = _select_names_from_component(n, table, selector)
+        if not names or src is None or dest is None:
+            raise ValueError(f"No matching cutout profile for {component}.{attr} in {scenario}")
+        missing = set(names) - (set(src.columns) & _available_timeseries_names(dest, scenario))
+        if missing:
+            raise ValueError(f"Missing cutout profiles for {component}.{attr}: {sorted(missing)}")
+        values = src.loc[:, names].iloc[positions]
+        if clip is not None and (table, attr) in {
+            ("generators", "p_max_pu"), ("generators", "p_min_pu"),
+            ("links", "p_max_pu"), ("links", "p_min_pu"), ("storage_units", "inflow"),
+        }:
+            values = values.where(values.abs() > clip, 0.0)
+        cols = pd.MultiIndex.from_product([[scenario], names], names=dest.columns.names)
+        dest.loc[:, cols] = values.to_numpy()
+
 
 def _apply_structured_scenarios(
     n: pypsa.Network,
@@ -923,6 +967,11 @@ def _apply_structured_scenarios(
         logger.info("Structured stochastic scenarios detected: %s", list(probabilities.keys()))
 
         for sc in probabilities:
+            spec = scenarios[sc]
+            if isinstance(spec, dict) and "cutout" in spec:
+                clip = config.get("solving", {}).get("options", {}).get("clip_p_max_pu")
+                _apply_cutout(n, sc, spec["cutout"], clip)
+                active_names.append(f"{sc}->cutout")
             scenario_name, scenario_params = structured_specs[sc]
 
             if scenario_name is None:
