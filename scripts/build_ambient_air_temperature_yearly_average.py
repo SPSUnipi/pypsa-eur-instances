@@ -95,7 +95,8 @@ if __name__ == "__main__":
             )
             for region_name in onshore_regions.index
         ],
-        dim=onshore_regions.index,
+        # netCDF4 cannot serialize NumPy StringDType from a pandas 3 index.
+        dim=onshore_regions.index.astype(object),
     )
 
     # Save the result
