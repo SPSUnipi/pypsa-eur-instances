@@ -212,7 +212,7 @@ rule make_summary:
     log:
         RESULTS + "logs/make_summary.log",
     benchmark:
-        RESULTS + "benchmarks/make_summary"
+        RESULTS + "benchmarks/make_summary.tsv"
     threads: 1
     resources:
         mem_mb=16000,

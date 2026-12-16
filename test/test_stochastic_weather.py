@@ -27,6 +27,20 @@ def network(year):
 
 
 class TestWeather(TestCase):
+    def test_linearized_commitment_preserves_scenarios(self):
+        n = self.n
+        n.generators.loc["gas", ["committable", "p_nom", "min_up_time"]] = [
+            True, 20.0, 2
+        ]
+        n.set_scenarios({"reference": 0.4, "weather": 0.6})
+        model = n.optimize.create_model(
+            linearized_unit_commitment=True, include_objective_constant=False
+        )
+        for attr in ("status", "start_up", "shut_down"):
+            variable = model[f"Generator-{attr}"].sel(name="gas")
+            self.assertTrue(variable.indexes["scenario"].equals(n.scenarios))
+            self.assertTrue(variable.indexes["snapshot"].equals(n.snapshots))
+
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

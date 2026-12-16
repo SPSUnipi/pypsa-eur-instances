@@ -66,7 +66,7 @@ holidays = ">=0.87"
 ipython = ">=9.7.0"
 jpype1 = ">=1.6.0"
 libgdal-netcdf = ">=3.10.3"
-linopy = "==0.7.0"
+linopy = ">=0.9.0"
 lxml = ">=6.0.2"
 matplotlib = ">=3.10.7"
 memory_profiler = ">=0.61.0"
@@ -74,7 +74,7 @@ netcdf4 = ">=1.7.5"  # pysmspp compatibility
 networkx = ">=3.5"
 numpy = ">=1.26.4,<2.4"
 openpyxl = ">=3.1.5"
-pandas = ">=2.1,<3"
+pandas = ">=3.0,<=3.0.5"  # tsam compatibility
 plotly = ">=6.4.0"
 powerplantmatching = ">=0.5.15"
 pydantic = ">=2.12"
@@ -210,6 +210,4 @@ dev = ["dev"]
 
 [pypi-dependencies]
 tsam = ">=4"  # the Conda build constrains Notebook to a vulnerable version
-pypsa = { git = "https://github.com/AlessandroPampado99/PyPSA.git", branch = "smspp_optimize", extras = ["smspp"] }
-pypsa2smspp = ">=0.1.0"
-pysmspp = ">=0.3.0"
+pypsa = { git = "https://github.com/davide-f/PyPSA.git", branch = "smspp_optimize_140", extras = ["smspp"] }

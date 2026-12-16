@@ -1,7 +1,7 @@
 # Build from the repository root with
-# .pixi/envs/default/bin/snakemake -j 4 resources/paper_stoch_uc/networks/stochastic_2050.nc --configfile config/test/config.stochastic.weather.yaml
-# Solve and postprocess the average and all scenarios with
-# .pixi/envs/default/bin/snakemake -j 4 all --configfile config/test/config.stochastic.weather.yaml
+# pixi run snakemake -j 4 resources/paper_stoch_uc/networks/stochastic_2050.nc --configfile config/test/config.stochastic.weather.yaml
+# For Gurobi runs with and without linearized UC, see test/run_weather_gurobi.sh.
+# The separate CO2 override there allows initially committed fossil generation.
 run:
   name: paper_stoch_uc
   prefix: ""
@@ -15,6 +15,10 @@ planning_horizons: [2050]
 foresight: overnight
 sector:
   enabled: false
+electricity:
+  extendable_carriers:
+    # UCBlock keeps ThermalUnitBlock capacities fixed in both comparisons.
+    Generator: [solar, solar-hsat, onwind, offwind-ac, offwind-dc, offwind-float]
 conventional:
   unit_commitment: true
 clustering:
@@ -39,10 +43,14 @@ stochastic_scenarios:
 
 solving:
   options:
+    linearized_unit_commitment: true
     load_shedding:
       enable: true
     transmission_losses: 0
     noisy_costs: false
   solver:
-    name: highs
-    options: highs-default
+    name: gurobi
+    options: gurobi-default
+  solver_options:
+    gurobi-default:
+      threads: 4
