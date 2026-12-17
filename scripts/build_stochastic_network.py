@@ -1396,8 +1396,8 @@ def _validate_modify_rule(rule: Mapping[str, Any]) -> None:
         raise ValueError(f"Missing required keys in rule: {missing}")
 
     op = str(rule["operation"]).strip().lower()
-    if op not in {"set", "scale", "add"}:
-        raise ValueError(f"Unsupported operation '{op}'. Allowed: set, scale, add")
+    if op not in {"set", "scale", "add", "scale_fuel"}:
+        raise ValueError(f"Unsupported operation '{op}'. Allowed: set, scale, add, scale_fuel")
 
     target = str(rule.get("target", "auto")).strip().lower()
     if target not in {"auto", "static", "timeseries"}:
@@ -1495,6 +1495,26 @@ def _apply_modify_components_rule(
             attribute,
             selector,
         )
+        return
+
+    if operation == "scale_fuel":
+        if table_name != "generators" or attribute != "marginal_cost":
+            raise ValueError("scale_fuel requires Generator.marginal_cost")
+        dynamic, _ = _split_names_by_target(names, ts_df, scenario=scenario)
+        if target == "timeseries" or dynamic or "fuel_cost" not in static_df:
+            raise ValueError(
+                "scale_fuel requires a network composed with static fuel costs"
+            )
+        idx = names
+        if isinstance(static_df.index, pd.MultiIndex):
+            idx = pd.MultiIndex.from_product(
+                [[scenario], names], names=static_df.index.names
+            )
+        fuel = static_df.loc[idx, "fuel_cost"]
+        if fuel.isna().any():
+            raise ValueError("Missing fuel cost for selected generators")
+        static_df.loc[idx, attribute] += (value - 1) * fuel
+        static_df.loc[idx, "fuel_cost"] = value * fuel
         return
 
     if target == "timeseries" and ts_df is None:

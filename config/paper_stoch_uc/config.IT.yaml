@@ -1,0 +1,58 @@
+# Selezionare un nome, una lista o all. Vedi scenarios.yaml.
+run:
+  prefix: paper-IT
+  name: 24d-noUC-det__c5
+  shared_resources: {policy: false}
+  scenarios:
+    enable: true
+    # Rigenerare con generate.py dopo modifiche a scenarios.yaml o uncertainty.yaml.
+    file: config/paper_stoch_uc/generated/runs-IT.yaml
+    cluster_counts: [5, 20]
+
+countries: [IT]
+clustering: {mode: busmap}
+
+planning_horizons: [2040]
+# Cinque anni tra costruzione e valutazione.
+costs:
+  year: 2035
+  custom_cost_fn:
+    - data/custom_costs.csv
+    - config/paper_stoch_uc/fuel_prices.csv
+conventional: {dynamic_fuel_price: false}
+foresight: overnight
+# Solo elettricità anche per il calcolo delle emissioni di riferimento.
+sector:
+  enabled: false
+  transport: false
+  heating: false
+  industry: false
+  agriculture: false
+electricity:
+  extendable_carriers:
+    # Niente espansione OCGT/CCGT, anche senza UC.
+    Generator: [solar, solar-hsat, onwind, offwind-ac, offwind-dc, offwind-float]
+enable: {drop_leap_day: true}
+
+atlite: {default_cutout: europe-2013-era5}
+snapshots: {start: "2013-01-01 00:00", end: "2013-12-31 23:00"}
+
+# Riduzione dell’85%, resta il 15% delle emissioni elettriche del 1990 dei soli paesi modellati.
+co2_budget:
+  relative: true
+  upper: {2040: 0.15}
+
+solving:
+  options:
+    # DA VERIFICARE: consentiamo domanda non servita. Controllarla nei risultati.
+    load_shedding: {enable: true}
+    transmission_losses: 0
+    noisy_costs: false
+  solver: {name: gurobi, options: gurobi-default}
+  solver_options:
+    gurobi-default: {TimeLimit: 86400}
+
+stochastic_scenarios:
+  # DA VERIFICARE: postprocessing solo sulla media ponderata.
+  export: {average: true, scenarios: false}
+  postprocess: {use_average: true, scenarios: false}

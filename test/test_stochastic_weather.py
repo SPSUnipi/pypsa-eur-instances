@@ -65,12 +65,37 @@ class TestWeather(TestCase):
         self.build()
         n = self.n
         self.assertEqual(n.generators_t.p_max_pu["base", "pv"].tolist(), [0.1, 0.2])
-        self.assertEqual(n.generators_t.p_max_pu["cold_year", "pv"].tolist(), [0.4, 0.6])
+        self.assertEqual(
+            n.generators_t.p_max_pu["cold_year", "pv"].tolist(), [0.4, 0.6]
+        )
         self.assertEqual(n.storage_units_t.inflow["cold_year", "dam"].tolist(), [3, 4])
         self.assertEqual(n.loads_t.p_set["cold_year", "city"].tolist(), [11, 22])
         self.assertEqual(n.loads_t.p_set["base", "city"].tolist(), [10, 20])
         self.assertEqual(n.generators.loc[("cold_year", "gas"), "marginal_cost"], 12)
-        self.assertEqual(n.generators_t.marginal_cost["cold_year", "peak"].tolist(), [6, 12])
+        self.assertEqual(
+            n.generators_t.marginal_cost["cold_year", "peak"].tolist(), [6, 12]
+        )
+
+    def test_fuel_only_preserves_non_fuel_cost(self):
+        self.n.generators.loc["gas", "fuel_cost"] = 8.0
+        self.case["structured_scenario"] = {
+            "name": "modify_components",
+            "params": {
+                "rules": [
+                    {
+                        "component": "Generator",
+                        "attribute": "marginal_cost",
+                        "carrier": ["CCGT"],
+                        "operation": "scale_fuel",
+                        "value": 1.5,
+                    }
+                ]
+            },
+        }
+        self.build()
+        costs = self.n.generators.marginal_cost
+        self.assertEqual(costs["base", "gas"], 10)
+        self.assertEqual(costs["cold_year", "gas"], 14)
 
     def test_weather_only(self):
         del self.case["structured_scenario"]
