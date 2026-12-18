@@ -2,9 +2,13 @@
 #
 # SPDX-License-Identifier: MIT
 
+from pathlib import Path
+from types import SimpleNamespace
+
 import pandas as pd
 import pypsa
 import pytest
+from pysmspp.smspp_tools import SMSPPSolverTool
 
 from scripts.solve_network import (
     add_co2_atmosphere_constraint,
@@ -12,6 +16,7 @@ from scripts.solve_network import (
     add_TES_charger_ratio_constraints,
     add_TES_energy_to_power_ratio_constraints,
     emission_stores,
+    run_smspp_optimization,
 )
 
 
@@ -142,3 +147,24 @@ def test_tes_constraints_skip_network_without_stores_and_links(
     )
 
     assert status == "ok"
+
+
+def test_run_smspp_optimization_writes_benchmark_from_pysmspp_result(
+    tmp_path: Path,
+) -> None:
+    result = SMSPPSolverTool("smspp_solver")
+    result._subprocess_time = 12.5
+    result._compute_time = 10.25
+    smspp = SimpleNamespace(
+        create_model=lambda **kwargs: None,
+        solve_model=lambda **kwargs: ("ok", "optimal"),
+        result=result,
+    )
+    n = SimpleNamespace(optimize=SimpleNamespace(smspp=smspp))
+    path = tmp_path / "benchmark.tsv"
+
+    run_smspp_optimization(n, {}, benchmark_path=path)
+
+    benchmark = pd.read_csv(path, sep="\t")
+    assert benchmark.loc[0, "s"] == 12.5
+    assert benchmark.loc[0, "computational_time"] == 10.25
