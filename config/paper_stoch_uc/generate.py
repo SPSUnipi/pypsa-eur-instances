@@ -78,15 +78,20 @@ def main():
     matrix = yaml.safe_load((ROOT / "uncertainty.yaml").read_text())
     OUT.mkdir(exist_ok=True)
     for region, levels in matrix["demand_twh"].items():
-        runs = yaml.safe_load((ROOT / "scenarios.yaml").read_text())
-        for run in runs.values():
-            resolution = run["clustering"]["temporal"]["chunking"]
-            reference = matrix["reference_twh"][region][resolution]
-            run["load"] = {"scaling_factor": levels[2] / reference}
-            settings = run["stochastic_scenarios"]
-            if settings["enable"]:
-                settings["file"] = settings["file"].format(region=region)
-        write(OUT / f"runs-{region}.yaml", runs)
+        # Both horizons share the same relative shocks. Only the base load changes.
+        for filename, base in [
+            (f"runs-{region}.yaml", levels[2]),
+            (f"runs-2030-{region}.yaml", matrix["base_2030_twh"][region]),
+        ]:
+            runs = yaml.safe_load((ROOT / "scenarios.yaml").read_text())
+            for run in runs.values():
+                resolution = run["clustering"]["temporal"]["chunking"]
+                reference = matrix["reference_twh"][region][resolution]
+                run["load"] = {"scaling_factor": base / reference}
+                settings = run["stochastic_scenarios"]
+                if settings["enable"]:
+                    settings["file"] = settings["file"].format(region=region)
+            write(OUT / filename, runs)
         for size in matrix["demand_counts"]:
             write(
                 OUT / f"scenarios-{region}-{size}.yaml",
