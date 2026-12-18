@@ -38,13 +38,13 @@ annual TWh. Update the reference totals if the input profiles or sampling change
 In `scenarios.yaml`, YAML anchors reuse configuration sections. All runs cover
 electricity only and keep OCGT and CCGT capacities fixed. Only UC-unit keeps
 individual plants for the carriers in `data/unit_commitment.csv`. The 2040
-model uses 2035 technology costs and limits emissions to 15% of 1990 electricity emissions
-summed over the modelled countries. The sampled blocks share a timeline, so
+model uses 2035 technology costs and a fixed CO2 price of 297.5 EUR/tCO2
+with no emissions cap or floor. The sampled blocks share a timeline, so
 check ramping, minimum up/down times and storage dynamics across block boundaries.
 
 Demand factors scale each bus's aggregate electricity load. Gas and oil factors
 use `scale_fuel` on generators selected by carrier. This adds the change in fuel
-cost per MWh of electricity to the marginal cost, preserving variable O&M.
+cost per MWh of electricity to the marginal cost, preserving variable O&M and CO2 costs.
 This operation requires static fuel prices and newly composed networks.
 
 Both regions use the base fuel prices in `fuel_prices.csv` for the 2035 cost
