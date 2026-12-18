@@ -736,6 +736,19 @@ class SolvingConfig(BaseModel):
                     "parameters": ["demand", "renewable_maxpower"],
                 },
             },
+            "smspp-ib-UC-lds": {
+                "capacity_expansion_ucblock": False,
+                "enable_thermal_units": True,
+                "configfile": "config/smspp/TSSBlock/TSSBSCfg-IB.txt",
+                "pysmspp_options": {
+                    "B": "InnerBCfg-LD.txt",
+                },
+                "stochastic_parameters": {
+                    "stochastic_type": "tssb",
+                    "investment_outside": True,
+                    "parameters": ["demand", "renewable_maxpower"],
+                },
+            },
             "smspp-tssb-pips-ipmpp": {
                 "capacity_expansion_ucblock": True,
                 "configfile": "config/smspp/PIPS-IPMpp/BSCfg1-PIPS.txt",

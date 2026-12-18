@@ -1749,6 +1749,18 @@ solving:
         parameters:
         - demand
         - renewable_maxpower
+    "smspp-ib-UC-lds":
+      capacity_expansion_ucblock: false
+      enable_thermal_units: true
+      configfile: "config/smspp/TSSBlock/TSSBSCfg-IB.txt"
+      pysmspp_options:
+        B: "InnerBCfg-LD.txt"
+      stochastic_parameters:
+        stochastic_type: tssb
+        investment_outside: true
+        parameters:
+        - demand
+        - renewable_maxpower
     "smspp-tssb-pips-ipmpp":
       capacity_expansion_ucblock: true
       configfile: "config/smspp/PIPS-IPMpp/BSCfg1-PIPS.txt"
