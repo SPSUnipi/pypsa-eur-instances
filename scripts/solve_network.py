@@ -230,7 +230,7 @@ def run_smspp_optimization(
         write_smspp_benchmark(
             benchmark_path,
             subprocess_time=result.subprocess_time,
-            computational_time=result.computational_time,
+            computational_time=result.compute_time,
         )
 
     # kStopTime of SMS++: the run keeps its solution, as linopy does for a
