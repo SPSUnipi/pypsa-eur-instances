@@ -1,0 +1,23 @@
+# Set stochastic_scenarios.enable to true and point stochastic_scenarios.file
+# to this YAML. Adapt the path and carriers to your composed networks.
+scenarios:
+  base: 0.5
+  cold_year:
+    prob: 0.5
+    # Optional deterministic PyPSA network built with another atlite cutout.
+    # Only the listed time series change. Both networks must contain them
+    # under the same component names. Calendar hours must cover the base year
+    # interval (including Feb 29 if present). Use paths from the workflow root.
+    cutout:
+      network: resources/weather_2012/networks/composed_2050.nc
+      profiles:
+        - {component: Generator, attribute: p_max_pu, carrier: [solar, onwind]}
+        - {component: StorageUnit, attribute: inflow, carrier: hydro}
+    # Optional rules run after the weather import. Omit cutout for cost or
+    # demand changes alone. Use names: [exact_name] to select individual assets.
+    structured_scenario:
+      name: modify_components
+      params:
+        rules:
+          - {component: Generator, attribute: marginal_cost, carrier: [CCGT, OCGT], operation: scale, value: 1.2}
+          - {component: Load, attribute: p_set, operation: scale, value: 1.1}

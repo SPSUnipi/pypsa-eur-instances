@@ -274,6 +274,7 @@ if __name__ == "__main__":
     # Used for analysis and plotting
     xr.concat(
         [res["temporal aggregate"]["average_temperature"] for res in results],
-        dim=onshore_regions.index,
+        # netCDF4 cannot serialize NumPy StringDType from a pandas 3 index.
+        dim=onshore_regions.index.astype(object),
         coords="minimal",
     ).to_netcdf(snakemake.output.heat_source_temperature_temporal_aggregate)

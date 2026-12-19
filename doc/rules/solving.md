@@ -21,6 +21,12 @@ rolling horizon.
 
 ## Solving
 
+When `stochastic_scenarios.enable` is true, the workflow builds a stochastic
+network before solving. Scenarios that use the same weather cutout share a
+composed network. The reference cutout reuses the main run's network.
+
+{{ rules("build_stochastic_network") }}
+
 {{ rules("solve_network", "solve_operations_network") }}
 
 ## Library modules

@@ -26,12 +26,12 @@ La raccolta aggiornata il **4 novembre 2026** contiene 32 righe: 4 numerosità �
 
 ## Rule e configurazioni per generare le esecuzioni
 
-Il target aggregatore corretto è **`compare_solver_elec_tssb_outputs`**, definito in [rules/collect.smk](../../rules/collect.smk). La catena delle dipendenze comprende:
+Il target aggregatore corretto è **`compare_solver_outputs`**, definito in [rules/collect.smk](../../rules/collect.smk). La catena delle dipendenze comprende:
 
-1. `build_stochastic_elec_network`, in [rules/solve_stochastic.smk](../../rules/solve_stochastic.smk), che costruisce la rete stocastica a partire dalla rete elettrica preparata.
-2. `solve_network`, in [rules/solve_electricity.smk](../../rules/solve_electricity.smk), che risolve la rete con ciascun solver configurato, tramite `scripts/solve_network_supervisor.py`.
-3. `make_solver_comparison_elec_tssb`, in [rules/postprocess.smk](../../rules/postprocess.smk), che legge reti risolte e benchmark ed esegue `scripts/compare_solver_results.py`.
-4. `compare_solver_elec_tssb_outputs`, che richiede i CSV di confronto per i casi e i cluster selezionati.
+1. `build_stochastic_network`, in [rules/solve.smk](../../rules/solve.smk), che costruisce la rete stocastica a partire dalla rete elettrica preparata.
+2. `solve_network`, in [rules/solve.smk](../../rules/solve.smk), che risolve la rete con ciascun solver configurato, tramite `scripts/solve_network_supervisor.py`.
+3. `make_solver_comparison`, in [rules/postprocess.smk](../../rules/postprocess.smk), che legge reti risolte e benchmark ed esegue `scripts/compare_solver_results.py`.
+4. `compare_solver_outputs`, che richiede i CSV di confronto per i casi e i cluster selezionati.
 
 La configurazione di istanza è [config/instances/tssb/power-IT-noUC.yaml](../../config/instances/tssb/power-IT-noUC.yaml), integrata dai default di `config/config.default.yaml` e dagli override per caso. I campi rilevanti sono:
 
@@ -78,7 +78,7 @@ Poi selezionare nel config di istanza i quattro nomi in `run.name` e `scenario.c
 ```bash
 snakemake --cores 32 \
   --configfile config/instances/tssb/power-IT-noUC.yaml \
-  compare_solver_elec_tssb_outputs
+  compare_solver_outputs
 ```
 
 Questo è un comando di riproduzione, non un comando rilanciato per realizzare i grafici. I parametri effettivamente esportati dalle esecuzioni storiche sono nei file `configs/config.base_s_<C>_elec__<SOLVER>.yaml` di ciascuna cartella; vanno consultati per confronti precisi, insieme ai file SMS++ referenziati. Per esempio, il config salvato a 5 nodi/20 scenari indica `gurobi-default.threads: 32`, `TimeLimit: 43200`, `smspp-tssb.configfile: config/smspp/TSSBlock/TSSBCfg_grb.txt` e `smspp-tssb-bds.configfile: config/smspp/TSSBlock/TSSBSCfg-BDS.txt`. I file di configurazione esterni possono essere cambiati dopo la run.

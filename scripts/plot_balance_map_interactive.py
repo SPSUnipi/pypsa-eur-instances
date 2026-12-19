@@ -165,7 +165,11 @@ if __name__ == "__main__":
 
     eb.loc[components] = eb.loc[components].drop(index=carriers_in_eb, level="carrier")
     eb = eb.dropna()
-    bus_size = eb.groupby(level=["bus", "carrier"]).sum()
+    bus_size = eb.groupby(level=["bus", "carrier"]).sum().div(unit_conversion)
+    # PyPSA drops wedges below 1e-6 in display units. A scalar zero skips
+    # the empty pie layer while retaining the price and transmission layers.
+    if not bus_size.abs().ge(1e-6).any():
+        bus_size = 0.0
 
     # line and links widths according to optimal capacity
     flow = n.statistics.transmission(groupby=False, bus_carrier=carrier)
@@ -271,7 +275,7 @@ if __name__ == "__main__":
 
     map = n.explore(
         branch_components=branch_components,
-        bus_size=bus_size.div(unit_conversion),
+        bus_size=bus_size,
         bus_split_circle=True,
         line_width=line_flow.div(unit_conversion),
         line_flow=line_flow.div(unit_conversion),

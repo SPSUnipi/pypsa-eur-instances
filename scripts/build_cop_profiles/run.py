@@ -160,7 +160,9 @@ if __name__ == "__main__":
 
     cop_dataarray = xr.concat(
         cop_all_system_types,
-        dim=pd.Index(snakemake.params.heat_pump_sources.keys(), name="heat_system"),
+        dim=pd.Index(
+            snakemake.params.heat_pump_sources.keys(), name="heat_system", dtype=object
+        ),
     )
 
     cop_dataarray.to_netcdf(snakemake.output.cop_profiles)

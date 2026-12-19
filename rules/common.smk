@@ -65,7 +65,7 @@ def _get_config_cached(wildcards_tuple):
     wildcards = dict(wildcards_tuple)
 
     # Start with base or scenario config
-    if config["run"].get("scenarios", {}).get("enable", False) and "run" in wildcards:
+    if dynamic_runs and "run" in wildcards:
         scenario_name = wildcards["run"]
         if scenario_name not in scenarios:
             raise ValueError(
@@ -141,7 +141,7 @@ def config_provider(*keys, default=None, subset=None):
         my_section=config_provider("key1", subset=["key2", "key3"])
     """
     # Using functools.partial to freeze certain arguments in our getter functions.
-    if config["run"].get("scenarios", {}).get("enable", False):
+    if dynamic_runs:
         getter = partial(dynamic_getter, keys=keys, default=default)
     else:
         getter = partial(static_getter, keys=keys, default=default)

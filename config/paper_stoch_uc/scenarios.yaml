@@ -1,0 +1,87 @@
+# Template comune. generate.py inserisce area e fattore di domanda per risoluzione.
+# Italia aggiunge __c5 o __c20 a ogni nome. Europa usa il nome senza suffisso.
+# DA VERIFICARE: blocchi equidistanti di 24 ore pesati sull'anno.
+# Possono iniziare a ore diverse dalla mezzanotte.
+# Le capacità OCGT e CCGT sono fisse in tutti i casi nei config IT ed EU.
+24d-noUC-det: &noUC
+  clustering: &agg24
+    temporal: &days24 {chunking: 24c24}
+    exclude_carriers: []
+  conventional: {unit_commitment: false}
+  solving: {options: {linearized_unit_commitment: false}}
+  stochastic_scenarios: &det {enable: false}
+24d-noUC-s12:
+  <<: *noUC
+  solving: &stochastic_noUC
+    options: {linearized_unit_commitment: false}
+    solver:
+      name: [gurobi, smspp]
+      options: [gurobi-default, smspp-tssb-ib-par]
+    solver_options:
+      smspp-tssb-ib-par:
+        stochastic_parameters:
+          # Senza ThermalUnitBlock, renewable_marginal_cost include anche gas e oil.
+          parameters: [demand, renewable_maxpower, hydro_inflow, renewable_marginal_cost]
+  stochastic_scenarios: &s12 {enable: true, file: "config/paper_stoch_uc/generated/scenarios-{region}-12.yaml"}
+24d-noUC-s54:
+  <<: *noUC
+  solving: *stochastic_noUC
+  stochastic_scenarios: &s54 {enable: true, file: "config/paper_stoch_uc/generated/scenarios-{region}-54.yaml"}
+24d-noUC-s128:
+  <<: *noUC
+  solving: *stochastic_noUC
+  stochastic_scenarios: &s128 {enable: true, file: "config/paper_stoch_uc/generated/scenarios-{region}-128.yaml"}
+24d-noUC-s250:
+  <<: *noUC
+  solving: *stochastic_noUC
+  stochastic_scenarios: &s250 {enable: true, file: "config/paper_stoch_uc/generated/scenarios-{region}-250.yaml"}
+
+# TODO SMS++: indicare i config per UC-agg e UC-unit. Per ora solo Gurobi.
+# Entrambe le varianti UC mantengono fisse le capacità termiche.
+# DA VERIFICARE: UC linearizzato. Oil non compare in data/unit_commitment.csv.
+24d-UC-agg-det: &uc
+  conventional: {unit_commitment: true}
+  solving: {options: {linearized_unit_commitment: true}}
+  clustering: *agg24
+  stochastic_scenarios: *det
+24d-UC-agg-s12: {<<: *uc, stochastic_scenarios: *s12}
+24d-UC-agg-s54: {<<: *uc, stochastic_scenarios: *s54}
+24d-UC-agg-s128: {<<: *uc, stochastic_scenarios: *s128}
+24d-UC-agg-s250: {<<: *uc, stochastic_scenarios: *s250}
+
+# Solo UC-unit conserva i singoli impianti dei carrier UC.
+24d-UC-unit-det: &unit
+  <<: *uc
+  clustering:
+    temporal: *days24
+    exclude_carriers: &thermal [OCGT, CCGT, coal, lignite, nuclear]
+24d-UC-unit-s12: {<<: *unit, stochastic_scenarios: *s12}
+24d-UC-unit-s54: {<<: *unit, stochastic_scenarios: *s54}
+24d-UC-unit-s128: {<<: *unit, stochastic_scenarios: *s128}
+24d-UC-unit-s250: {<<: *unit, stochastic_scenarios: *s250}
+
+120d-noUC-det: &noUC120
+  <<: *noUC
+  clustering: &agg120
+    temporal: &days120 {chunking: 120c24}
+    exclude_carriers: []
+120d-noUC-s12: {<<: *noUC120, solving: *stochastic_noUC, stochastic_scenarios: *s12}
+120d-noUC-s54: {<<: *noUC120, solving: *stochastic_noUC, stochastic_scenarios: *s54}
+120d-noUC-s128: {<<: *noUC120, solving: *stochastic_noUC, stochastic_scenarios: *s128}
+120d-noUC-s250: {<<: *noUC120, solving: *stochastic_noUC, stochastic_scenarios: *s250}
+
+120d-UC-agg-det: &uc120
+  <<: *uc
+  clustering: *agg120
+120d-UC-agg-s12: {<<: *uc120, stochastic_scenarios: *s12}
+120d-UC-agg-s54: {<<: *uc120, stochastic_scenarios: *s54}
+120d-UC-agg-s128: {<<: *uc120, stochastic_scenarios: *s128}
+120d-UC-agg-s250: {<<: *uc120, stochastic_scenarios: *s250}
+
+120d-UC-unit-det: &unit120
+  <<: *unit
+  clustering: {temporal: *days120, exclude_carriers: *thermal}
+120d-UC-unit-s12: {<<: *unit120, stochastic_scenarios: *s12}
+120d-UC-unit-s54: {<<: *unit120, stochastic_scenarios: *s54}
+120d-UC-unit-s128: {<<: *unit120, stochastic_scenarios: *s128}
+120d-UC-unit-s250: {<<: *unit120, stochastic_scenarios: *s250}
