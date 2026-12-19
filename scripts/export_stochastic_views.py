@@ -107,7 +107,7 @@ def _expected_static(df: pd.DataFrame, probs: dict[str, float]) -> pd.DataFrame:
         out_parts.append(out_other)
 
     if num_cols:
-        out_num = df[num_cols].mul(w, axis=0).groupby(level="name").sum()
+        out_num = df[num_cols].mul(w, axis=0).groupby(level="name").sum(min_count=1)
         out_parts.append(out_num)
 
     out = pd.concat(out_parts, axis=1) if out_parts else df.groupby(level="name").first()
