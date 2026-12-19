@@ -170,6 +170,8 @@ def solve_network_metadata(n: pypsa.Network, solver: dict, network_path: str) ->
         "network_file": network_path,
         "objective": getattr(n, "objective", pd.NA),
         "objective_constant": getattr(n, "objective_constant", pd.NA),
+        "solver_status": n.meta.get("solver_status", pd.NA),
+        "termination_condition": n.meta.get("termination_condition", pd.NA),
         "snapshots": len(n.snapshots),
         "buses": len(n.buses),
         "generators": len(n.generators),

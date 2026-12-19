@@ -233,6 +233,10 @@ def run_smspp_optimization(
             computational_time=result.computational_time,
         )
 
+    # kStopTime of SMS++: the run keeps its solution, as linopy does for a
+    # time limit
+    if getattr(n.optimize.smspp.result, "status_code", None) == 11:
+        status, condition = "ok", "time_limit"
     return status, condition
 
 
@@ -2131,6 +2135,8 @@ if __name__ == "__main__":
         solving=snakemake.params.solving,
         wildcards=dict(snakemake.wildcards),
     )
+    n.meta["solver_status"] = str(status)
+    n.meta["termination_condition"] = str(condition)
     n.export_to_netcdf(snakemake.output.network)
 
     if snakemake.output.get("model"):
