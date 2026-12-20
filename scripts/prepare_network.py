@@ -435,7 +435,10 @@ def apply_temporal_aggregation(
 ) -> pypsa.Network:
     logger.info("Applying temporal aggregation")
     n = set_temporal_aggregation(
-        n, params.clustering["temporal"], inputs.snapshot_weightings
+        n,
+        params.clustering["temporal"],
+        inputs.snapshot_weightings,
+        native_stores=not params.sector["enabled"],
     )
     logger.info("Completed temporal aggregation")
     return n

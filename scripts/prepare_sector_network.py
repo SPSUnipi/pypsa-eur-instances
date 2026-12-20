@@ -37,6 +37,7 @@ from pypsa.geo import haversine_pts
 from scripts._helpers import (
     get,
     get_temporal_resolution,
+    parse_time_chunking_resolution,
 )
 from scripts.add_electricity import flatten
 from scripts.build_transport_demand import transport_degree_factor
@@ -6711,9 +6712,13 @@ def cluster_heat_buses(n: pypsa.Network) -> None:
         n.add(c.name, df.loc[to_add].index, **df.loc[to_add])
 
 
-def set_temporal_aggregation(n, temporal, snapshot_weightings):
+def set_temporal_aggregation(n, temporal, snapshot_weightings, native_stores=False):
     """
     Aggregate time-varying data according to `clustering.temporal` config.
+
+    With chunking and `native_stores`, stores keep the native weighting of
+    the snapshots, and seasonal hydro reservoirs shrink by the chunk weighting
+    instead.
     """
     resolution = get_temporal_resolution(temporal)
     if resolution is None:
@@ -6732,6 +6737,20 @@ def set_temporal_aggregation(n, temporal, snapshot_weightings):
         )
         logger.info("Use %s chunked snapshots", len(snapshot_weightings))
         m = n.copy(snapshots=snapshot_weightings.index)
+        # A chunk stands for `w` chunks of the year, and so do its start-ups
+        # and shut-downs, whose costs PyPSA does not weight.
+        w = snapshot_weightings.objective.mean()
+        for c in (m.generators, m.links):
+            c[["start_up_cost", "shut_down_cost"]] *= w
+        if native_stores:
+            # A chunk is sampled, not aggregated: storage within it works on
+            # native snapshots. Hydro reservoirs that last longer than the time
+            # between two chunks keep their seasonal role.
+            _, chunk_length = parse_time_chunking_resolution(value)
+            u = m.storage_units
+            seasonal = (u.carrier == "hydro") & (u.max_hours >= w * chunk_length)
+            u.loc[seasonal, ["max_hours", "state_of_charge_initial"]] /= w
+            snapshot_weightings["stores"] = n.snapshot_weightings.stores
         m.snapshot_weightings = snapshot_weightings
         return m
     else:

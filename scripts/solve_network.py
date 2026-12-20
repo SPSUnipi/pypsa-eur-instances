@@ -927,7 +927,7 @@ def add_EQ_constraints(n: pypsa.Network, o: str, scaling: float = 1e-1) -> None:
     eff = n.storage_units.efficiency_dispatch
     inflow = n.storage_units_t.inflow
     inflow = (
-        n.snapshot_weightings.stores
+        n.snapshot_weightings.generators
         @ (inflow * eff[inflow.columns]).T.groupby(sgrouper).sum().T
     )
     inflow = inflow.reindex(load.index).fillna(0.0)
@@ -943,7 +943,7 @@ def add_EQ_constraints(n: pypsa.Network, o: str, scaling: float = 1e-1) -> None:
     if not n.storage_units_t.inflow.empty:
         spillage = n.model["StorageUnit-spill"]
         lhs_spill = (
-            (spillage * (-n.snapshot_weightings.stores * scaling) * eff.to_xarray())
+            (spillage * (-n.snapshot_weightings.generators * scaling) * eff.to_xarray())
             .groupby(sgrouper.to_xarray())
             .sum()
             .sum("snapshot")
