@@ -444,7 +444,8 @@ def parse_time_chunking_resolution(resolution):
 
 def build_time_chunked_snapshot_weightings(snapshots, snapshot_weightings, resolution):
     """
-    Select equally spaced chunks in each year and scale their weightings.
+    Select equally spaced chunks in each year, starting at midnight, and
+    scale their weightings.
 
     For example, ``12c24`` selects 12 chunks of 24 consecutive snapshots in each
     calendar year. The selected snapshots keep their original time-dependent
@@ -467,15 +468,17 @@ def build_time_chunked_snapshot_weightings(snapshots, snapshot_weightings, resol
     for year, year_positions in positions.groupby(positions.index.year):
         snapshots_per_year = len(year_positions)
         chunk_period = snapshots_per_year / chunks
+        # Chunks start at midnight, so that chained chunks join 23:00 to 00:00.
+        starts = [24 * int(i * chunk_period // 24) for i in range(chunks)]
+        gaps = [b - a for a, b in zip(starts, starts[1:] + [snapshots_per_year])]
 
-        if chunk_length > chunk_period:
+        if chunk_length > min(gaps):
             raise ValueError(
                 f"Invalid temporal chunking resolution {resolution!r} for {year}: "
                 f"{chunks} chunks of {chunk_length} snapshots would overlap in "
                 f"a year with {snapshots_per_year} snapshots."
             )
 
-        starts = [int(i * chunk_period) for i in range(chunks)]
         selected_positions = [
             pos
             for start in starts
