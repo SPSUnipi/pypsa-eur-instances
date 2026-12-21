@@ -21,6 +21,7 @@ from scripts._helpers import (
     path_provider,
     script_path_provider,
 )
+from scripts._weather import weather_runs
 from scripts.lib.validation.config import (
     migrate_deprecated_keys,
     normalize_config,
@@ -49,12 +50,23 @@ scenarios = get_scenarios(run)
 
 validate_scenarios(config, scenarios)
 
-RDIR = get_rdir(run)
+weather_overrides = weather_runs(config, scenarios)
+dynamic_runs = bool(weather_overrides) or run.get("scenarios", {}).get("enable", False)
+if weather_overrides:
+    # Scripts receive config but do not have access to the workflow's scenarios.
+    config["_weather_runs"] = weather_overrides
+    if isinstance(run["name"], str):
+        scenarios.setdefault(run["name"], {})
+    scenarios.update(weather_overrides)
+    RDIR = get_rdir(dict(run, scenarios={"enable": True}))
+else:
+    RDIR = get_rdir(run)
 PROJ_DIR = Path(workflow.snakefile).parent
 
 shadow_config = get_shadow(run)
 
-shared_resources = run["shared_resources"]["policy"]
+# The same rule patterns must isolate weather-dependent inputs in every run.
+shared_resources = False if weather_overrides else run["shared_resources"]["policy"]
 exclude_from_shared = run["shared_resources"]["exclude"]
 logs = path_provider("logs/", RDIR, shared_resources, exclude_from_shared)
 _benchmark_provider = path_provider(
@@ -146,12 +158,8 @@ include: "rules/build_electricity.smk"
 include: "rules/build_sector.smk"
 include: "rules/compose.smk"
 include: "rules/solve.smk"
-include: "rules/solve_stochastic.smk"
 include: "rules/postprocess.smk"
-
-if RUN_STOCHASTIC_POSTPROCESS:
-
-    include: "rules/postprocess_stochastic.smk"
+include: "rules/postprocess_stochastic.smk"
 
 include: "rules/development.smk"
 

@@ -415,11 +415,13 @@ if __name__ == "__main__":
 
     # Save temporal aggregate results for analysis and visualization (if enabled)
     if snakemake.params.enable_heat_source_maps:
+        # netCDF4 cannot serialize NumPy StringDType from a pandas 3 index.
+        region_names = onshore_regions.index.astype(object)
         # Energy temporal aggregate: spatial distribution of available energy
         # Units: MWh (megawatt-hours) - total energy potential per location
         xr.concat(
             [res["temporal aggregate"]["total_energy"] for res in results],
-            dim=onshore_regions.index,
+            dim=region_names,
             coords="minimal",
         ).to_netcdf(snakemake.output.heat_source_energy_temporal_aggregate)
 
@@ -427,7 +429,7 @@ if __name__ == "__main__":
         # Units: °C (degrees Celsius) - average temperature per location
         xr.concat(
             [res["temporal aggregate"]["average_temperature"] for res in results],
-            dim=onshore_regions.index,
+            dim=region_names,
             coords="minimal",
         ).to_netcdf(snakemake.output.heat_source_temperature_temporal_aggregate)
 

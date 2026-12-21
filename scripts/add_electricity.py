@@ -644,6 +644,11 @@ def attach_conventional_generators(
         lifetime=ppl.lifetime,
         **committable_attrs,
     )
+    if fuel_price is None:
+        # Preserve the fuel share after plant aggregation, before adding CO2 costs.
+        n.generators.loc[ppl.index, "fuel_cost"] = marginal_cost - ppl.carrier.map(
+            costs.VOM
+        )
 
     for carrier in set(conventional_params) & set(carriers):
         # Generators with technology affected

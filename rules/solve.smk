@@ -2,6 +2,66 @@
 #
 # SPDX-License-Identifier: MIT
 
+from scripts._weather import weather_network
+
+
+def stochastic_inputs(wildcards):
+    """Track scenario definitions and their deterministic weather networks."""
+    settings = config_provider("stochastic_scenarios")(wildcards)
+    if not settings.get("enable", settings.get("enabled", False)):
+        return []
+    paths = []
+    external = {}
+    if filename := settings.get("file"):
+        paths.append(filename)
+        with open(filename) as stream:
+            external = yaml.safe_load(stream) or {}
+    scenarios = settings.get("scenarios", external.get("scenarios", {}))
+    base = resources("networks/composed_{horizon}.nc").format(**dict(wildcards))
+    default = config_provider("atlite", "default_cutout")(wildcards)
+    for spec in scenarios.values():
+        if isinstance(spec, dict) and "weather" in spec and spec["weather"] != default:
+            paths.append(weather_network(base, spec["weather"]))
+        if isinstance(spec, dict) and "cutout" in spec:
+            paths.append(spec["cutout"]["network"])
+    return list(dict.fromkeys(paths))
+
+
+rule build_stochastic_network:
+    """Apply stochastic scenarios to a composed network."""
+    input:
+        network=resources("networks/composed_{horizon}.nc"),
+        scenario_files=stochastic_inputs,
+    output:
+        network=resources("networks/stochastic_{horizon}.nc"),
+        config=RESULTS
+        + "configs/config.stochastic_{horizon}.yaml",
+    log:
+        python=RESULTS
+        + "logs/build_stochastic_network/stochastic_{horizon}_python.log",
+    benchmark:
+        RESULTS
+        + "benchmarks/build_stochastic_network/stochastic_{horizon}"
+    shadow:
+        shadow_config
+    threads: 1
+    resources:
+        mem_mb=config_provider("solving", "mem_mb"),
+        runtime=config_provider("solving", "runtime", default="1h"),
+    params:
+        solving=solving_for_solver,
+        foresight=config_provider("foresight"),
+        sector=config_provider("sector"),
+        co2_sequestration_potential=config_provider(
+            "sector", "co2_sequestration_potential", default=200
+        ),
+        stochastic_scenarios=config_provider("stochastic_scenarios"),
+    message:
+        "Building stochastic network"
+    script:
+        scripts("build_stochastic_network.py")
+
+
 def solve_input_network(w):
     stem = (
         "stochastic"

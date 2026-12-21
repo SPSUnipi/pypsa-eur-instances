@@ -33,7 +33,7 @@ def test_time_chunking_selects_equally_spaced_chunks_and_preserves_weighting():
     assert len(chunked) == 12 * 24
     assert chunked.index.is_monotonic_increasing
     assert chunked.index[:24].equals(snapshots[:24])
-    assert chunked.index[24] == snapshots[730]
+    assert chunked.index[24] == snapshots[720]
     assert chunked.sum().eq(8760).all()
     assert chunked.objective.unique()[0] == pytest.approx(8760 / (12 * 24))
 

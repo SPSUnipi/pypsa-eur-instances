@@ -272,7 +272,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/openpyxl-3.1.5-py313heaa19e1_5.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.5-h781a0a9_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/orc-2.3.1-h5cad9d3_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pandas-2.3.3-py313h08cd8bf_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pandas-3.0.5-py313hbfd7664_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pango-1.58.2-h2f58602_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.47-h8b3dc9c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pillow-13.0.0-py313h3b26573_1.conda
@@ -450,7 +450,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_core-5.9.1-pyhc90fa1f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/linkify-it-py-2.2.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.7.0-pyhc364b38_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.10.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/locket-1.0.0-pyhd8ed1ab_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/loguru-0.7.3-pyh707e725_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mako-1.4.3-pyh5ded981_0.conda
@@ -530,7 +530,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-dotenv-1.2.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-fastjsonschema-2.22.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-gil-3.13.18-h4df99d1_101.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/python-tzdata-2026.6-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-utils-5.0.0-pyhe730653_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-yakh-0.4.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.13-9_cp313.conda
@@ -597,13 +596,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zict-3.0.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/gurobi/linux-64/gurobi-14.0.0-py313_0.conda
-      - pypi: git+https://github.com/AlessandroPampado99/PyPSA.git?branch=smspp_optimize#9b47fb6dfe9fa23fb9effba1418e4607028d86a0
+      - pypi: git+https://github.com/SPSUnipi/pySMSpp.git?rev=main#114c64f3a4ffa3f390ae0aab0ba2050c4d043434
+      - pypi: git+https://github.com/SPSUnipi/pypsa2smspp.git?rev=enable_pandas3#7de291a022093d790ddb3edc7088ff04fcc02cf1
+      - pypi: git+https://github.com/davide-f/PyPSA.git?branch=smspp_optimize_140#0069a8042a46b5d21588a5a4fbce0d043b63d852
       - pypi: https://files.pythonhosted.org/packages/00/f2/abc6a93eae3d6b6ddc8dcfc157e81aff32ce1d4743b4ff0c945d4d22d947/tsam-4.1.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/6a/a4/a2de157ee3c79cba9e709bbb5906a69366d7b432623ac842f75671136387/levenshtein-0.27.6-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/9a/a4/cdcd433eed4a226014b898a14adecc94aa2e48cae69e3f831c04dc56ccfe/pyomo-6.10.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
-      - pypi: https://files.pythonhosted.org/packages/c2/4b/6b6b2d175de6959d432bbbb0205c8de2e10f9f88882a699ea2195c7e5c14/pysmspp-0.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d5/ce/fc5090ea3789bdfd22e90f2515b237194c5dacfc8f26d2082a0b50b2ca86/validators-0.36.0-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/fe/34/8e12b1fc18f2371759ae4a3870eff0a84d713fa62d361a16780d88ce8df4/pypsa2smspp-0.1.0-py3-none-any.whl
       osx-64:
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-cluster-generic-1.0.9-pyhdfd78af_0.tar.bz2
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-slurm-2.7.1-pyhdfd78af_1.conda
@@ -718,7 +716,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_core-5.9.1-pyhc90fa1f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/linkify-it-py-2.2.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.7.0-pyhc364b38_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.10.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/locket-1.0.0-pyhd8ed1ab_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/loguru-0.7.3-pyh707e725_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mako-1.4.3-pyh5ded981_0.conda
@@ -797,7 +795,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-dotenv-1.2.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-fastjsonschema-2.22.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-gil-3.13.18-h4df99d1_101.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/python-tzdata-2026.6-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-utils-5.0.0-pyhe730653_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-yakh-0.4.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.13-9_cp313.conda
@@ -1053,7 +1050,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/openpyxl-3.1.5-py313hee3a370_5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/openssl-3.6.5-h332eb6d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/orc-2.3.1-ha5e0b74_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-64/pandas-2.3.3-py313h2f264a9_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-64/pandas-3.0.5-py313hfd25234_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pango-1.58.2-h207e965_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pcre2-10.47-h31793e3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pillow-13.0.0-py313h510a525_1.conda
@@ -1108,13 +1105,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstandard-0.25.0-py313hc1f6cc7_6.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.5.7-hbc1a06c_7.conda
       - conda: https://conda.anaconda.org/gurobi/osx-64/gurobi-14.0.0-py313_0.conda
-      - pypi: git+https://github.com/AlessandroPampado99/PyPSA.git?branch=smspp_optimize#9b47fb6dfe9fa23fb9effba1418e4607028d86a0
+      - pypi: git+https://github.com/SPSUnipi/pySMSpp.git?rev=main#114c64f3a4ffa3f390ae0aab0ba2050c4d043434
+      - pypi: git+https://github.com/SPSUnipi/pypsa2smspp.git?rev=enable_pandas3#7de291a022093d790ddb3edc7088ff04fcc02cf1
+      - pypi: git+https://github.com/davide-f/PyPSA.git?branch=smspp_optimize_140#0069a8042a46b5d21588a5a4fbce0d043b63d852
       - pypi: https://files.pythonhosted.org/packages/00/f2/abc6a93eae3d6b6ddc8dcfc157e81aff32ce1d4743b4ff0c945d4d22d947/tsam-4.1.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/7b/67/44950a399bdaf499876ef82b409b8342e48fca0c60ff5995b51c89ee8098/levenshtein-0.27.6-cp313-cp313-macosx_10_13_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/8a/e7/52c567616293d70f58895450b0a40ea4cb12471c09f591a897bf40ee0e16/pyomo-6.10.1-cp313-cp313-macosx_10_13_x86_64.whl
-      - pypi: https://files.pythonhosted.org/packages/c2/4b/6b6b2d175de6959d432bbbb0205c8de2e10f9f88882a699ea2195c7e5c14/pysmspp-0.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d5/ce/fc5090ea3789bdfd22e90f2515b237194c5dacfc8f26d2082a0b50b2ca86/validators-0.36.0-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/fe/34/8e12b1fc18f2371759ae4a3870eff0a84d713fa62d361a16780d88ce8df4/pypsa2smspp-0.1.0-py3-none-any.whl
       osx-arm64:
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-cluster-generic-1.0.9-pyhdfd78af_0.tar.bz2
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-slurm-2.7.1-pyhdfd78af_1.conda
@@ -1230,7 +1226,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_core-5.9.1-pyhc90fa1f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/linkify-it-py-2.2.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.7.0-pyhc364b38_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.10.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/locket-1.0.0-pyhd8ed1ab_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/loguru-0.7.3-pyh707e725_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mako-1.4.3-pyh5ded981_0.conda
@@ -1309,7 +1305,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-dotenv-1.2.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-fastjsonschema-2.22.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-gil-3.13.18-h4df99d1_101.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/python-tzdata-2026.6-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-utils-5.0.0-pyhe730653_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-yakh-0.4.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.13-9_cp313.conda
@@ -1564,7 +1559,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openpyxl-3.1.5-py313heac1f56_5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/orc-2.3.1-h7cc4c93_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pandas-2.3.3-py313h7d16b84_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pandas-3.0.5-py313h1188861_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pango-1.58.2-hc6efcc1_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.47-he63d830_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pillow-13.0.0-py313h9947c53_1.conda
@@ -1619,13 +1614,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstandard-0.25.0-py313h3bd7d85_6.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       - conda: https://conda.anaconda.org/gurobi/osx-arm64/gurobi-14.0.0-py313_0.conda
-      - pypi: git+https://github.com/AlessandroPampado99/PyPSA.git?branch=smspp_optimize#9b47fb6dfe9fa23fb9effba1418e4607028d86a0
+      - pypi: git+https://github.com/SPSUnipi/pySMSpp.git?rev=main#114c64f3a4ffa3f390ae0aab0ba2050c4d043434
+      - pypi: git+https://github.com/SPSUnipi/pypsa2smspp.git?rev=enable_pandas3#7de291a022093d790ddb3edc7088ff04fcc02cf1
+      - pypi: git+https://github.com/davide-f/PyPSA.git?branch=smspp_optimize_140#0069a8042a46b5d21588a5a4fbce0d043b63d852
       - pypi: https://files.pythonhosted.org/packages/00/f2/abc6a93eae3d6b6ddc8dcfc157e81aff32ce1d4743b4ff0c945d4d22d947/tsam-4.1.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/02/dd/c6df119f6cf6a629c4fc821c453de4aec819af083ff7c705866fd9b25f8f/levenshtein-0.27.6-cp313-cp313-macosx_11_0_arm64.whl
-      - pypi: https://files.pythonhosted.org/packages/c2/4b/6b6b2d175de6959d432bbbb0205c8de2e10f9f88882a699ea2195c7e5c14/pysmspp-0.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d5/ce/fc5090ea3789bdfd22e90f2515b237194c5dacfc8f26d2082a0b50b2ca86/validators-0.36.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d6/50/f8a92a0738a06db030ff0a729a122c2ebbc1e0321a1a1ff4bf31a3d174c5/pyomo-6.10.1-cp313-cp313-macosx_11_0_arm64.whl
-      - pypi: https://files.pythonhosted.org/packages/fe/34/8e12b1fc18f2371759ae4a3870eff0a84d713fa62d361a16780d88ce8df4/pypsa2smspp-0.1.0-py3-none-any.whl
       win-64:
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-cluster-generic-1.0.9-pyhdfd78af_0.tar.bz2
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-interface-common-1.23.1-pyhdfd78af_0.conda
@@ -1737,7 +1731,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_core-5.9.1-pyh6dadd2b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/linkify-it-py-2.2.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.7.0-pyhc364b38_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.10.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/locket-1.0.0-pyhd8ed1ab_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/loguru-0.7.3-pyh7428d3b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mako-1.4.3-pyh5ded981_0.conda
@@ -2062,7 +2056,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/openpyxl-3.1.5-py313hc624790_5.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.5-hf411b9b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/orc-2.3.1-h7d36ef4_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pandas-2.3.3-py313hc90dcd4_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pandas-3.0.5-py313h26f5e95_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pango-1.58.2-h4350c2a_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pcre2-10.47-h8466c1e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pillow-13.0.0-py313h8a2f7de_1.conda
@@ -2131,13 +2125,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstandard-0.25.0-py313hf303900_6.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.5.7-h534d264_7.conda
       - conda: https://conda.anaconda.org/gurobi/win-64/gurobi-14.0.0-py313_0.conda
-      - pypi: git+https://github.com/AlessandroPampado99/PyPSA.git?branch=smspp_optimize#9b47fb6dfe9fa23fb9effba1418e4607028d86a0
+      - pypi: git+https://github.com/SPSUnipi/pySMSpp.git?rev=main#114c64f3a4ffa3f390ae0aab0ba2050c4d043434
+      - pypi: git+https://github.com/SPSUnipi/pypsa2smspp.git?rev=enable_pandas3#7de291a022093d790ddb3edc7088ff04fcc02cf1
+      - pypi: git+https://github.com/davide-f/PyPSA.git?branch=smspp_optimize_140#0069a8042a46b5d21588a5a4fbce0d043b63d852
       - pypi: https://files.pythonhosted.org/packages/00/f2/abc6a93eae3d6b6ddc8dcfc157e81aff32ce1d4743b4ff0c945d4d22d947/tsam-4.1.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/08/3f/aa3f47f1a118670fe5a7a74d7b42e9ffad815646c0a11a3c69b02025598c/levenshtein-0.27.6-cp313-cp313-win_amd64.whl
       - pypi: https://files.pythonhosted.org/packages/40/ba/8526e3d84432a01dd4d12a3c0b3cdc8ec67432792b854ebc911e575646ca/pyomo-6.10.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/c2/4b/6b6b2d175de6959d432bbbb0205c8de2e10f9f88882a699ea2195c7e5c14/pysmspp-0.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d5/ce/fc5090ea3789bdfd22e90f2515b237194c5dacfc8f26d2082a0b50b2ca86/validators-0.36.0-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/fe/34/8e12b1fc18f2371759ae4a3870eff0a84d713fa62d361a16780d88ce8df4/pypsa2smspp-0.1.0-py3-none-any.whl
   dev:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -2393,7 +2386,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/openpyxl-3.1.5-py313heaa19e1_5.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.5-h781a0a9_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/orc-2.3.1-h5cad9d3_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pandas-2.3.3-py313h08cd8bf_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pandas-3.0.5-py313hbfd7664_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pango-1.58.2-h2f58602_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.47-h8b3dc9c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pillow-13.0.0-py313h3b26573_1.conda
@@ -2604,7 +2597,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_widgets-1.1.11-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lark-1.3.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/linkify-it-py-2.2.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.7.0-pyhc364b38_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.10.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/locket-1.0.0-pyhd8ed1ab_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/loguru-0.7.3-pyh707e725_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mako-1.4.3-pyh5ded981_0.conda
@@ -2775,13 +2768,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zict-3.0.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/gurobi/linux-64/gurobi-14.0.0-py313_0.conda
-      - pypi: git+https://github.com/AlessandroPampado99/PyPSA.git?branch=smspp_optimize#9b47fb6dfe9fa23fb9effba1418e4607028d86a0
+      - pypi: git+https://github.com/SPSUnipi/pySMSpp.git?rev=main#114c64f3a4ffa3f390ae0aab0ba2050c4d043434
+      - pypi: git+https://github.com/SPSUnipi/pypsa2smspp.git?rev=enable_pandas3#7de291a022093d790ddb3edc7088ff04fcc02cf1
+      - pypi: git+https://github.com/davide-f/PyPSA.git?branch=smspp_optimize_140#0069a8042a46b5d21588a5a4fbce0d043b63d852
       - pypi: https://files.pythonhosted.org/packages/00/f2/abc6a93eae3d6b6ddc8dcfc157e81aff32ce1d4743b4ff0c945d4d22d947/tsam-4.1.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/6a/a4/a2de157ee3c79cba9e709bbb5906a69366d7b432623ac842f75671136387/levenshtein-0.27.6-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/9a/a4/cdcd433eed4a226014b898a14adecc94aa2e48cae69e3f831c04dc56ccfe/pyomo-6.10.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
-      - pypi: https://files.pythonhosted.org/packages/c2/4b/6b6b2d175de6959d432bbbb0205c8de2e10f9f88882a699ea2195c7e5c14/pysmspp-0.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d5/ce/fc5090ea3789bdfd22e90f2515b237194c5dacfc8f26d2082a0b50b2ca86/validators-0.36.0-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/fe/34/8e12b1fc18f2371759ae4a3870eff0a84d713fa62d361a16780d88ce8df4/pypsa2smspp-0.1.0-py3-none-any.whl
       osx-64:
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-cluster-generic-1.0.9-pyhdfd78af_0.tar.bz2
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-slurm-2.7.1-pyhdfd78af_1.conda
@@ -2926,7 +2918,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_widgets-1.1.11-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lark-1.3.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/linkify-it-py-2.2.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.7.0-pyhc364b38_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.10.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/locket-1.0.0-pyhd8ed1ab_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/loguru-0.7.3-pyh707e725_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mako-1.4.3-pyh5ded981_0.conda
@@ -3289,7 +3281,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/openpyxl-3.1.5-py313hee3a370_5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/openssl-3.6.5-h332eb6d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/orc-2.3.1-ha5e0b74_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-64/pandas-2.3.3-py313h2f264a9_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-64/pandas-3.0.5-py313hfd25234_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pango-1.58.2-h207e965_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pcre2-10.47-h31793e3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pillow-13.0.0-py313h510a525_1.conda
@@ -3350,13 +3342,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstandard-0.25.0-py313hc1f6cc7_6.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.5.7-hbc1a06c_7.conda
       - conda: https://conda.anaconda.org/gurobi/osx-64/gurobi-14.0.0-py313_0.conda
-      - pypi: git+https://github.com/AlessandroPampado99/PyPSA.git?branch=smspp_optimize#9b47fb6dfe9fa23fb9effba1418e4607028d86a0
+      - pypi: git+https://github.com/SPSUnipi/pySMSpp.git?rev=main#114c64f3a4ffa3f390ae0aab0ba2050c4d043434
+      - pypi: git+https://github.com/SPSUnipi/pypsa2smspp.git?rev=enable_pandas3#7de291a022093d790ddb3edc7088ff04fcc02cf1
+      - pypi: git+https://github.com/davide-f/PyPSA.git?branch=smspp_optimize_140#0069a8042a46b5d21588a5a4fbce0d043b63d852
       - pypi: https://files.pythonhosted.org/packages/00/f2/abc6a93eae3d6b6ddc8dcfc157e81aff32ce1d4743b4ff0c945d4d22d947/tsam-4.1.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/7b/67/44950a399bdaf499876ef82b409b8342e48fca0c60ff5995b51c89ee8098/levenshtein-0.27.6-cp313-cp313-macosx_10_13_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/8a/e7/52c567616293d70f58895450b0a40ea4cb12471c09f591a897bf40ee0e16/pyomo-6.10.1-cp313-cp313-macosx_10_13_x86_64.whl
-      - pypi: https://files.pythonhosted.org/packages/c2/4b/6b6b2d175de6959d432bbbb0205c8de2e10f9f88882a699ea2195c7e5c14/pysmspp-0.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d5/ce/fc5090ea3789bdfd22e90f2515b237194c5dacfc8f26d2082a0b50b2ca86/validators-0.36.0-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/fe/34/8e12b1fc18f2371759ae4a3870eff0a84d713fa62d361a16780d88ce8df4/pypsa2smspp-0.1.0-py3-none-any.whl
       osx-arm64:
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-cluster-generic-1.0.9-pyhdfd78af_0.tar.bz2
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-slurm-2.7.1-pyhdfd78af_1.conda
@@ -3502,7 +3493,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_widgets-1.1.11-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lark-1.3.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/linkify-it-py-2.2.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.7.0-pyhc364b38_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.10.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/locket-1.0.0-pyhd8ed1ab_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/loguru-0.7.3-pyh707e725_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mako-1.4.3-pyh5ded981_0.conda
@@ -3864,7 +3855,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openpyxl-3.1.5-py313heac1f56_5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/orc-2.3.1-h7cc4c93_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pandas-2.3.3-py313h7d16b84_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pandas-3.0.5-py313h1188861_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pango-1.58.2-hc6efcc1_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.47-he63d830_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pillow-13.0.0-py313h9947c53_1.conda
@@ -3925,13 +3916,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstandard-0.25.0-py313h3bd7d85_6.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       - conda: https://conda.anaconda.org/gurobi/osx-arm64/gurobi-14.0.0-py313_0.conda
-      - pypi: git+https://github.com/AlessandroPampado99/PyPSA.git?branch=smspp_optimize#9b47fb6dfe9fa23fb9effba1418e4607028d86a0
+      - pypi: git+https://github.com/SPSUnipi/pySMSpp.git?rev=main#114c64f3a4ffa3f390ae0aab0ba2050c4d043434
+      - pypi: git+https://github.com/SPSUnipi/pypsa2smspp.git?rev=enable_pandas3#7de291a022093d790ddb3edc7088ff04fcc02cf1
+      - pypi: git+https://github.com/davide-f/PyPSA.git?branch=smspp_optimize_140#0069a8042a46b5d21588a5a4fbce0d043b63d852
       - pypi: https://files.pythonhosted.org/packages/00/f2/abc6a93eae3d6b6ddc8dcfc157e81aff32ce1d4743b4ff0c945d4d22d947/tsam-4.1.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/02/dd/c6df119f6cf6a629c4fc821c453de4aec819af083ff7c705866fd9b25f8f/levenshtein-0.27.6-cp313-cp313-macosx_11_0_arm64.whl
-      - pypi: https://files.pythonhosted.org/packages/c2/4b/6b6b2d175de6959d432bbbb0205c8de2e10f9f88882a699ea2195c7e5c14/pysmspp-0.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d5/ce/fc5090ea3789bdfd22e90f2515b237194c5dacfc8f26d2082a0b50b2ca86/validators-0.36.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d6/50/f8a92a0738a06db030ff0a729a122c2ebbc1e0321a1a1ff4bf31a3d174c5/pyomo-6.10.1-cp313-cp313-macosx_11_0_arm64.whl
-      - pypi: https://files.pythonhosted.org/packages/fe/34/8e12b1fc18f2371759ae4a3870eff0a84d713fa62d361a16780d88ce8df4/pypsa2smspp-0.1.0-py3-none-any.whl
       win-64:
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-cluster-generic-1.0.9-pyhdfd78af_0.tar.bz2
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-interface-common-1.23.1-pyhdfd78af_0.conda
@@ -4072,7 +4062,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_widgets-1.1.11-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lark-1.3.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/linkify-it-py-2.2.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.7.0-pyhc364b38_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.10.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/locket-1.0.0-pyhd8ed1ab_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/loguru-0.7.3-pyh7428d3b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mako-1.4.3-pyh5ded981_0.conda
@@ -4425,7 +4415,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/openpyxl-3.1.5-py313hc624790_5.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.5-hf411b9b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/orc-2.3.1-h7d36ef4_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pandas-2.3.3-py313hc90dcd4_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pandas-3.0.5-py313h26f5e95_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pango-1.58.2-h4350c2a_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pcre2-10.47-h8466c1e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pillow-13.0.0-py313h8a2f7de_1.conda
@@ -4500,13 +4490,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstandard-0.25.0-py313hf303900_6.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.5.7-h534d264_7.conda
       - conda: https://conda.anaconda.org/gurobi/win-64/gurobi-14.0.0-py313_0.conda
-      - pypi: git+https://github.com/AlessandroPampado99/PyPSA.git?branch=smspp_optimize#9b47fb6dfe9fa23fb9effba1418e4607028d86a0
+      - pypi: git+https://github.com/SPSUnipi/pySMSpp.git?rev=main#114c64f3a4ffa3f390ae0aab0ba2050c4d043434
+      - pypi: git+https://github.com/SPSUnipi/pypsa2smspp.git?rev=enable_pandas3#7de291a022093d790ddb3edc7088ff04fcc02cf1
+      - pypi: git+https://github.com/davide-f/PyPSA.git?branch=smspp_optimize_140#0069a8042a46b5d21588a5a4fbce0d043b63d852
       - pypi: https://files.pythonhosted.org/packages/00/f2/abc6a93eae3d6b6ddc8dcfc157e81aff32ce1d4743b4ff0c945d4d22d947/tsam-4.1.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/08/3f/aa3f47f1a118670fe5a7a74d7b42e9ffad815646c0a11a3c69b02025598c/levenshtein-0.27.6-cp313-cp313-win_amd64.whl
       - pypi: https://files.pythonhosted.org/packages/40/ba/8526e3d84432a01dd4d12a3c0b3cdc8ec67432792b854ebc911e575646ca/pyomo-6.10.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/c2/4b/6b6b2d175de6959d432bbbb0205c8de2e10f9f88882a699ea2195c7e5c14/pysmspp-0.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d5/ce/fc5090ea3789bdfd22e90f2515b237194c5dacfc8f26d2082a0b50b2ca86/validators-0.36.0-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/fe/34/8e12b1fc18f2371759ae4a3870eff0a84d713fa62d361a16780d88ce8df4/pypsa2smspp-0.1.0-py3-none-any.whl
   doc:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -6727,7 +6716,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/openpyxl-3.1.5-py313heaa19e1_5.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.5-h781a0a9_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/orc-2.3.1-h5cad9d3_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/pandas-2.3.3-py313h08cd8bf_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pandas-3.0.5-py313hbfd7664_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pango-1.58.2-h2f58602_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.47-h8b3dc9c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pillow-13.0.0-py313h3b26573_1.conda
@@ -6940,7 +6929,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_widgets-1.1.11-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lark-1.3.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/linkify-it-py-2.2.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.7.0-pyhc364b38_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.10.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/locket-1.0.0-pyhd8ed1ab_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/loguru-0.7.3-pyh707e725_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mako-1.4.3-pyh5ded981_0.conda
@@ -7114,13 +7103,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zict-3.0.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/gurobi/linux-64/gurobi-14.0.0-py313_0.conda
-      - pypi: git+https://github.com/AlessandroPampado99/PyPSA.git?branch=smspp_optimize#9b47fb6dfe9fa23fb9effba1418e4607028d86a0
+      - pypi: git+https://github.com/SPSUnipi/pySMSpp.git?rev=main#114c64f3a4ffa3f390ae0aab0ba2050c4d043434
+      - pypi: git+https://github.com/SPSUnipi/pypsa2smspp.git?rev=enable_pandas3#7de291a022093d790ddb3edc7088ff04fcc02cf1
+      - pypi: git+https://github.com/davide-f/PyPSA.git?branch=smspp_optimize_140#0069a8042a46b5d21588a5a4fbce0d043b63d852
       - pypi: https://files.pythonhosted.org/packages/00/f2/abc6a93eae3d6b6ddc8dcfc157e81aff32ce1d4743b4ff0c945d4d22d947/tsam-4.1.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/6a/a4/a2de157ee3c79cba9e709bbb5906a69366d7b432623ac842f75671136387/levenshtein-0.27.6-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/9a/a4/cdcd433eed4a226014b898a14adecc94aa2e48cae69e3f831c04dc56ccfe/pyomo-6.10.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
-      - pypi: https://files.pythonhosted.org/packages/c2/4b/6b6b2d175de6959d432bbbb0205c8de2e10f9f88882a699ea2195c7e5c14/pysmspp-0.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d5/ce/fc5090ea3789bdfd22e90f2515b237194c5dacfc8f26d2082a0b50b2ca86/validators-0.36.0-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/fe/34/8e12b1fc18f2371759ae4a3870eff0a84d713fa62d361a16780d88ce8df4/pypsa2smspp-0.1.0-py3-none-any.whl
       osx-64:
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-cluster-generic-1.0.9-pyhdfd78af_0.tar.bz2
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-slurm-2.7.1-pyhdfd78af_1.conda
@@ -7267,7 +7255,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_widgets-1.1.11-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lark-1.3.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/linkify-it-py-2.2.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.7.0-pyhc364b38_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.10.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/locket-1.0.0-pyhd8ed1ab_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/loguru-0.7.3-pyh707e725_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mako-1.4.3-pyh5ded981_0.conda
@@ -7633,7 +7621,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/openpyxl-3.1.5-py313hee3a370_5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/openssl-3.6.5-h332eb6d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/orc-2.3.1-ha5e0b74_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-64/pandas-2.3.3-py313h2f264a9_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-64/pandas-3.0.5-py313hfd25234_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pango-1.58.2-h207e965_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pcre2-10.47-h31793e3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pillow-13.0.0-py313h510a525_1.conda
@@ -7694,13 +7682,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstandard-0.25.0-py313hc1f6cc7_6.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.5.7-hbc1a06c_7.conda
       - conda: https://conda.anaconda.org/gurobi/osx-64/gurobi-14.0.0-py313_0.conda
-      - pypi: git+https://github.com/AlessandroPampado99/PyPSA.git?branch=smspp_optimize#9b47fb6dfe9fa23fb9effba1418e4607028d86a0
+      - pypi: git+https://github.com/SPSUnipi/pySMSpp.git?rev=main#114c64f3a4ffa3f390ae0aab0ba2050c4d043434
+      - pypi: git+https://github.com/SPSUnipi/pypsa2smspp.git?rev=enable_pandas3#7de291a022093d790ddb3edc7088ff04fcc02cf1
+      - pypi: git+https://github.com/davide-f/PyPSA.git?branch=smspp_optimize_140#0069a8042a46b5d21588a5a4fbce0d043b63d852
       - pypi: https://files.pythonhosted.org/packages/00/f2/abc6a93eae3d6b6ddc8dcfc157e81aff32ce1d4743b4ff0c945d4d22d947/tsam-4.1.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/7b/67/44950a399bdaf499876ef82b409b8342e48fca0c60ff5995b51c89ee8098/levenshtein-0.27.6-cp313-cp313-macosx_10_13_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/8a/e7/52c567616293d70f58895450b0a40ea4cb12471c09f591a897bf40ee0e16/pyomo-6.10.1-cp313-cp313-macosx_10_13_x86_64.whl
-      - pypi: https://files.pythonhosted.org/packages/c2/4b/6b6b2d175de6959d432bbbb0205c8de2e10f9f88882a699ea2195c7e5c14/pysmspp-0.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d5/ce/fc5090ea3789bdfd22e90f2515b237194c5dacfc8f26d2082a0b50b2ca86/validators-0.36.0-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/fe/34/8e12b1fc18f2371759ae4a3870eff0a84d713fa62d361a16780d88ce8df4/pypsa2smspp-0.1.0-py3-none-any.whl
       osx-arm64:
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-cluster-generic-1.0.9-pyhdfd78af_0.tar.bz2
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-slurm-2.7.1-pyhdfd78af_1.conda
@@ -7848,7 +7835,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_widgets-1.1.11-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lark-1.3.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/linkify-it-py-2.2.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.7.0-pyhc364b38_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.10.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/locket-1.0.0-pyhd8ed1ab_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/loguru-0.7.3-pyh707e725_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mako-1.4.3-pyh5ded981_0.conda
@@ -8213,7 +8200,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openpyxl-3.1.5-py313heac1f56_5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/orc-2.3.1-h7cc4c93_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pandas-2.3.3-py313h7d16b84_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pandas-3.0.5-py313h1188861_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pango-1.58.2-hc6efcc1_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.47-he63d830_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pillow-13.0.0-py313h9947c53_1.conda
@@ -8274,13 +8261,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstandard-0.25.0-py313h3bd7d85_6.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       - conda: https://conda.anaconda.org/gurobi/osx-arm64/gurobi-14.0.0-py313_0.conda
-      - pypi: git+https://github.com/AlessandroPampado99/PyPSA.git?branch=smspp_optimize#9b47fb6dfe9fa23fb9effba1418e4607028d86a0
+      - pypi: git+https://github.com/SPSUnipi/pySMSpp.git?rev=main#114c64f3a4ffa3f390ae0aab0ba2050c4d043434
+      - pypi: git+https://github.com/SPSUnipi/pypsa2smspp.git?rev=enable_pandas3#7de291a022093d790ddb3edc7088ff04fcc02cf1
+      - pypi: git+https://github.com/davide-f/PyPSA.git?branch=smspp_optimize_140#0069a8042a46b5d21588a5a4fbce0d043b63d852
       - pypi: https://files.pythonhosted.org/packages/00/f2/abc6a93eae3d6b6ddc8dcfc157e81aff32ce1d4743b4ff0c945d4d22d947/tsam-4.1.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/02/dd/c6df119f6cf6a629c4fc821c453de4aec819af083ff7c705866fd9b25f8f/levenshtein-0.27.6-cp313-cp313-macosx_11_0_arm64.whl
-      - pypi: https://files.pythonhosted.org/packages/c2/4b/6b6b2d175de6959d432bbbb0205c8de2e10f9f88882a699ea2195c7e5c14/pysmspp-0.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d5/ce/fc5090ea3789bdfd22e90f2515b237194c5dacfc8f26d2082a0b50b2ca86/validators-0.36.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d6/50/f8a92a0738a06db030ff0a729a122c2ebbc1e0321a1a1ff4bf31a3d174c5/pyomo-6.10.1-cp313-cp313-macosx_11_0_arm64.whl
-      - pypi: https://files.pythonhosted.org/packages/fe/34/8e12b1fc18f2371759ae4a3870eff0a84d713fa62d361a16780d88ce8df4/pypsa2smspp-0.1.0-py3-none-any.whl
       win-64:
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-cluster-generic-1.0.9-pyhdfd78af_0.tar.bz2
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-interface-common-1.23.1-pyhdfd78af_0.conda
@@ -8423,7 +8409,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_widgets-1.1.11-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lark-1.3.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/linkify-it-py-2.2.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.7.0-pyhc364b38_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.10.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/locket-1.0.0-pyhd8ed1ab_0.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/loguru-0.7.3-pyh7428d3b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mako-1.4.3-pyh5ded981_0.conda
@@ -8779,7 +8765,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/openpyxl-3.1.5-py313hc624790_5.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.5-hf411b9b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/orc-2.3.1-h7d36ef4_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/pandas-2.3.3-py313hc90dcd4_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pandas-3.0.5-py313h26f5e95_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pango-1.58.2-h4350c2a_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pcre2-10.47-h8466c1e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pillow-13.0.0-py313h8a2f7de_1.conda
@@ -8854,13 +8840,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstandard-0.25.0-py313hf303900_6.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.5.7-h534d264_7.conda
       - conda: https://conda.anaconda.org/gurobi/win-64/gurobi-14.0.0-py313_0.conda
-      - pypi: git+https://github.com/AlessandroPampado99/PyPSA.git?branch=smspp_optimize#9b47fb6dfe9fa23fb9effba1418e4607028d86a0
+      - pypi: git+https://github.com/SPSUnipi/pySMSpp.git?rev=main#114c64f3a4ffa3f390ae0aab0ba2050c4d043434
+      - pypi: git+https://github.com/SPSUnipi/pypsa2smspp.git?rev=enable_pandas3#7de291a022093d790ddb3edc7088ff04fcc02cf1
+      - pypi: git+https://github.com/davide-f/PyPSA.git?branch=smspp_optimize_140#0069a8042a46b5d21588a5a4fbce0d043b63d852
       - pypi: https://files.pythonhosted.org/packages/00/f2/abc6a93eae3d6b6ddc8dcfc157e81aff32ce1d4743b4ff0c945d4d22d947/tsam-4.1.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/08/3f/aa3f47f1a118670fe5a7a74d7b42e9ffad815646c0a11a3c69b02025598c/levenshtein-0.27.6-cp313-cp313-win_amd64.whl
       - pypi: https://files.pythonhosted.org/packages/40/ba/8526e3d84432a01dd4d12a3c0b3cdc8ec67432792b854ebc911e575646ca/pyomo-6.10.1-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/c2/4b/6b6b2d175de6959d432bbbb0205c8de2e10f9f88882a699ea2195c7e5c14/pysmspp-0.3.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d5/ce/fc5090ea3789bdfd22e90f2515b237194c5dacfc8f26d2082a0b50b2ca86/validators-0.36.0-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/fe/34/8e12b1fc18f2371759ae4a3870eff0a84d713fa62d361a16780d88ce8df4/pypsa2smspp-0.1.0-py3-none-any.whl
 packages:
 - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-cluster-generic-1.0.9-pyhdfd78af_0.tar.bz2
   sha256: 38a9a779f242843e94fed34b0fbc0f9be0001f6bd322681c83146186fdd48da6
@@ -13476,59 +13461,64 @@ packages:
     - orc >=2.3.1,<2.3.2.0a0
   size: 1453382
   timestamp: 1795431730124
-- conda: https://conda.anaconda.org/conda-forge/linux-64/pandas-2.3.3-py313h08cd8bf_2.conda
-  sha256: b998c30e7ff13fc966220891dc0a8318b0a6730933280d76ffa5be46ff928af5
-  md5: 8a69ea71fdd37bfe42a28f0967dbb75a
+- conda: https://conda.anaconda.org/conda-forge/linux-64/pandas-3.0.5-py313hbfd7664_1.conda
+  sha256: 3fc0e22d9c4338b2becb6a2cce230a57f94730dfb6d3be395089084411c458e3
+  md5: a78866632a871f274cd2015bccdd2ca0
   depends:
-  - __glibc >=2.17,<3.0.a0
-  - libgcc >=14
-  - libstdcxx >=14
-  - numpy >=1.22.4
-  - numpy >=1.23,<3
-  - python >=3.13,<3.14.0a0
+  - python
+  - numpy >=1.26.0
   - python-dateutil >=2.8.2
-  - python-tzdata >=2022.7
+  - libgcc >=14
+  - __glibc >=2.17,<3.0.a0
+  - libstdcxx >=14
+  - numpy >=1.23,<3
   - python_abi 3.13.* *_cp313
-  - pytz >=2020.1
   constrains:
-  - pytables >=3.8.0
-  - xarray >=2022.12.0
-  - zstandard >=0.19.0
-  - fastparquet >=2022.12.0
-  - bottleneck >=1.3.6
-  - psycopg2 >=2.9.6
-  - lxml >=4.9.2
-  - numba >=0.56.4
-  - pyreadstat >=1.2.0
-  - openpyxl >=3.1.0
-  - matplotlib >=3.6.3
-  - xlrd >=2.0.1
-  - pandas-gbq >=0.19.0
-  - python-calamine >=0.1.7
-  - beautifulsoup4 >=4.11.2
-  - tzdata >=2022.7
-  - scipy >=1.10.0
+  - adbc-driver-postgresql >=1.2.0
+  - adbc-driver-sqlite >=1.2.0
+  - beautifulsoup4 >=4.12.3
   - blosc >=1.21.3
-  - qtpy >=2.3.0
-  - gcsfs >=2022.11.0
-  - sqlalchemy >=2.0.0
-  - pyarrow >=10.0.1
-  - odfpy >=1.4.1
-  - fsspec >=2022.11.0
+  - bottleneck >=1.4.2
+  - fastparquet >=2024.11.0
+  - fsspec >=2024.10.0
+  - gcsfs >=2024.10.0
   - html5lib >=1.1
-  - s3fs >=2022.11.0
+  - hypothesis >=6.116.0
+  - jinja2 >=3.1.5
+  - lxml >=5.3.0
+  - matplotlib >=3.9.3
+  - numba >=0.60.0
+  - numexpr >=2.10.2
+  - odfpy >=1.4.1
+  - openpyxl >=3.1.5
+  - psycopg2 >=2.9.10
+  - pyarrow >=13.0.0
+  - pyiceberg >=0.8.1
+  - pymysql >=1.1.1
   - pyqt5 >=5.15.9
-  - xlsxwriter >=3.0.5
-  - numexpr >=2.8.4
+  - pyreadstat >=1.2.8
+  - pytables >=3.10.1
+  - pytest >=8.3.4
+  - pytest-xdist >=3.6.1
+  - python-calamine >=0.3.0
+  - pytz >=2024.2
   - pyxlsb >=1.0.10
+  - qtpy >=2.4.2
+  - scipy >=1.14.1
+  - s3fs >=2024.10.0
+  - sqlalchemy >=2.0.36
   - tabulate >=0.9.0
+  - xarray >=2024.10.0
+  - xlrd >=2.0.1
+  - xlsxwriter >=3.2.0
+  - zstandard >=0.23.0
   license: BSD-3-Clause
   license_family: BSD
   purls:
   - pkg:pypi/pandas?source=hash-mapping
   run_exports: {}
-  size: 14912799
-  timestamp: 1764615091147
+  size: 15049335
+  timestamp: 1785276231848
 - conda: https://conda.anaconda.org/conda-forge/linux-64/pandas-3.0.6-np2py313h4900a6c_0.conda
   sha256: 8a4ee0d733e2c4be00ad3c80a3bc97a28837f611e45e7f4384d061f392827841
   md5: 871596bf7cdadf8ccff03437e9b92173
@@ -17313,33 +17303,11 @@ packages:
   - python
   license: MIT
   license_family: MIT
-  run_exports: {}
-  size: 227163
-  timestamp: 1792599852162
-- conda: https://conda.anaconda.org/conda-forge/noarch/linopy-0.7.0-pyhc364b38_1.conda
-  sha256: 7889e706f85f7fa45a7e682d4c355302264b6b989f91649d2ab0ffb11b7a9845
-  md5: 0f03711954c7b5de559fcb610c910d60
-  depends:
-  - python >=3.11
-  - numpy
-  - scipy
-  - bottleneck
-  - toolz
-  - numexpr
-  - xarray >=2024.2.0
-  - dask-core >=0.18.0
-  - polars >=1.31.1
-  - tqdm
-  - deprecation
-  - packaging
-  - python
-  license: MIT
-  license_family: MIT
   purls:
   - pkg:pypi/linopy?source=hash-mapping
   run_exports: {}
-  size: 126106
-  timestamp: 1779389046932
+  size: 227163
+  timestamp: 1792599852162
 - conda: https://conda.anaconda.org/conda-forge/noarch/locket-1.0.0-pyhd8ed1ab_0.tar.bz2
   sha256: 9afe0b5cfa418e8bdb30d8917c5a6cec10372b037924916f1f85b9f4899a67a6
   md5: 91e27ef3d05cc772ce627e51cff111c4
@@ -24769,58 +24737,63 @@ packages:
     - orc >=2.3.1,<2.3.2.0a0
   size: 550819
   timestamp: 1795642365560
-- conda: https://conda.anaconda.org/conda-forge/osx-64/pandas-2.3.3-py313h2f264a9_1.conda
-  sha256: 4fe8cb4e528e83f74e4f9f4277e4464eefcab2c93bb3b2509564bbb903597efa
-  md5: edd7a9cfba45ab3073b594ec999a24fe
+- conda: https://conda.anaconda.org/conda-forge/osx-64/pandas-3.0.5-py313hfd25234_1.conda
+  sha256: c48f1b5c9af8bbbb45fb664918abf1a9c89e157f808a31ce1f5020699b840b50
+  md5: 86039775ccb0920bc9eea229858c8a66
   depends:
-  - __osx >=10.13
-  - libcxx >=19
-  - numpy >=1.22.4
-  - numpy >=1.23,<3
-  - python >=3.13,<3.14.0a0
+  - python
+  - numpy >=1.26.0
   - python-dateutil >=2.8.2
-  - python-tzdata >=2022.7
+  - libcxx >=19
+  - __osx >=11.0
   - python_abi 3.13.* *_cp313
-  - pytz >=2020.1
+  - numpy >=1.23,<3
   constrains:
-  - pandas-gbq >=0.19.0
-  - matplotlib >=3.6.3
-  - fsspec >=2022.11.0
-  - tzdata >=2022.7
-  - pytables >=3.8.0
-  - scipy >=1.10.0
-  - pyreadstat >=1.2.0
-  - numexpr >=2.8.4
-  - pyarrow >=10.0.1
-  - odfpy >=1.4.1
-  - qtpy >=2.3.0
-  - tabulate >=0.9.0
-  - lxml >=4.9.2
-  - zstandard >=0.19.0
-  - s3fs >=2022.11.0
-  - html5lib >=1.1
+  - adbc-driver-postgresql >=1.2.0
+  - adbc-driver-sqlite >=1.2.0
+  - beautifulsoup4 >=4.12.3
   - blosc >=1.21.3
+  - bottleneck >=1.4.2
+  - fastparquet >=2024.11.0
+  - fsspec >=2024.10.0
+  - gcsfs >=2024.10.0
+  - html5lib >=1.1
+  - hypothesis >=6.116.0
+  - jinja2 >=3.1.5
+  - lxml >=5.3.0
+  - matplotlib >=3.9.3
+  - numba >=0.60.0
+  - numexpr >=2.10.2
+  - odfpy >=1.4.1
+  - openpyxl >=3.1.5
+  - psycopg2 >=2.9.10
+  - pyarrow >=13.0.0
+  - pyiceberg >=0.8.1
+  - pymysql >=1.1.1
   - pyqt5 >=5.15.9
+  - pyreadstat >=1.2.8
+  - pytables >=3.10.1
+  - pytest >=8.3.4
+  - pytest-xdist >=3.6.1
+  - python-calamine >=0.3.0
+  - pytz >=2024.2
   - pyxlsb >=1.0.10
-  - numba >=0.56.4
-  - xarray >=2022.12.0
-  - fastparquet >=2022.12.0
-  - bottleneck >=1.3.6
-  - gcsfs >=2022.11.0
-  - beautifulsoup4 >=4.11.2
-  - openpyxl >=3.1.0
-  - xlsxwriter >=3.0.5
+  - qtpy >=2.4.2
+  - scipy >=1.14.1
+  - s3fs >=2024.10.0
+  - sqlalchemy >=2.0.36
+  - tabulate >=0.9.0
+  - xarray >=2024.10.0
   - xlrd >=2.0.1
-  - sqlalchemy >=2.0.0
-  - python-calamine >=0.1.7
-  - psycopg2 >=2.9.6
+  - xlsxwriter >=3.2.0
+  - zstandard >=0.23.0
   license: BSD-3-Clause
   license_family: BSD
   purls:
   - pkg:pypi/pandas?source=hash-mapping
   run_exports: {}
-  size: 14330563
-  timestamp: 1759266231408
+  size: 14333780
+  timestamp: 1785276413962
 - conda: https://conda.anaconda.org/conda-forge/osx-64/pandas-3.0.6-np2py313h6eff827_0.conda
   sha256: a29c83d95a1bb48fd9d3d24e7d65f04ef865881d47b5d4e5eb090528a9a6a433
   md5: f6291af26e539ec030400bbf6724aaf9
@@ -30334,59 +30307,64 @@ packages:
     - orc >=2.3.1,<2.3.2.0a0
   size: 516062
   timestamp: 1795642282083
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/pandas-2.3.3-py313h7d16b84_2.conda
-  sha256: 5bc16e74bed7abbdbcedd76e72549cd4f9fc513b95261934c8173be6b8b1022c
-  md5: 03771a1c710d15974372ae791811bcde
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/pandas-3.0.5-py313h1188861_1.conda
+  sha256: 138bce01c27ce6888b71f62c3e4305ad4656aaeeb921f9544715d30cadc686e8
+  md5: 3dc3442d4ce65f4282eb58fc3409a708
   depends:
-  - __osx >=11.0
-  - libcxx >=19
-  - numpy >=1.22.4
-  - numpy >=1.23,<3
-  - python >=3.13,<3.14.0a0
-  - python >=3.13,<3.14.0a0 *_cp313
+  - python
+  - numpy >=1.26.0
   - python-dateutil >=2.8.2
-  - python-tzdata >=2022.7
+  - __osx >=11.0
+  - python 3.13.* *_cp313
+  - libcxx >=19
+  - numpy >=1.23,<3
   - python_abi 3.13.* *_cp313
-  - pytz >=2020.1
   constrains:
-  - pytables >=3.8.0
-  - gcsfs >=2022.11.0
+  - adbc-driver-postgresql >=1.2.0
+  - adbc-driver-sqlite >=1.2.0
+  - beautifulsoup4 >=4.12.3
   - blosc >=1.21.3
-  - pandas-gbq >=0.19.0
-  - python-calamine >=0.1.7
-  - psycopg2 >=2.9.6
-  - s3fs >=2022.11.0
-  - zstandard >=0.19.0
-  - numba >=0.56.4
-  - tabulate >=0.9.0
-  - pyarrow >=10.0.1
-  - openpyxl >=3.1.0
-  - pyxlsb >=1.0.10
-  - bottleneck >=1.3.6
-  - matplotlib >=3.6.3
-  - pyreadstat >=1.2.0
-  - fastparquet >=2022.12.0
-  - fsspec >=2022.11.0
-  - lxml >=4.9.2
-  - xlrd >=2.0.1
-  - qtpy >=2.3.0
-  - sqlalchemy >=2.0.0
-  - xlsxwriter >=3.0.5
+  - bottleneck >=1.4.2
+  - fastparquet >=2024.11.0
+  - fsspec >=2024.10.0
+  - gcsfs >=2024.10.0
   - html5lib >=1.1
-  - scipy >=1.10.0
-  - pyqt5 >=5.15.9
-  - tzdata >=2022.7
-  - beautifulsoup4 >=4.11.2
-  - xarray >=2022.12.0
-  - numexpr >=2.8.4
+  - hypothesis >=6.116.0
+  - jinja2 >=3.1.5
+  - lxml >=5.3.0
+  - matplotlib >=3.9.3
+  - numba >=0.60.0
+  - numexpr >=2.10.2
   - odfpy >=1.4.1
+  - openpyxl >=3.1.5
+  - psycopg2 >=2.9.10
+  - pyarrow >=13.0.0
+  - pyiceberg >=0.8.1
+  - pymysql >=1.1.1
+  - pyqt5 >=5.15.9
+  - pyreadstat >=1.2.8
+  - pytables >=3.10.1
+  - pytest >=8.3.4
+  - pytest-xdist >=3.6.1
+  - python-calamine >=0.3.0
+  - pytz >=2024.2
+  - pyxlsb >=1.0.10
+  - qtpy >=2.4.2
+  - scipy >=1.14.1
+  - s3fs >=2024.10.0
+  - sqlalchemy >=2.0.36
+  - tabulate >=0.9.0
+  - xarray >=2024.10.0
+  - xlrd >=2.0.1
+  - xlsxwriter >=3.2.0
+  - zstandard >=0.23.0
   license: BSD-3-Clause
   license_family: BSD
   purls:
   - pkg:pypi/pandas?source=hash-mapping
   run_exports: {}
-  size: 13898998
-  timestamp: 1764615741354
+  size: 14090101
+  timestamp: 1785276372103
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pandas-3.0.6-np2py313h70913fb_0.conda
   sha256: 4e22b04e57cfeba039be7d5e2c3481784e69775bdfcd9b87f0b72028eb570a62
   md5: fcd4fc3eb1536354bb9659ccb9fc019e
@@ -35857,59 +35835,65 @@ packages:
     - orc >=2.3.1,<2.3.2.0a0
   size: 1466552
   timestamp: 1795642250669
-- conda: https://conda.anaconda.org/conda-forge/win-64/pandas-2.3.3-py313hc90dcd4_2.conda
-  sha256: 807f77a7b6f3029a71ec0292db50ab540f764c7c250faf0802791f661ce18f6c
-  md5: cbac92ffc6114c9660218136c65878b4
+- conda: https://conda.anaconda.org/conda-forge/win-64/pandas-3.0.5-py313h26f5e95_1.conda
+  sha256: 81e7e41c6297ace0cfdfae31df16045c1740338b7cd6dafde42362768488f788
+  md5: abf5af6b4a8ef25c37c4eedfaff59315
   depends:
-  - numpy >=1.22.4
-  - numpy >=1.23,<3
-  - python >=3.13,<3.14.0a0
+  - python
+  - numpy >=1.26.0
   - python-dateutil >=2.8.2
-  - python-tzdata >=2022.7
-  - python_abi 3.13.* *_cp313
-  - pytz >=2020.1
-  - ucrt >=10.0.20348.0
+  - python-tzdata
   - vc >=14.3,<15
   - vc14_runtime >=14.44.35208
+  - ucrt >=10.0.20348.0
+  - numpy >=1.23,<3
+  - python_abi 3.13.* *_cp313
   constrains:
-  - xlsxwriter >=3.0.5
-  - psycopg2 >=2.9.6
-  - beautifulsoup4 >=4.11.2
-  - lxml >=4.9.2
-  - sqlalchemy >=2.0.0
-  - tzdata >=2022.7
-  - s3fs >=2022.11.0
-  - pyreadstat >=1.2.0
-  - tabulate >=0.9.0
-  - odfpy >=1.4.1
-  - matplotlib >=3.6.3
-  - pytables >=3.8.0
-  - numba >=0.56.4
-  - xarray >=2022.12.0
+  - adbc-driver-postgresql >=1.2.0
+  - adbc-driver-sqlite >=1.2.0
+  - beautifulsoup4 >=4.12.3
   - blosc >=1.21.3
-  - gcsfs >=2022.11.0
-  - python-calamine >=0.1.7
-  - xlrd >=2.0.1
-  - zstandard >=0.19.0
-  - pyxlsb >=1.0.10
-  - bottleneck >=1.3.6
-  - scipy >=1.10.0
-  - fastparquet >=2022.12.0
-  - pyarrow >=10.0.1
-  - openpyxl >=3.1.0
-  - fsspec >=2022.11.0
-  - pandas-gbq >=0.19.0
-  - qtpy >=2.3.0
+  - bottleneck >=1.4.2
+  - fastparquet >=2024.11.0
+  - fsspec >=2024.10.0
+  - gcsfs >=2024.10.0
   - html5lib >=1.1
-  - numexpr >=2.8.4
+  - hypothesis >=6.116.0
+  - jinja2 >=3.1.5
+  - lxml >=5.3.0
+  - matplotlib >=3.9.3
+  - numba >=0.60.0
+  - numexpr >=2.10.2
+  - odfpy >=1.4.1
+  - openpyxl >=3.1.5
+  - psycopg2 >=2.9.10
+  - pyarrow >=13.0.0
+  - pyiceberg >=0.8.1
+  - pymysql >=1.1.1
   - pyqt5 >=5.15.9
+  - pyreadstat >=1.2.8
+  - pytables >=3.10.1
+  - pytest >=8.3.4
+  - pytest-xdist >=3.6.1
+  - python-calamine >=0.3.0
+  - pytz >=2024.2
+  - pyxlsb >=1.0.10
+  - qtpy >=2.4.2
+  - scipy >=1.14.1
+  - s3fs >=2024.10.0
+  - sqlalchemy >=2.0.36
+  - tabulate >=0.9.0
+  - xarray >=2024.10.0
+  - xlrd >=2.0.1
+  - xlsxwriter >=3.2.0
+  - zstandard >=0.23.0
   license: BSD-3-Clause
   license_family: BSD
   purls:
   - pkg:pypi/pandas?source=hash-mapping
   run_exports: {}
-  size: 13807691
-  timestamp: 1764615160918
+  size: 13834337
+  timestamp: 1785276280676
 - conda: https://conda.anaconda.org/conda-forge/win-64/pandas-3.0.6-np2py313h4ce4a18_0.conda
   sha256: 08e3a20fffbd2856f6b93118e485b8748a6753a974d4b6bc82a0b6291240bd77
   md5: e5e6197ed17311d9908640cfea343288
@@ -37487,17 +37471,68 @@ packages:
   license: LicenseRef-Gurobi-Proprietary
   size: 46905069
   timestamp: 1793708147873
-- pypi: git+https://github.com/AlessandroPampado99/PyPSA.git?branch=smspp_optimize#9b47fb6dfe9fa23fb9effba1418e4607028d86a0
+- pypi: git+https://github.com/SPSUnipi/pySMSpp.git?rev=main#114c64f3a4ffa3f390ae0aab0ba2050c4d043434
+  name: pysmspp
+  version: 0.3.0
+  requires_dist:
+  - numpy
+  - pandas>=0.24
+  - netcdf4 ; python_full_version < '3.11'
+  - netcdf4>=1.7.5 ; python_full_version >= '3.11'
+  - psutil
+  - matplotlib>=3.0 ; extra == 'plot'
+  - pytest ; extra == 'dev'
+  - coverage ; extra == 'dev'
+  - pre-commit ; extra == 'dev'
+  - ncompare ; extra == 'dev'
+  - matplotlib>=3.0 ; extra == 'dev'
+  - mkdocs>=1.5 ; extra == 'docs'
+  - mkdocs-material>=9.0 ; extra == 'docs'
+  - mkdocstrings[python]>=0.24 ; extra == 'docs'
+  - mkdocs-jupyter>=0.24 ; extra == 'docs'
+  - mkdocs-autorefs>=0.5 ; extra == 'docs'
+  - pymdown-extensions>=10.0 ; extra == 'docs'
+  - pymdown-extensions<12 ; python_full_version < '3.11' and extra == 'docs'
+  - scikit-learn ; extra == 'docs'
+  - libsvm-official ; extra == 'docs'
+  requires_python: '>=3.10'
+- pypi: git+https://github.com/SPSUnipi/pypsa2smspp.git?rev=enable_pandas3#7de291a022093d790ddb3edc7088ff04fcc02cf1
+  name: pypsa2smspp
+  version: 0.0.5
+  requires_dist:
+  - numpy
+  - pandas>=2,<4
+  - pypsa>=1
+  - xarray<2026.4
+  - openpyxl
+  - pyyaml
+  - pysmspp>=0.0.12
+  - pytest ; extra == 'dev'
+  - highspy<=1.11 ; extra == 'dev'
+  - gurobipy ; extra == 'dev'
+  - coverage ; extra == 'dev'
+  - pre-commit ; extra == 'dev'
+  - ncompare ; extra == 'dev'
+  - mypy ; extra == 'dev'
+  - mkdocs>=1.5 ; extra == 'docs'
+  - mkdocs-material>=9.0 ; extra == 'docs'
+  - mkdocstrings[python]>=0.24 ; extra == 'docs'
+  - mkdocs-jupyter>=0.24 ; extra == 'docs'
+  - mkdocs-autorefs>=0.5 ; extra == 'docs'
+  - pymdown-extensions>=10.0 ; extra == 'docs'
+  requires_python: '>=3.10'
+- pypi: git+https://github.com/davide-f/PyPSA.git?branch=smspp_optimize_140#0069a8042a46b5d21588a5a4fbce0d043b63d852
   name: pypsa
-  version: 1.2.4.post1.dev57+g9b47fb6df
+  version: 1.4.post1
   requires_dist:
   - numpy
   - scipy
-  - pandas>=2.0
+  - pandas>=3.0
+  - pyarrow
   - xarray
   - netcdf4
-  - linopy>=0.7.0
-  - matplotlib!=3.11.0
+  - linopy>=0.9.0
+  - matplotlib
   - plotly
   - pydeck>=0.6
   - seaborn
@@ -37507,11 +37542,11 @@ packages:
   - deprecation
   - validators
   - highspy
-  - levenshtein>=0.27.1
+  - rapidfuzz>=3.9.0
   - platformdirs
   - tables ; extra == 'hdf5'
-  - pypsa2smspp>=0.0.4 ; extra == 'smspp'
-  - pysmspp>=0.0.9 ; extra == 'smspp'
+  - pypsa2smspp @ git+https://github.com/SPSUnipi/pypsa2smspp.git@enable_pandas3 ; extra == 'smspp'
+  - pysmspp @ git+https://github.com/SPSUnipi/pySMSpp.git@main ; extra == 'smspp'
   - cartopy>=0.16 ; extra == 'cartopy'
   - openpyxl ; extra == 'excel'
   - python-calamine ; extra == 'excel'
@@ -37523,13 +37558,10 @@ packages:
   - pytest-cov ; extra == 'test'
   - pytest-mpl ; extra == 'test'
   - coverage ; extra == 'test'
-  - pyarrow ; extra == 'test'
   - pytest ; extra == 'dev'
   - pytest-cov ; extra == 'dev'
   - pytest-mpl ; extra == 'dev'
   - coverage ; extra == 'dev'
-  - pyarrow ; extra == 'dev'
-  - matplotlib<3.11 ; extra == 'dev'
   - pypower ; extra == 'dev'
   - pandapower>=2.14.11 ; extra == 'dev'
   - scikit-learn ; extra == 'dev'
@@ -37594,20 +37626,6 @@ packages:
   - plotly>=5.0.0 ; extra == 'notebooks'
   - plotly>=5.0.0 ; extra == 'plot'
   requires_python: '>=3.10,<3.15'
-- pypi: https://files.pythonhosted.org/packages/02/dd/c6df119f6cf6a629c4fc821c453de4aec819af083ff7c705866fd9b25f8f/levenshtein-0.27.6-cp313-cp313-macosx_11_0_arm64.whl
-  name: levenshtein
-  version: 0.27.6
-  sha256: f47fdb730829fc0ea161844740eed122acaf67e3c375442e8f624fca7b518961
-  requires_dist:
-  - rapidfuzz>=3.9.0,<4.0.0
-  requires_python: '>=3.11'
-- pypi: https://files.pythonhosted.org/packages/08/3f/aa3f47f1a118670fe5a7a74d7b42e9ffad815646c0a11a3c69b02025598c/levenshtein-0.27.6-cp313-cp313-win_amd64.whl
-  name: levenshtein
-  version: 0.27.6
-  sha256: 1ba3b3388deac467eb70b3472e89ff45f9346c20294bb4a24672afe4aed88d14
-  requires_dist:
-  - rapidfuzz>=3.9.0,<4.0.0
-  requires_python: '>=3.11'
 - pypi: https://files.pythonhosted.org/packages/40/ba/8526e3d84432a01dd4d12a3c0b3cdc8ec67432792b854ebc911e575646ca/pyomo-6.10.1-py3-none-any.whl
   name: pyomo
   version: 6.10.1
@@ -37650,20 +37668,6 @@ packages:
   - pandas ; implementation_name != 'pypy' and extra == 'optional'
   - seaborn ; implementation_name != 'pypy' and extra == 'optional'
   requires_python: '>=3.10'
-- pypi: https://files.pythonhosted.org/packages/6a/a4/a2de157ee3c79cba9e709bbb5906a69366d7b432623ac842f75671136387/levenshtein-0.27.6-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
-  name: levenshtein
-  version: 0.27.6
-  sha256: bb7da431629df9c5a5405798051cf39d16fc143074ed9b9ab722907c2ea66d97
-  requires_dist:
-  - rapidfuzz>=3.9.0,<4.0.0
-  requires_python: '>=3.11'
-- pypi: https://files.pythonhosted.org/packages/7b/67/44950a399bdaf499876ef82b409b8342e48fca0c60ff5995b51c89ee8098/levenshtein-0.27.6-cp313-cp313-macosx_10_13_x86_64.whl
-  name: levenshtein
-  version: 0.27.6
-  sha256: 987031933be2eb09012b2a8d8c723e970b03079ee5d9c25893b147988568b57b
-  requires_dist:
-  - rapidfuzz>=3.9.0,<4.0.0
-  requires_python: '>=3.11'
 - pypi: https://files.pythonhosted.org/packages/8a/e7/52c567616293d70f58895450b0a40ea4cb12471c09f591a897bf40ee0e16/pyomo-6.10.1-cp313-cp313-macosx_10_13_x86_64.whl
   name: pyomo
   version: 6.10.1
@@ -37748,32 +37752,6 @@ packages:
   - pandas ; implementation_name != 'pypy' and extra == 'optional'
   - seaborn ; implementation_name != 'pypy' and extra == 'optional'
   requires_python: '>=3.10'
-- pypi: https://files.pythonhosted.org/packages/c2/4b/6b6b2d175de6959d432bbbb0205c8de2e10f9f88882a699ea2195c7e5c14/pysmspp-0.3.0-py3-none-any.whl
-  name: pysmspp
-  version: 0.3.0
-  sha256: 0cd35ae55ec52c9887114e8a0e791a1ceb506b343d38358bb7718565ee290218
-  requires_dist:
-  - numpy
-  - pandas>=0.24
-  - netcdf4 ; python_full_version < '3.11'
-  - netcdf4>=1.7.5 ; python_full_version >= '3.11'
-  - psutil
-  - matplotlib>=3.0 ; extra == 'plot'
-  - pytest ; extra == 'dev'
-  - coverage ; extra == 'dev'
-  - pre-commit ; extra == 'dev'
-  - ncompare ; extra == 'dev'
-  - matplotlib>=3.0 ; extra == 'dev'
-  - mkdocs>=1.5 ; extra == 'docs'
-  - mkdocs-material>=9.0 ; extra == 'docs'
-  - mkdocstrings[python]>=0.24 ; extra == 'docs'
-  - mkdocs-jupyter>=0.24 ; extra == 'docs'
-  - mkdocs-autorefs>=0.5 ; extra == 'docs'
-  - pymdown-extensions>=10.0 ; extra == 'docs'
-  - pymdown-extensions<12 ; python_full_version < '3.11' and extra == 'docs'
-  - scikit-learn ; extra == 'docs'
-  - libsvm-official ; extra == 'docs'
-  requires_python: '>=3.10'
 - pypi: https://files.pythonhosted.org/packages/d5/ce/fc5090ea3789bdfd22e90f2515b237194c5dacfc8f26d2082a0b50b2ca86/validators-0.36.0-py3-none-any.whl
   name: validators
   version: 0.36.0
@@ -37822,30 +37800,4 @@ packages:
   - numdifftools ; implementation_name != 'pypy' and extra == 'optional'
   - pandas ; implementation_name != 'pypy' and extra == 'optional'
   - seaborn ; implementation_name != 'pypy' and extra == 'optional'
-  requires_python: '>=3.10'
-- pypi: https://files.pythonhosted.org/packages/fe/34/8e12b1fc18f2371759ae4a3870eff0a84d713fa62d361a16780d88ce8df4/pypsa2smspp-0.1.0-py3-none-any.whl
-  name: pypsa2smspp
-  version: 0.1.0
-  sha256: 68521378a66ad266281e9eb5d157734baa209a5f5a5b623627b6b8b14e8902d5
-  requires_dist:
-  - numpy
-  - pandas>=2,<4
-  - pypsa>=1
-  - xarray<2026.4
-  - openpyxl
-  - pyyaml
-  - pysmspp>=0.3.0
-  - pytest ; extra == 'dev'
-  - highspy<=1.11 ; extra == 'dev'
-  - gurobipy ; extra == 'dev'
-  - coverage ; extra == 'dev'
-  - pre-commit ; extra == 'dev'
-  - ncompare ; extra == 'dev'
-  - mypy ; extra == 'dev'
-  - mkdocs>=1.5 ; extra == 'docs'
-  - mkdocs-material>=9.0 ; extra == 'docs'
-  - mkdocstrings[python]>=0.24 ; extra == 'docs'
-  - mkdocs-jupyter>=0.24 ; extra == 'docs'
-  - mkdocs-autorefs>=0.5 ; extra == 'docs'
-  - pymdown-extensions>=10.0 ; extra == 'docs'
   requires_python: '>=3.10'

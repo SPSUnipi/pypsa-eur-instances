@@ -1,0 +1,6 @@
+# Test sensitivity only. The default 2050 zero budget conflicts with fossil
+# units that are initially online and have residual minimum up times.
+co2_budget:
+  relative: true
+  upper:
+    2050: 0.10

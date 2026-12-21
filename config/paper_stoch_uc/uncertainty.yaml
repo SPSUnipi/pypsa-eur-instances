@@ -1,0 +1,30 @@
+# Se cambia il primo anno aggiornare atlite e snapshots nei quattro config.
+# DA VERIFICARE: il primo anno è anche il deterministico, con fattori unitari.
+# Weather varia disponibilità rinnovabile e inflow secondo i default del repo.
+years: [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022]
+# Domanda centrale 2030 in TWh. Stesse variazioni percentuali del 2040.
+base_2030_twh: {IT: 306, EU: 2922}
+# TWh annui 2040. Il livello centrale è anche il deterministico.
+# IT alto = 391 + (391 - 362). D2 e D4 sono i punti medi.
+demand_twh:
+  IT: [362, 376.5, 391, 405.5, 420]
+  EU: [3394, 3550, 3706, 3862.5, 4019]
+# TWh 2013 prima dello scaling, dopo il campionamento e la pesatura a 8760 ore.
+# Ricalcolare se cambiano anno, paesi, dati di carico o campionamento.
+reference_twh:
+  IT: {24c24: 311.7974175, 120c24: 316.2816371666666}
+  EU: {24c24: 3157.9784807331257, 120c24: 3191.136060593976}
+# DA VERIFICARE: numero di realizzazioni per D1 ... D5, equiprobabili e annidate.
+demand_counts:
+  12:  [0, 0, 12, 0, 0]
+  54:  [18, 0, 18, 0, 18]
+  128: [26, 25, 26, 25, 26]
+  250: [50, 50, 50, 50, 50]
+# Moltiplicatori congiunti rispetto a fuel_prices.csv (EUR/MWh LHV).
+# Si scala solo la quota combustibile del costo marginale, mantenendo il VOM.
+prices:
+  - {gas: 0.50, oil: 0.50}
+  - {gas: 0.75, oil: 0.75}
+  - {gas: 1.00, oil: 1.00}
+  - {gas: 3.00, oil: 3.00}
+  - {gas: 5.00, oil: 5.00}
