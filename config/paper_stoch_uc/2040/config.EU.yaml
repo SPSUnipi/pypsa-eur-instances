@@ -50,8 +50,7 @@ co2_budget:
 
 solving:
   options:
-    # DA VERIFICARE: consentiamo domanda non servita. Controllarla nei risultati.
-    load_shedding: {enable: true}
+    load_shedding: {enable: false}
     transmission_losses: 0
     noisy_costs: false
   solver: {name: gurobi, options: gurobi-default}
