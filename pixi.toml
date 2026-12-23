@@ -210,4 +210,6 @@ dev = ["dev"]
 
 [pypi-dependencies]
 tsam = ">=4"  # the Conda build constrains Notebook to a vulnerable version
-pypsa = { git = "https://github.com/davide-f/PyPSA.git", branch = "smspp_optimize_140", extras = ["smspp"] }
+pypsa = { git = "https://github.com/davide-f/PyPSA.git", branch = "smspp_optimize_140" }
+pypsa2smspp = { git = "https://github.com/SPSUnipi/pypsa2smspp.git", branch = "main" }
+pysmspp = { git = "https://github.com/SPSUnipi/pySMSpp.git", branch = "main" }
